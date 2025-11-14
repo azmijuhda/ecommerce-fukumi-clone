@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* --- Tambahkan Variabel Warna Anda DI SINI --- */
+  --color-primary: #369d66;
+  --color-primary-dark: #0E5B31;
+  /* ------------------------------------------- */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* FIX: Kita ganti --font-geist-sans menjadi --font-sans.
+    Nilai --font-sans sekarang berasal dari layout.tsx (yaitu Exo 2)
+  */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* @media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+} */
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* FIX: Hapus 'font-family: Arial...'
+    Tailwind akan otomatis menerapkan 'font-sans' (Exo 2)
+    karena sudah kita set di tailwind.config.ts
+  */
+}
+
+/* --- Tambahkan Kelas Kustom Anda DI SINI ---
+  Ini akan mengizinkan Product.tsx menggunakan 
+  class "bg-primary", "text-primary", dll.
+*/
+.text-primary {
+  color: var(--color-primary);
+}
+
+.bg-primary {
+  background-color: var(--color-primary);
+}
+
+.bg-primary-dark {
+  background-color: var(--color-primary-dark);
+}
+
+/* Definisi untuk state 'hover'
+   (FIX: Ganti '\\:' menjadi '\:')
+*/
+.hover\:bg-primary-dark:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* --- TAMBAHKAN KELAS BARU INI --- */
+.hover\:text-primary:hover {
+  color: var(--color-primary);
+}

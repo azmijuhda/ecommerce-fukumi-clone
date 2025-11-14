@@ -1,0 +1,80 @@
+'use client'
+
+import { ShoppingCart } from 'lucide-react';
+import Image from 'next/image'
+import Link from 'next/link'
+import { useState } from 'react'
+
+function Header() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  return (
+    <header className="bg-white shadow-sm sticky top-0 z-50">
+      {/* Tambahkan 'relative' agar absolute positioning menu mengacu pada container ini */}
+      <div className="container mx-auto flex items-center justify-between py-4 px-6 relative">
+        
+        {/* 1. BAGIAN KIRI: LOGO */}
+        <div className="flex-shrink-0">
+            <Link href={"/"}>
+                <Image src="/fukumi-logo.png" alt="Fukumi Logo" width={120} height={40} className="object-contain" />
+            </Link>
+        </div>
+
+        {/* 2. BAGIAN TENGAH: MENU UTAMA (Desktop Only) */}
+        {/* Menggunakan absolute positioning agar benar-benar di tengah */}
+        <nav className="hidden md:flex items-center space-x-8 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+            <Link href="/" className="text-gray-800 hover:text-primary font-medium text-lg transition-colors">
+              Home
+            </Link>
+            <Link href="/shop" className="text-gray-800 hover:text-primary font-medium text-lg transition-colors">
+              Shop
+            </Link>
+        </nav>
+
+        {/* 3. BAGIAN KANAN: CART & HAMBURGER */}
+        <div className="flex items-center space-x-5">
+            
+            {/* Icon Cart / Keranjang */}
+            <Link href="/cart" className="text-gray-700 hover:text-primary relative group">
+                {/* SVG Icon Keranjang */}
+                <ShoppingCart className="h-6 w-6 text-gray-700" />
+                
+                {/* Opsional: Badge jumlah item (Contoh statis) */}
+                <span className="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">
+                  2
+                </span>
+            </Link>
+
+            {/* Tombol Hamburger (Hanya muncul di Mobile) */}
+            <div className="md:hidden">
+                <button 
+                className="text-gray-700 hover:text-primary focus:outline-none pt-1"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                >
+                {isMobileMenuOpen ? (
+                    <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                ) : (
+                    <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                )}
+                </button>
+            </div>
+        </div>
+      </div>
+
+      {/* MOBILE MENU DROP DOWN */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-white border-t px-6 py-4 space-y-4 shadow-lg animate-in slide-in-from-top-5 duration-200">
+            <Link href="/" className="block text-gray-600 hover:text-primary font-medium" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
+            <Link href="/shop" className="block text-gray-600 hover:text-primary font-medium" onClick={() => setIsMobileMenuOpen(false)}>Shop</Link>
+            {/* Note: Cart biasanya tidak ditaruh di menu dropdown jika iconnya sudah ada di header atas */}
+        </div>
+      )}
+    </header>
+  )
+}
+
+export default Header
