@@ -1,52 +1,70 @@
-'use client'; // 1. Menjadikan ini Client Component agar bisa pakai hook
+'use client'; 
 
-// 2. FIX: Mencoba path import alternatif, dengan asumsi 'Product.tsx' ada di dalam folder 'app'
 import { useCart } from "@/app/cart/CartContext"; 
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react"; // 1. Import hook
+import apiClient from "@/lib/api"; // 2. Import API client
+import { Product, PaginatedResponse } from "@/types"; // 3. Import tipe data
 
-interface Product {
-    id: number;
-    name: string;
-    price: number;
-    image: string;
-    description: string;
-}
-
-const products: Product[] = [
-{
-    id: 1,
-    name: "Fukumi Beras Porang 1kg",
-    price: 150000,
-    image: "/pouch.jpeg",
-    description: "Beras porang dalam kemasan 1kg.",
-},
-{
-    id: 2,
-    name: "Fukumi Beras Porang Sachet",
-    price: 5000,
-    image: "/box.jpeg",
-    description: "Beras porang dalam kemasan sachet praktis.",
-},
-{
-    id: 3,
-    name: "Fukumi Value Pack",
-    price: 250000,
-    image: "/pouch.jpeg",
-    description: "Paket hemat beras porang Fukumi.",
-},
-];
+// HAPUS: const products: Product[] = [...]; (data hardcoded dihapus)
 
 function Products() {
+  const router = useRouter();
+  const { addToCart } = useCart();
 
+  // 4. Buat state untuk menampung produk dari API
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-const router = useRouter();
-const { addToCart } = useCart();
+  // 5. Gunakan useEffect untuk fetch data saat komponen dimuat
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        setIsLoading(true);
+        // Panggil API Laravel kita
+        const response = await apiClient.get<PaginatedResponse<Product>>('/products');
+        setProducts(response.data.data); // Ambil data produk
+      } catch (err) {
+        console.error("Gagal mengambil produk:", err);
+        setError("Gagal memuat produk. Coba lagi nanti.");
+      } finally {
+        setIsLoading(false);
+      }
+    };
 
-const handleAddToCart = (product: Product) => {
-    addToCart(product);
+    fetchProducts();
+  }, []); // [] = jalankan sekali saat mount
+
+  const handleAddToCart = (product: Product) => {
+    // Logika addToCart Anda sudah benar,
+    // bedanya 'product' sekarang berasal dari state
+    addToCart(product); 
     router.push("/cart");
   };
-  // 3. Panggil hook di dalam fungsi komponen
+
+  // 6. Tampilkan status loading atau error
+  if (isLoading) {
+    return (
+      <section className="py-16">
+        <div className="container mx-auto px-6 text-center">
+          <p className="text-gray-600">Loading products...</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="py-16">
+        <div className="container mx-auto px-6 text-center">
+          <p className="text-red-600">{error}</p>
+        </div>
+      </section>
+    );
+  }
+
+  // 7. Render produk (kode map Anda sudah benar)
   return (
     <section className="py-16">
         <div className="container mx-auto px-6">
@@ -54,17 +72,21 @@ const handleAddToCart = (product: Product) => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {products.map((product) => (
               <div key={product.id} className="bg-white rounded-lg shadow-lg overflow-hidden">
-                {/* 4. FIX: Ganti <Image> dengan <img> standar HTML */}
-                <img src={product.image} alt={product.name} className="w-full h-auto object-cover" />
+                {/* Ganti 'image' menjadi 'thumbnail_url' sesuai API kita */}
+                <img 
+                  src={product.thumbnail_url} 
+                  alt={product.name} 
+                  className="w-full aspect-[1/1] object-cover" // Tambahkan h-64 agar seragam
+                />
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-gray-800">{product.name}</h3>
-                  <p className="mt-2 text-gray-600">{product.description}</p>
+                  {/* Ganti 'description' ke 'price_formatted' */}
                   <div className="mt-4 flex items-center justify-between">
-                    {/* GANTI WARNA: text-green-600 -> text-primary */}
-                    <span className="text-xl font-bold text-primary">Rp {product.price.toLocaleString()}</span>
+                    <span className="text-xl font-bold text-primary">
+                      {product.price_formatted}
+                    </span>
                     <button
                       onClick={() => handleAddToCart(product)}
-                      // GANTI WARNA: bg-green-600 hover:bg-green-700 -> bg-primary hover:bg-primary-dark
                       className="bg-primary hover:bg-primary-dark text-white font-bold py-2 px-4 rounded"
                     >
                       Add to Cart
@@ -79,4 +101,4 @@ const handleAddToCart = (product: Product) => {
   )
 }
 
-export default Products
+export default Products;

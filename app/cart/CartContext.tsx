@@ -1,66 +1,81 @@
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+// 1. Impor tipe data global yang sudah kita buat
+import { Product, CartItem } from '@/types'; 
 
-// Tentukan bentuk (interface) dari data produk Anda
-// Ini harus sama dengan data 'products' di Product.tsx
-interface Product {
-  id: number;
-  name: string;
-  price: number;
-  image: string;
-}
-
-// Tentukan bentuk (interface) dari item di keranjang (ada 'quantity')
-interface CartItem extends Product {
-  quantity: number;
-}
-
-// Tentukan bentuk (interface) dari Context yang akan dibagikan
+// 2. Definisikan ulang tipe Context dengan fungsi yang lebih jelas
 interface CartContextType {
   cartItems: CartItem[];
-  addToCart: (product: Product) => void;
-  removeFromCart: (productId: number) => void;
+  addToCart: (product: Product) => void; // Menambah 1
+  decreaseQuantity: (productId: number) => void; // Mengurangi 1
+  removeItem: (productId: number) => void; // Menghapus item (berapapun jumlahnya)
   clearCart: () => void;
   totalPrice: number;
+  totalItems: number;
 }
 
-// 1. Buat Context-nya
-// Ini adalah "cetakan" untuk botol datanya
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-// 2. Buat Provider-nya
-// Ini adalah "pabrik" yang membuat dan mengisi botolnya
-export const CartProvider = ({ children }: { children: ReactNode }) => {
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+// 3. Fungsi untuk mengambil data awal dari localStorage
+const getInitialCart = (): CartItem[] => {
+  // Cek apakah kode berjalan di browser
+  if (typeof window === 'undefined') {
+    return [];
+  }
+  
+  const storedCart = localStorage.getItem('fukumi_cart');
+  if (storedCart) {
+    try {
+      return JSON.parse(storedCart);
+    } catch (e) {
+      console.error("Gagal parse keranjang dari localStorage", e);
+      return [];
+    }
+  }
+  return [];
+};
 
-  // (Sesuai kode Anda, ini bagus untuk debugging)
+export const CartProvider = ({ children }: { children: ReactNode }) => {
+  // 4. Gunakan fungsi tadi sebagai state awal
+  const [cartItems, setCartItems] = useState<CartItem[]>(getInitialCart());
+
+  // 5. EFEK: Simpan ke localStorage setiap kali cartItems berubah
   useEffect(() => {
+    // Hanya simpan ke localStorage jika di browser
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('fukumi_cart', JSON.stringify(cartItems));
+    }
     console.log(cartItems);
   }, [cartItems]);
 
+  // Fungsi menambah 1 (atau menambah item baru)
   const addToCart = (product: Product) => {
     setCartItems((prevItems) => {
       const existingItem = prevItems.find((item) => item.id === product.id);
       if (existingItem) {
+        // Jika ada, tambah quantity
         return prevItems.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
             : item
         );
       }
+      // Jika baru, tambahkan ke array dengan quantity 1
+      // 6. FIX: Pastikan data produk lengkap saat menambah
       return [...prevItems, { ...product, quantity: 1 }];
     });
   };
 
-  // (Logika "kurangi 1 / hapus jika sisa 1" dari Anda)
-  const removeFromCart = (productId: number) => {
+  // 7. FUNGSI BARU: Mengurangi 1 (logic dari 'removeFromCart' Anda)
+  const decreaseQuantity = (productId: number) => {
     setCartItems((prevItems) =>
       prevItems.reduce((acc, item) => {
         if (item.id === productId) {
           if (item.quantity > 1) {
-            acc.push({ ...item, quantity: item.quantity - 1 });
+            acc.push({ ...item, quantity: item.quantity - 1 }); // Kurangi 1
           }
+          // Jika sisa 1, jangan push (otomatis terhapus)
         } else {
           acc.push(item);
         }
@@ -69,26 +84,50 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     );
   };
 
-  const clearCart = () => {
-    setCartItems([]);
+  // 8. FUNGSI BARU: Menghapus item dari keranjang (Tombol 'Remove' di cart page)
+  const removeItem = (productId: number) => {
+    setCartItems((prevItems) => 
+      prevItems.filter(item => item.id !== productId)
+    );
   };
 
-  // (totalPrice sekarang dihitung di sini, bagus!)
+  const clearCart = () => {
+    setCartItems([]);
+    // 9. Hapus juga dari localStorage
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('fukumi_cart');
+    }
+  };
+
+  // Hitung total harga
   const totalPrice = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0
   );
 
+  // Hitung total item (untuk di Header)
+  const totalItems = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, clearCart, totalPrice }}>
+    <CartContext.Provider 
+      value={{ 
+        cartItems, 
+        addToCart, 
+        decreaseQuantity, // Ganti nama
+        removeItem, // Fungsi baru
+        clearCart, 
+        totalPrice,
+        totalItems 
+      }}
+    >
       {children}
     </CartContext.Provider>
   );
 };
 
-
-// 3. Buat Hook (useCart)
-// (Sesuai kode Anda)
 export const useCart = () => {
   const context = useContext(CartContext);
   if (!context) {

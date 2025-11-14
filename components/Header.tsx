@@ -3,14 +3,27 @@
 import { ShoppingCart } from 'lucide-react';
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+// 1. Import useEffect
+import { useState, useEffect } from 'react'
+// 2. Import useCart
+import { useCart } from '@/app/cart/CartContext';
 
 function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  
+  // 3. Ambil data keranjang
+  const { totalItems } = useCart();
+  
+  // 4. State untuk melacak apakah kita sudah di client
+  const [isClient, setIsClient] = useState(false);
+
+  // 5. useEffect HANYA berjalan di client
+  useEffect(() => {
+    setIsClient(true);
+  }, []); // [] = jalankan sekali saat komponen "terpasang"
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
-      {/* Tambahkan 'relative' agar absolute positioning menu mengacu pada container ini */}
       <div className="container mx-auto flex items-center justify-between py-4 px-6 relative">
         
         {/* 1. BAGIAN KIRI: LOGO */}
@@ -21,7 +34,6 @@ function Header() {
         </div>
 
         {/* 2. BAGIAN TENGAH: MENU UTAMA (Desktop Only) */}
-        {/* Menggunakan absolute positioning agar benar-benar di tengah */}
         <nav className="hidden md:flex items-center space-x-8 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
             <Link href="/" className="text-gray-800 hover:text-primary font-medium text-lg transition-colors">
               Home
@@ -36,13 +48,14 @@ function Header() {
             
             {/* Icon Cart / Keranjang */}
             <Link href="/cart" className="text-gray-700 hover:text-primary relative group">
-                {/* SVG Icon Keranjang */}
                 <ShoppingCart className="h-6 w-6 text-gray-700" />
                 
-                {/* Opsional: Badge jumlah item (Contoh statis) */}
-                <span className="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">
-                  2
-                </span>
+                {/* 6. SOLUSI: Hanya render badge JIKA isClient true DAN totalItems > 0 */}
+                {isClient && totalItems > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-primary text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">
+                    {totalItems}
+                  </span>
+                )}
             </Link>
 
             {/* Tombol Hamburger (Hanya muncul di Mobile) */}
@@ -70,7 +83,6 @@ function Header() {
         <div className="md:hidden bg-white border-t px-6 py-4 space-y-4 shadow-lg animate-in slide-in-from-top-5 duration-200">
             <Link href="/" className="block text-gray-600 hover:text-primary font-medium" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
             <Link href="/shop" className="block text-gray-600 hover:text-primary font-medium" onClick={() => setIsMobileMenuOpen(false)}>Shop</Link>
-            {/* Note: Cart biasanya tidak ditaruh di menu dropdown jika iconnya sudah ada di header atas */}
         </div>
       )}
     </header>
