@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from 'next/image'
 
 function Footer() {
   return (
@@ -6,14 +7,16 @@ function Footer() {
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <h3 className="text-xl font-bold mb-4">Fukumi</h3>
-              <p className="text-white">Beras Porang, Beras Masa Depan.</p>
+              {/* <h3 className="text-xl font-bold mb-4">Fukumi</h3> */}
+              <Image src="/fukumi-white.png" alt="Fukumi Logo" width={120} height={40} className="object-contain mb-4" />
+              <p className="text-white ml-1">Selamat datang di FUKUMI Official Store! Cobain Beras FUKUMI yang memiliki tekstur, aroma, rasa seperti nasi dengan penyajian super praktis.</p>
             </div>
             <div>
-              <h3 className="text-xl font-bold mb-4">Links</h3>
+              <h3 className="text-xl font-bold mb-4">Halaman</h3>
               <ul>
-                <li><Link href="/" className="text-white hover:text-primary">Home</Link></li>
-                <li><Link href="/shop" className="text-white hover:text-primary">Shop</Link></li>
+                <li><Link href="/" className="text-white hover:text-primary">Beranda</Link></li>
+                <li><Link href="/shop" className="text-white hover:text-primary">Belanja</Link></li>
+                <li><Link href="/track" className="text-white hover:text-primary">Lacak Pesanan</Link></li>
               </ul>
             </div>
             <div>

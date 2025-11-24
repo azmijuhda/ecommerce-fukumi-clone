@@ -48,6 +48,10 @@ body {
   background-color: var(--color-primary);
 }
 
+.border-primary {
+  border-color: var(--color-primary);
+}
+
 .bg-primary-dark {
   background-color: var(--color-primary-dark);
 }
@@ -62,4 +66,8 @@ body {
 /* --- TAMBAHKAN KELAS BARU INI --- */
 .hover\:text-primary:hover {
   color: var(--color-primary);
+}
+
+.accent-primary {
+  accent-color: var(--color-primary);
 }

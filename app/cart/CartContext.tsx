@@ -2,12 +2,13 @@
 
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 // 1. Impor tipe data global yang sudah kita buat
-import { Product, CartItem } from '@/types'; 
+import { Product, CartItem, ProductDetail } from '@/types'; 
+import toast from 'react-hot-toast';
 
 // 2. Definisikan ulang tipe Context dengan fungsi yang lebih jelas
 interface CartContextType {
   cartItems: CartItem[];
-  addToCart: (product: Product) => void; // Menambah 1
+  addToCart: (product: Product | ProductDetail, quantity: number) => void;
   decreaseQuantity: (productId: number) => void; // Mengurangi 1
   removeItem: (productId: number) => void; // Menghapus item (berapapun jumlahnya)
   clearCart: () => void;
@@ -50,20 +51,41 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   }, [cartItems]);
 
   // Fungsi menambah 1 (atau menambah item baru)
-  const addToCart = (product: Product) => {
+  const addToCart = (product: Product | ProductDetail, quantity: number) => {
     setCartItems((prevItems) => {
       const existingItem = prevItems.find((item) => item.id === product.id);
+      
       if (existingItem) {
         // Jika ada, tambah quantity
         return prevItems.map((item) =>
           item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
+            ? { ...item, quantity: item.quantity + quantity } // Tambah sebanyak 'quantity'
             : item
         );
       }
-      // Jika baru, tambahkan ke array dengan quantity 1
-      // 6. FIX: Pastikan data produk lengkap saat menambah
-      return [...prevItems, { ...product, quantity: 1 }];
+      
+      // Jika baru, tambahkan ke array
+      // Kita perlu pastikan data yg disimpan adalah format 'Product' (dengan thumbnail_url)
+      let thumbnail: string;
+      if ('thumbnail_url' in product) {
+        thumbnail = product.thumbnail_url; // Tipe Product
+      } else {
+        thumbnail = product.images[0] || ''; // Tipe ProductDetail
+      }
+
+      const productToAdd: CartItem = {
+        id: product.id,
+        name: product.name,
+        slug: product.slug,
+        price: product.price,
+        price_formatted: product.price_formatted,
+        stock: product.stock,
+        weight_gram: product.weight_gram,
+        thumbnail_url: thumbnail,
+        quantity: quantity, // Set kuantitas awal
+      };
+
+      return [...prevItems, productToAdd];
     });
   };
 
@@ -89,6 +111,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     setCartItems((prevItems) => 
       prevItems.filter(item => item.id !== productId)
     );
+    toast.success("1 produk telah dihapus");
   };
 
   const clearCart = () => {
