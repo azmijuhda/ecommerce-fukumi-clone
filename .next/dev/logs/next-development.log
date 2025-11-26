@@ -1,0 +1,6 @@
+[00:00:01.009] Server  LOG      ✓ Ready in 752ms
+[00:00:03.723] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:03.839] Browser LOG     [{"id":3,"name":"FUKUMI Beras Porang Box Sachet","price":63000,"price_formatted":"Rp 63.000","quantity":1,"slug":"fukumi-beras-porang-box-sachet","stock":100,"thumbnail_url":"https://fukumi-analytics.geogiven.tech/be_fukumi_ecommerce/img/box.jpg","weight_gram":280}]
+[00:00:03.839] Browser WARN    Image with src "/fukumi-logo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:00:03.839] Browser WARN    Image with src "/fukumi-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:00:13.594] Browser LOG     [{"id":3,"name":"FUKUMI Beras Porang Box Sachet","price":63000,"price_formatted":"Rp 63.000","quantity":2,"slug":"fukumi-beras-porang-box-sachet","stock":100,"thumbnail_url":"https://fukumi-analytics.geogiven.tech/be_fukumi_ecommerce/img/box.jpg","weight_gram":280}]
