@@ -1,7 +1,7 @@
 import apiClient from '@/lib/api';
 import { FullOrder, ApiDetailResponse } from '@/types';
 import { notFound } from 'next/navigation';
-import { CheckCircle, Truck, Package, FileText, PackageSearch, XCircle } from 'lucide-react';
+import { CheckCircle, Truck, Package, FileText, PackageSearch, XCircle, Link } from 'lucide-react';
 
 // Fungsi helper untuk memformat Rupiah
 const formatRupiah = (numberString: string) => {
@@ -123,6 +123,27 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
   return (
     <div className="bg-gray-50 py-16">
       <div className="container mx-auto px-6 max-w-4xl">
+
+        {order.payment_status === 'pending' && (
+            <div className="mb-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div className="flex items-center gap-3">
+                    <div className="bg-yellow-100 p-2 rounded-full text-yellow-700">
+                        <Package size={24} />
+                    </div>
+                    <div>
+                        <h3 className="font-bold text-yellow-800">Menunggu Pembayaran</h3>
+                        <p className="text-sm text-yellow-700">Selesaikan pembayaran agar pesanan diproses.</p>
+                    </div>
+                </div>
+                <Link 
+                    href={`/order/${order.order_number}/payment`}
+                    className="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-6 rounded-lg transition-colors whitespace-nowrap"
+                >
+                    Bayar Sekarang
+                </Link>
+            </div>
+        )}
+
         <div className="bg-white rounded-lg shadow-lg p-8">
           
           {/* Header */}

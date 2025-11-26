@@ -10,12 +10,12 @@ import Select from 'react-select';
 import { Province, City, District, SelectOption } from "@/types";
 
 const paymentMethods = [
-  { id: 'va_bca', img: 'bca.png', fee : 4000, percent : 0, name: 'BCA Virtual Account' },
-  { id: 'va_mandiri', img: 'mandiri.png', fee : 4000, percent : 0, name: 'Mandiri Virtual Account' },
-  { id: 'dana', img: 'dana.png', fee : 0, percent : 1.5, name: 'DANA' },
-  { id: 'alfamart', img: 'alfamart.png', fee : 5000, percent : 0, name: 'Alfamart' },
-  { id: 'credit_card', img: 'master-card.png', fee : 2000, percent : 5, name: 'Kartu Kredit/Debit' },
-  { id: 'qris', img: 'qris.png', fee : 0, percent : 0.7, name: 'QRIS' },
+  { id: 'va_bca', img: 'bca.png', fee : 0, percent : 0, name: 'BCA Virtual Account' },
+  { id: 'bank_transfer', img: 'bca.png', fee : 0, percent : 0, name: 'Bank Transfer BCA' },
+  // { id: 'dana', img: 'dana.png', fee : 0, percent : 1.5, name: 'DANA' },
+  // { id: 'alfamart', img: 'alfamart.png', fee : 5000, percent : 0, name: 'Alfamart' },
+  // { id: 'credit_card', img: 'master-card.png', fee : 2000, percent : 5, name: 'Kartu Kredit/Debit' },
+  // { id: 'qris', img: 'qris.png', fee : 0, percent : 0.7, name: 'QRIS' },
 ];
 
 export default function CheckoutPage() {
@@ -245,7 +245,7 @@ export default function CheckoutPage() {
       toast.success('Order berhasil dibuat.');
       clearCart();
       const orderNumber = response.data.order_number;
-      router.push(`/order/${orderNumber}`);
+      router.push(`/order/${orderNumber}/payment`);
     } catch (err: any) {
       console.error("Gagal membuat order:", err);
       setError(err.response?.data?.message || "Terjadi kesalahan. Silakan coba lagi.");

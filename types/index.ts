@@ -121,7 +121,10 @@ export interface FullOrder {
   payment_gateway_fee: string;
   grand_total_amount: string;
   
-  payment_status: 'pending' | 'paid' | 'failed' | 'expired';
+  payment_bank: string;
+  payment_account_number: string;
+  payment_account_holder: string;
+  payment_status: 'pending' | 'waiting_approval' | 'paid' | 'failed';
   order_status: 'pending' | 'processing' | 'shipped' | 'completed' | 'cancelled';
   
   created_at: string; // ISO date string
