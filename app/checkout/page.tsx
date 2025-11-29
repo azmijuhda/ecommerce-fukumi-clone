@@ -10,8 +10,8 @@ import Select from 'react-select';
 import { Province, City, District, SelectOption } from "@/types";
 
 const paymentMethods = [
-  { id: 'va_bca', img: 'bca.png', fee : 0, percent : 0, name: 'BCA Virtual Account' },
-  { id: 'bank_transfer', img: 'bca.png', fee : 0, percent : 0, name: 'Bank Transfer BCA' },
+  { id: 'va_bca', img: 'bca.png', fee : 0, percent : 0, name: 'BCA Virtual Account'},
+  { id: 'bank_transfer', img: 'bca.png', fee : 0, percent : 0, name: 'Bank Transfer BCA'},
   // { id: 'dana', img: 'dana.png', fee : 0, percent : 1.5, name: 'DANA' },
   // { id: 'alfamart', img: 'alfamart.png', fee : 5000, percent : 0, name: 'Alfamart' },
   // { id: 'credit_card', img: 'master-card.png', fee : 2000, percent : 5, name: 'Kartu Kredit/Debit' },
@@ -21,12 +21,6 @@ const paymentMethods = [
 export default function CheckoutPage() {
   const { cartItems, totalPrice, clearCart } = useCart();
   const router = useRouter();
-  
-  if (cartItems.length === 0) {
-      router.push('/shop');
-      toast.error("Your cart is empty.");
-      return;
-    }
   // 1. State untuk menampung data form
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -35,6 +29,8 @@ export default function CheckoutPage() {
   
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const [provinces, setProvinces] = useState<SelectOption[]>([]);
   const [cities, setCities] = useState<SelectOption[]>([]);
@@ -57,6 +53,15 @@ export default function CheckoutPage() {
   const [shippingCost, setShippingCost] = useState(0); // Tetap 0 untuk sekarang
   const [paymentFee, setPaymentFee] = useState(0);
   const [grandTotal, setGrandTotal] = useState(totalPrice);
+
+  useEffect(() => {
+    // Cek jika keranjang kosong DAN kita sudah di client-side (totalPrice 0)
+    // Kita gunakan totalPrice > 0 atau cartItems.length sebagai indikator
+    if (cartItems.length === 0 && !isSuccess) {
+       toast.error("Keranjang Anda kosong, silakan belanja dulu.");
+       router.push('/shop'); // Redirect aman di sini
+    }
+  }, [cartItems, router, isSuccess]);
 
   useEffect(() => {
     const fetchProvinces = async () => {
@@ -183,11 +188,10 @@ export default function CheckoutPage() {
   // 2. Fungsi untuk submit order
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (cartItems.length === 0) {
-      setError("Your cart is empty.");
-      return;
-    }
+
+    if (isLoading) return; 
+
+    if (cartItems.length === 0) return;
 
     if (!selectedPaymentMethod) {
       toast.error("Mohon pilih metode pembayaran."); // Tampilkan notifikasi (Toast)
@@ -209,6 +213,7 @@ export default function CheckoutPage() {
     const cityName = selectedCity?.label || "";
     const districtName = selectedDistrict?.label || "N/A";
     const postalCode = selectedPostalCode?.label || "00000";
+    const paymentMethod = selectedPaymentMethod || "";
 
     const referralCode = Cookies.get("fukumi_ref") || null;
     const orderItems = cartItems.map(item => ({
@@ -236,20 +241,34 @@ export default function CheckoutPage() {
       shipping_cost: shippingCost, // TODO: Integrasi biaya ongkir
       payment_gateway_fee: paymentFee,
       grand_total_amount: grandTotal,
+      payment_method: paymentMethod
     };
 
-    console.log("payload : ",payload)
-
    try {
+      // 1. Kirim data ke Backend
+      // Simpan response ke variabel agar bisa ambil order_number
       const response = await apiClient.post('/order', payload);
-      toast.success('Order berhasil dibuat.');
+
+      setIsSuccess(true);
+
+      // 2. Tampilkan notifikasi sukses
+      toast.success('Order berhasil dibuat. Silakan lakukan pembayaran.');
+      
+      // 3. Kosongkan keranjang
       clearCart();
+      
+      // 4. Ambil nomor order dari response API
       const orderNumber = response.data.order_number;
-      router.push(`/order/${orderNumber}/payment`);
+
+      // 5. Redirect ke halaman Payment dengan jeda (untuk menghindari error state)
+        // ARAHKAN KE HALAMAN PAYMENT
+      router.push(`/order/${orderNumber}/payment`); 
+
     } catch (err: any) {
       console.error("Gagal membuat order:", err);
       setError(err.response?.data?.message || "Terjadi kesalahan. Silakan coba lagi.");
       toast.error(err.response?.data?.message || "Gagal membuat order.");
+      setIsLoading(false);
     } finally {
       setIsLoading(false);
     }
@@ -448,12 +467,34 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span>Biaya Ongkos Kirim</span>
-                  <span>Rp {shippingCost.toLocaleString()}</span>
+                  {shippingCost === 0 ? (
+                    <div className="flex items-center gap-2">
+                        {/* Harga Coret (Psikologi Diskon) */}
+                        <span className="text-gray-400 line-through text-xs">Rp 20.000</span>
+                        {/* Badge Gratis */}
+                        <span className="text-primary font-bold bg-green-100 px-2 py-0.5 rounded text-xs border border-green-200">
+                          GRATIS
+                        </span>
+                    </div>
+                  ) : (
+                    <span>Rp {shippingCost.toLocaleString()}</span>
+                  )}
                 </div>
                 <div className="flex justify-between items-center text-gray-600">
                   <span>Biaya Transaksi</span>
                   {/* Gunakan state 'paymentFee' */}
-                  <span>Rp {paymentFee.toLocaleString('id-ID', { minimumFractionDigits: 0 })}</span>
+                  {paymentFee === 0 ? (
+                    <div className="flex items-center gap-2">
+                        {/* Harga Coret (Psikologi Diskon) */}
+                        <span className="text-gray-400 line-through text-xs">Rp 1.000</span>
+                        {/* Badge Gratis */}
+                        <span className="text-primary font-bold bg-green-100 px-2 py-0.5 rounded text-xs border border-green-200">
+                          GRATIS
+                        </span>
+                    </div>
+                  ) : (
+                    <span>Rp {paymentFee.toLocaleString('id-ID', { minimumFractionDigits: 0 })}</span>
+                  )}
                 </div>
                 <div className="mt-4 flex justify-between items-center font-bold text-xl border-t pt-2">
                   <span>Total</span>

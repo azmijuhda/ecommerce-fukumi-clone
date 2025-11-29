@@ -1,11 +1,16 @@
 import Link from "next/link"
 import Image from 'next/image'
+import { Phone } from "lucide-react";
 
 function Footer() {
+  const waNumber = "6281130777887"; 
+  const message = "Halo Admin Fukumi, saya butuh bantuan.";
+  const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+
   return (
-    <footer className="bg-primary-dark text-white py-8">
+    <footer className="bg-primary-dark text-white py-10">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
               {/* <h3 className="text-xl font-bold mb-4">Fukumi</h3> */}
               <Image src="/fukumi-white.png" alt="Fukumi Logo" width={120} height={40} className="object-contain mb-4" />
@@ -19,8 +24,36 @@ function Footer() {
                 <li><Link href="/track" className="text-white hover:text-primary">Lacak Pesanan</Link></li>
               </ul>
             </div>
+
             <div>
-              <h3 className="text-xl font-bold mb-4">Follow Us</h3>
+              <h3 className="text-lg font-bold mb-4">Hubungi Kami</h3>
+              <ul className="space-y-3 text-sm">
+                <li>
+                  <a 
+                    href={waLink}
+                    target="_blank"
+                    rel="noopener noreferrer" 
+                    className="flex items-center gap-2 text-white/80 hover:text-white group"
+                  >
+                    <div className="bg-white/10 p-1.5 rounded-full group-hover:bg-green-600 transition-colors">
+                        <Phone size={16} />
+                    </div>
+                    <span>WhatsApp CS</span>
+                  </a>
+                </li>
+                <li className="text-white/80">
+                    Senin - Jumat<br/>
+                    08.00 - 16.00 WIB
+                </li>
+                <li className="text-white/80">
+                    Sabtu<br/>
+                    08.00 - 13.00 WIB
+                </li>
+              </ul>
+            </div>
+            
+            <div>
+              <h3 className="text-xl font-bold mb-4">Ikuti kami</h3>
               <div className="flex space-x-4">
                 <Link href="https://www.instagram.com/fukumi.id/" className="text-white hover:text-primary">
                   <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

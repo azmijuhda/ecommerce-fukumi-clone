@@ -124,6 +124,8 @@ export interface FullOrder {
   payment_bank: string;
   payment_account_number: string;
   payment_account_holder: string;
+  payment_method : string;
+  payment_expired : string;
   payment_status: 'pending' | 'waiting_approval' | 'paid' | 'failed';
   order_status: 'pending' | 'processing' | 'shipped' | 'completed' | 'cancelled';
   

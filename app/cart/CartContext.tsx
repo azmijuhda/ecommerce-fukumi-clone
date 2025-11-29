@@ -47,7 +47,6 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     if (typeof window !== 'undefined') {
       localStorage.setItem('fukumi_cart', JSON.stringify(cartItems));
     }
-    console.log(cartItems);
   }, [cartItems]);
 
   // Fungsi menambah 1 (atau menambah item baru)

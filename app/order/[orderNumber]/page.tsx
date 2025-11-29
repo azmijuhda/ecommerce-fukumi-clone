@@ -1,7 +1,10 @@
 import apiClient from '@/lib/api';
 import { FullOrder, ApiDetailResponse } from '@/types';
 import { notFound } from 'next/navigation';
-import { CheckCircle, Truck, Package, FileText, PackageSearch, XCircle, Link } from 'lucide-react';
+import { CheckCircle, Truck, Package, FileText, PackageSearch, XCircle, Clock, PackageCheck } from 'lucide-react';
+import Link from 'next/link';
+import CopyButton from '@/components/CopyButton';
+import CompleteOrderButton from '@/components/CompleteOrderButton';
 
 // Fungsi helper untuk memformat Rupiah
 const formatRupiah = (numberString: string) => {
@@ -23,6 +26,15 @@ const formatDate = (dateString: string) => {
     hour: '2-digit',
     minute: '2-digit',
   });
+};
+
+const getPaymentMethodName = (code: string) => {
+  const methods: Record<string, string> = {
+    'va_bca': 'BCA Virtual Account',
+    'bank_transfer': 'Bank Transfer BCA',
+  };
+  // Kembalikan nama yang cocok, atau kodenya sendiri jika tidak ada di daftar
+  return methods[code] || code || '-';
 };
 
 const statusOrder = (statusString : string) => {
@@ -80,7 +92,7 @@ function StatusIndicator({ status }: { status: FullOrder['order_status'] }) {
   return (
     <div className="flex justify-between items-start mb-8 pt-2">
       {steps.map((step, index) => (
-        <div key={step.name} className="flex-1 text-center">
+        <div key={step.status} className="flex-1 text-center">
           <div 
             className={`mx-auto w-12 h-12 rounded-full flex items-center justify-center
                         ${index <= currentStatusIndex ? 'bg-primary text-white' : 'bg-gray-200 text-gray-500'}`}
@@ -100,6 +112,9 @@ function StatusIndicator({ status }: { status: FullOrder['order_status'] }) {
 // Halaman Utama (Server Component)
 export default async function OrderStatusPage({ params }: { params: Promise<{ orderNumber: string }> }) {
   const order = await getOrder((await params).orderNumber);
+  const waNumber = "6281130777887"; 
+  const helpMessage = `Halo Admin, saya butuh bantuan untuk order #${order?.order_number}`;
+  const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(helpMessage)}`;
 
   if (!order) {
     return notFound(); // Tampilkan 404 jika order tidak ditemukan
@@ -144,6 +159,20 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
             </div>
         )}
 
+        {order.payment_status === 'waiting_approval' && (
+            <div className="mb-6 bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-4">
+                <div className="bg-gray-100 p-2 rounded-full text-gray-600 mt-1 flex-shrink-0">
+                    <Clock size={24} />
+                </div>
+                <div>
+                    <h3 className="font-bold text-gray-600 text-lg">Pembayaran Sedang Diverifikasi</h3>
+                    <p className="text-gray-500 mt-1 leading-relaxed">
+                        Bukti transfer Anda sudah diterima. Status pesanan akan otomatis berubah setelah pembayaran dikonfirmasi.
+                    </p>
+                </div>
+            </div>
+        )}
+
         <div className="bg-white rounded-lg shadow-lg p-8">
           
           {/* Header */}
@@ -153,37 +182,77 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
                 Pesanan {statusOrder(order.order_status)}
               </h2>
               <p className="text-gray-600">Terima kasih, {order.customer_name}.</p>
-              <span className="text-sm text-gray-500 block mt-2">
-                Nomor Invoice: <strong className="text-gray-700">{order.order_number}</strong>
-              </span>
+              <div className="text-sm text-gray-500 block mt-2 flex items-center">
+                Nomor Invoice: <strong className="text-gray-700 ml-2">{order.order_number}</strong> 
+                <CopyButton text={order.order_number} textMessage="Nomor Invoice"/>
+              </div>
               <span className="text-sm text-gray-500">
                 Tanggal Pesanan: {formatDate(order.created_at)}
               </span>
             </div>
             {/* Tombol Download PDF */}
-            <a 
-              href={`${process.env.NEXT_PUBLIC_API_BASE_URL}/order/${order.order_number}/invoice/download`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 md:mt-0 bg-primary-dark hover:bg-black text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors"
-            >
-              <FileText size={18} />
-              Unduh Invoice (PDF)
-            </a>
+            {order.payment_status === 'paid' && (
+                <a 
+                  href={`${process.env.NEXT_PUBLIC_API_BASE_URL}/order/${order.order_number}/invoice/download`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-primary hover:bg-primary-dark text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors"
+                >
+                  <FileText size={18} />
+                  Unduh Invoice (PDF)
+                </a>
+            )}
           </div>
           
           {/* Status Pesanan */}
           <div className="mb-8">
             <h3 className="text-xl font-bold text-gray-800 mb-4">Status Pesanan</h3>
             <StatusIndicator status={order.order_status} />
+
+            {/* INFO RESI & TOMBOL TERIMA */}
+            {['shipped', 'completed'].includes(order.order_status) && order.shipping?.tracking_number && (
+                <div className="mt-6 bg-green-50 border border-green-200 rounded-lg p-5">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div className="flex items-start gap-3 w-full">
+                            <div className="bg-green-100 p-2 rounded-full text-green-600 mt-1 flex-shrink-0">
+                                {order.order_status === 'shipped' ? (<Truck size={24} /> ) : (<PackageCheck size={24}/>)}
+                            </div>
+                            <div className="flex-1">
+                                <h4 className="font-bold text-green-900">
+                                    {order.order_status === 'completed' ? 'Pesanan Diterima' : 'Pesanan Sedang Dikirim'}
+                                </h4>
+                                <p className="text-green-700 text-sm mb-2">
+                                    {order.order_status === 'completed' ? 'Pesanan Selesai' : 'Paket Anda sedang dalam perjalanan menggunakan kurir' }
+                                    {order.order_status === 'shipped' && (<span className="font-semibold uppercase"> {order.shipping.courier || 'Ekspedisi'}.</span>)}
+                                </p>
+                                
+                                <div className="flex items-center gap-2">
+                                  <span className="text-sm text-green-600">No. Resi:</span>
+                                  <code className="font-mono text-sm font-medium text-gray-800 bg-white px-3 py-1 rounded border border-green-100 select-all">
+                                      {order.shipping.tracking_number}
+                                  </code>
+                                  <CopyButton text={order.shipping.tracking_number} textMessage="No. Resi"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* 4. TAMPILKAN TOMBOL 'PESANAN DITERIMA' HANYA JIKA MASIH 'SHIPPED' */}
+                    {order.order_status === 'shipped' && (
+                        <div className="mt-4 border-t border-green-200 flex justify-end">
+                             <CompleteOrderButton orderNumber={order.order_number} />
+                        </div>
+                    )}
+                </div>
+            )}
           </div>
 
           {/* Ringkasan Pesanan */}
           <div className="mb-8">
             <h3 className="text-xl font-bold text-gray-800 mb-4">Ringkasan Pesanan</h3>
             <div className="space-y-4">
-              {order.items.map((item) => (
-                <div key={item.id} className="flex justify-between items-center">
+              {order.items.map((item,index) => (
+                <div key={item.id || index} className="flex justify-between items-center">
                   <div>
                     <span className="font-semibold text-gray-800">{item.product_name}</span>
                     <p className="text-sm text-gray-600">
@@ -226,14 +295,23 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
                   <span>Biaya Transaksi:</span>
                   <span>{formatRupiah(order.payment_gateway_fee)}</span>
                 </div>
+                <div className="flex justify-between text-gray-700">
+                  <span>Metode Pembayaran:</span>
+                  <span className="font-medium text-gray-900 text-right">
+                    {getPaymentMethodName(order.payment_method)}
+                  </span>
+                </div>
                 <div className="flex justify-between text-xl font-bold text-gray-900 border-t pt-2 mt-2">
                   <span>Total:</span>
                   <span>{formatRupiah(order.grand_total_amount)}</span>
                 </div>
-                <div className="flex justify-between text-gray-700">
-                  <span>Status Pembayaran:</span>
-                  <span className={`font-semibold capitalize ${paymentStatusColors[order.payment_status] || 'text-gray-700'}`}>
-                    {order.payment_status}
+                <div className="flex justify-between items-center bg-gray-100 p-3 rounded-lg mt-2">
+                  <span className="text-gray-600 font-medium">Status Pembayaran</span>
+                  <span className={`px-2 py-1 rounded text-xs font-bold uppercase
+                    ${order.payment_status === 'paid' ? 'bg-green-200 text-green-800' : 
+                      order.payment_status === 'waiting_approval' ? 'bg-yellow-200 text-yellow-800' : 
+                      'bg-gray-200 text-gray-800'}`}>
+                    {order.payment_status.replace('_', ' ')}
                   </span>
                 </div>
               </div>
@@ -241,6 +319,19 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
           </div>
 
         </div>
+      </div>
+      <div className="text-center mt-8">
+        <p className="text-sm text-gray-500">
+            Butuh bantuan?{' '}
+            <a 
+                href={waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
+            >
+                Hubungi Admin via WhatsApp
+            </a>
+        </p>
       </div>
     </div>
   );

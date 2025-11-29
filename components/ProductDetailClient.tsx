@@ -92,11 +92,11 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
           {/* === KOLOM 2: INFO PRODUK (TENGAH) === */}
           <div className="w-full lg:w-3/5 mt-6 lg:mt-0">
             <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">{product.name}</h1>
-            <div className="flex items-center space-x-2 mt-2 text-sm text-gray-500">
+            {/* <div className="flex items-center space-x-2 mt-2 text-sm text-gray-500">
               <span>Terjual 10 rb+</span>
               <span className="text-gray-300">|</span>
               <span>⭐ 5 (3.753 rating)</span>
-            </div>
+            </div> */}
             <div className="mt-4">
               <span className="text-3xl font-bold text-gray-900">{product.price_formatted}</span>
               {/* <span className="text-gray-400 line-through ml-2">Rp210.000</span> */}

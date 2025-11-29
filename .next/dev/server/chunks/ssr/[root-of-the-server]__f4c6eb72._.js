@@ -40,7 +40,6 @@ const CartProvider = ({ children })=>{
         // Hanya simpan ke localStorage jika di browser
         if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
         ;
-        console.log(cartItems);
     }, [
         cartItems
     ]);
@@ -126,7 +125,7 @@ const CartProvider = ({ children })=>{
         children: children
     }, void 0, false, {
         fileName: "[project]/app/cart/CartContext.tsx",
-        lineNumber: 138,
+        lineNumber: 137,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };

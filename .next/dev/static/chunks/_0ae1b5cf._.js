@@ -44,7 +44,6 @@ const CartProvider = ({ children })=>{
             if ("TURBOPACK compile-time truthy", 1) {
                 localStorage.setItem('fukumi_cart', JSON.stringify(cartItems));
             }
-            console.log(cartItems);
         }
     }["CartProvider.useEffect"], [
         cartItems
@@ -132,7 +131,7 @@ const CartProvider = ({ children })=>{
         children: children
     }, void 0, false, {
         fileName: "[project]/app/cart/CartContext.tsx",
-        lineNumber: 138,
+        lineNumber: 137,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
