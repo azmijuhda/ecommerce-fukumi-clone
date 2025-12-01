@@ -1,0 +1,34 @@
+{
+  "app": {
+    "[project]/app/_not-found/page": [
+      "static/media/a626ed2fbe2db1bf-s.p.45f567a3.woff2"
+    ],
+    "[project]/app/cart/page": [
+      "static/media/a626ed2fbe2db1bf-s.p.45f567a3.woff2"
+    ],
+    "[project]/app/checkout/page": [
+      "static/media/a626ed2fbe2db1bf-s.p.45f567a3.woff2"
+    ],
+    "[project]/app/order/[orderNumber]/page": [
+      "static/media/a626ed2fbe2db1bf-s.p.45f567a3.woff2"
+    ],
+    "[project]/app/order/[orderNumber]/payment/page": [
+      "static/media/a626ed2fbe2db1bf-s.p.45f567a3.woff2"
+    ],
+    "[project]/app/page": [
+      "static/media/a626ed2fbe2db1bf-s.p.45f567a3.woff2"
+    ],
+    "[project]/app/shop/[slug]/page": [
+      "static/media/a626ed2fbe2db1bf-s.p.45f567a3.woff2"
+    ],
+    "[project]/app/shop/page": [
+      "static/media/a626ed2fbe2db1bf-s.p.45f567a3.woff2"
+    ],
+    "[project]/app/track/page": [
+      "static/media/a626ed2fbe2db1bf-s.p.45f567a3.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}
