@@ -185,6 +185,21 @@ export default function CheckoutPage() {
 
   }, [selectedPaymentMethod, totalPrice, shippingCost]);
 
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value;
+    
+    // Hanya izinkan angka
+    if (!/^\d*$/.test(value)) return;
+
+    // Mencegah user mengetik '0' di awal (Auto-correct)
+    // Karena sudah ada +62 di depan, user harusnya ngetik 8...
+    if (value.startsWith('0')) {
+      value = value.substring(1);
+    }
+
+    setPhone(value);
+  };
+
   // 2. Fungsi untuk submit order
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -192,6 +207,16 @@ export default function CheckoutPage() {
     if (isLoading) return; 
 
     if (cartItems.length === 0) return;
+
+    if (phone.length < 9) { 
+        toast.error("Nomor HP terlalu pendek.");
+        return;
+    }
+    
+    if (!phone.startsWith("8")) {
+        toast.error("Nomor HP harus diawali angka 8 (contoh: 812...)");
+        return;
+    }
 
     if (!selectedPaymentMethod) {
       toast.error("Mohon pilih metode pembayaran."); // Tampilkan notifikasi (Toast)
@@ -221,12 +246,13 @@ export default function CheckoutPage() {
       quantity: item.quantity,
       price_at_purchase: item.price,
     }));
+    const formattedPhone = "62" + phone;
 
     // 5. Buat payload lengkap untuk dikirim ke Laravel
     const payload = {
       customer_name: name,
       customer_email: email,
-      customer_phone: phone,
+      customer_phone: formattedPhone,
       
       shipping_address_line: address, // Nama jalan, RT/RW
       shipping_district: districtName, // Misal: "Waru"
@@ -324,13 +350,23 @@ export default function CheckoutPage() {
                 />
               </div>
               <div className="mb-4">
-                <label htmlFor="phone" className="block text-gray-700 font-bold mb-2">Nomor HP</label>
-                <input 
-                  type="tel" id="phone" required
-                  className="w-full px-3 py-2 border rounded-lg border-[#8e8e8e] hover:border-[#777777] focus:border-[#369d66] focus:shadow-[0_0_0_1px_#369d66] focus:ring-0 focus:outline-none"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
+                <label htmlFor="phone" className="block text-gray-700 font-bold mb-2">Nomor HP / WhatsApp</label>
+                <div className="relative">
+                    <input 
+                    type="tel" 
+                    id="phone" 
+                    required 
+                    className="w-full px-3 py-2 border rounded-lg pl-14 border-[#8e8e8e] hover:border-[#777777] focus:border-[#369d66] focus:shadow-[0_0_0_1px_#369d66] focus:ring-0 focus:outline-none" // Tambah padding kiri untuk kode negara
+                    value={phone}
+                    onChange={handlePhoneChange} // Panggil handler kustom
+                    placeholder="81234567890"
+                    />
+                    {/* Hiasan Kode Negara Indonesia */}
+                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2 flex items-center pointer-events-none">
+                        <span className="text-gray-500 font-medium border-r pr-2 border-gray-300">+62</span>
+                    </div>
+                </div>
+                {/* <p className="text-xs text-gray-500 mt-1">*Tanpa angka 0 atau +62 di depan</p> */}
               </div>
               <div className="mb-4">
                 <label htmlFor="province" className="block text-gray-700 font-bold mb-2">Provinsi</label>

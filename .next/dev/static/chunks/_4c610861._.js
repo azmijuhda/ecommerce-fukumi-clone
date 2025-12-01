@@ -10,7 +10,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/axios/lib/axios.js [app-client] (ecmascript)");
 ;
 // Sesuaikan URL ini dengan backend Laravel Anda
-const API_BASE_URL = ("TURBOPACK compile-time value", "https://admin-ecommerce.fukumi.co.id/api") || 'http://localhost:8000/api';
+const API_BASE_URL = ("TURBOPACK compile-time value", "https://fukumi-analytics.geogiven.tech/be_fukumi_ecommerce/api") || 'http://localhost:8000/api';
 const apiClient = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].create({
     baseURL: API_BASE_URL,
     headers: {
