@@ -1,9 +1,0 @@
-{
-  "/cart/page": "app/cart/page.js",
-  "/checkout/page": "app/checkout/page.js",
-  "/order/[orderNumber]/page": "app/order/[orderNumber]/page.js",
-  "/order/[orderNumber]/payment/page": "app/order/[orderNumber]/payment/page.js",
-  "/page": "app/page.js",
-  "/shop/page": "app/shop/page.js",
-  "/track/page": "app/track/page.js"
-}
