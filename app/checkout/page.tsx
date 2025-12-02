@@ -383,7 +383,7 @@ export default function CheckoutPage() {
                 />
               </div>
               <div className="mb-4">
-                <label htmlFor="city" className="block text-gray-700 font-bold mb-2">Kota / Kabupaten</label>
+                <label htmlFor="city" className="block text-gray-700 font-bold mb-2">Kabupaten/Kota</label>
                 <Select
                   id="city"
                   instanceId="city-select"
@@ -393,7 +393,7 @@ export default function CheckoutPage() {
                   isSearchable={true}
                   isLoading={isCityLoading}
                   isDisabled={provinces.length === 0}
-                  placeholder={isCityLoading ? "Memuat..." : "Cari kota/kabupaten..."}
+                  placeholder={isCityLoading ? "Memuat..." : "Cari kabupaten/kota..."}
                   required
                   styles={customSelectStyles}
                 />
