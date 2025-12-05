@@ -5,6 +5,7 @@ import { CheckCircle, Truck, Package, FileText, PackageSearch, XCircle, Clock, P
 import Link from 'next/link';
 import CopyButton from '@/components/CopyButton';
 import CompleteOrderButton from '@/components/CompleteOrderButton';
+import LocalDate from '@/components/LocalDate';
 
 // Fungsi helper untuk memformat Rupiah
 const formatRupiah = (numberString: string) => {
@@ -187,7 +188,7 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
                 <CopyButton text={order.order_number} textMessage="Nomor Invoice"/>
               </div>
               <span className="text-sm text-gray-500">
-                Tanggal Pesanan: {formatDate(order.created_at)}
+                Tanggal Pesanan: <LocalDate dateString={order.created_at} />
               </span>
             </div>
             {/* Tombol Download PDF */}
@@ -210,7 +211,7 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
             <StatusIndicator status={order.order_status} />
 
             {/* INFO RESI & TOMBOL TERIMA */}
-            {['shipped', 'completed'].includes(order.order_status) && order.shipping?.tracking_number && (
+            {['shipped', 'completed'].includes(order.order_status) && (
                 <div className="mt-6 bg-green-50 border border-green-200 rounded-lg p-5">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <div className="flex items-start gap-3 w-full">
@@ -226,13 +227,16 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
                                     {order.order_status === 'shipped' && (<span className="font-semibold uppercase"> {order.shipping.courier || 'Ekspedisi'}.</span>)}
                                 </p>
                                 
-                                <div className="flex items-center gap-2">
-                                  <span className="text-sm text-green-600">No. Resi:</span>
-                                  <code className="font-mono text-sm font-medium text-gray-800 bg-white px-3 py-1 rounded border border-green-100 select-all">
-                                      {order.shipping.tracking_number}
-                                  </code>
-                                  <CopyButton text={order.shipping.tracking_number} textMessage="No. Resi"/>
-                                </div>
+
+                                {order.shipping.tracking_number && (
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-sm text-green-600">No. Resi:</span>
+                                    <code className="font-mono text-sm font-medium text-gray-800 bg-white px-3 py-1 rounded border border-green-100 select-all">
+                                        {order.shipping.tracking_number}
+                                    </code>
+                                    <CopyButton text={order.shipping.tracking_number} textMessage="No. Resi"/>
+                                  </div>
+                                )}
                             </div>
                         </div>
                     </div>

@@ -1,0 +1,5 @@
+{
+  "/order/[orderNumber]/page": "app/order/[orderNumber]/page.js",
+  "/page": "app/page.js",
+  "/track/page": "app/track/page.js"
+}

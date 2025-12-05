@@ -7,6 +7,7 @@ import { useParams, useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { Copy, Upload, CheckCircle, ArrowLeft, ReceiptText, XCircle, Clock } from 'lucide-react';
 import Link from 'next/link';
+import LocalDate from '@/components/LocalDate';
 
 const formatRupiah = (amount: number | string) => {
   const num = typeof amount === 'string' ? parseFloat(amount) : amount;
@@ -142,8 +143,8 @@ export default function PaymentPage() {
                             <Clock size={40} className="text-red-500" />
                         </div>
                         <h3 className="text-xl font-bold text-gray-800 mb-2">Maaf, Anda terlambat melakukan pembayaran.</h3>
-                        <p className="text-gray-600 mb-6">
-                            Batas waktu pembayaran untuk pesanan <strong>#{order.order_number}</strong> telah berakhir. Silakan buat pesanan baru jika Anda masih berminat dengan produk ini.
+                        <p className="opacity-90 text-sm">
+                            Batas Waktu: <LocalDate dateString={order.payment_expired} />
                         </p>
                         <Link href="/shop" className="inline-block bg-primary hover:bg-primary-dark text-white font-bold py-3 px-8 rounded-lg transition-colors">
                             Belanja Lagi
