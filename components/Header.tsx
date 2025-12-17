@@ -4,7 +4,7 @@ import { ShoppingCart } from 'lucide-react';
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
-import { useCart } from '@/app/cart/CartContext';
+import { useCart } from '@/app/(main)/cart/CartContext';
 import { usePathname } from 'next/navigation';
 
 function Header() {

@@ -2,13 +2,14 @@
   "headers": {
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
-    "x-next-cache-tags": "_N_T_/layout,_N_T_/track/layout,_N_T_/track/page,_N_T_/track"
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(main)/layout,_N_T_/(main)/track/layout,_N_T_/(main)/track/page,_N_T_/track"
   },
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/track/__PAGE__",
-    "/track",
+    "/!KG1haW4p/track/__PAGE__",
+    "/!KG1haW4p/track",
+    "/!KG1haW4p",
     "/_index"
   ]
 }

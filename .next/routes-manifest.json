@@ -77,6 +77,36 @@
       "namedRegex": "^/checkout(?:/)?$"
     },
     {
+      "page": "/doctor/dashboard",
+      "regex": "^/doctor/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/doctor/dashboard(?:/)?$"
+    },
+    {
+      "page": "/doctor/login",
+      "regex": "^/doctor/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/doctor/login(?:/)?$"
+    },
+    {
+      "page": "/doctor/payouts",
+      "regex": "^/doctor/payouts(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/doctor/payouts(?:/)?$"
+    },
+    {
+      "page": "/doctor/profile",
+      "regex": "^/doctor/profile(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/doctor/profile(?:/)?$"
+    },
+    {
+      "page": "/doctor/transactions",
+      "regex": "^/doctor/transactions(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/doctor/transactions(?:/)?$"
+    },
+    {
       "page": "/favicon.ico",
       "regex": "^/favicon\\.ico(?:/)?$",
       "routeKeys": {},

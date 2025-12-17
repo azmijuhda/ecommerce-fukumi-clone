@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useCart } from '@/app/cart/CartContext';
+import { useCart } from '@/app/(main)/cart/CartContext';
 import { ProductDetail } from '@/types';
 import { ShoppingCart, Share2, Heart, MessageCircle } from 'lucide-react';
 import toast from 'react-hot-toast';

@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /* config anda disini */
-  allowedDevOrigins : ['*']
+  allowedDevOrigins : ['*'],
+  reactStrictMode: false,
 };
 module.exports = nextConfig;

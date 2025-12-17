@@ -1,13 +1,18 @@
 {
+  "/(main)/cart/page": "app/(main)/cart/page.js",
+  "/(main)/checkout/page": "app/(main)/checkout/page.js",
+  "/(main)/order/[orderNumber]/page": "app/(main)/order/[orderNumber]/page.js",
+  "/(main)/order/[orderNumber]/payment/page": "app/(main)/order/[orderNumber]/payment/page.js",
+  "/(main)/page": "app/(main)/page.js",
+  "/(main)/shop/[slug]/page": "app/(main)/shop/[slug]/page.js",
+  "/(main)/shop/page": "app/(main)/shop/page.js",
+  "/(main)/track/page": "app/(main)/track/page.js",
   "/_global-error/page": "app/_global-error/page.js",
   "/_not-found/page": "app/_not-found/page.js",
-  "/cart/page": "app/cart/page.js",
-  "/checkout/page": "app/checkout/page.js",
-  "/favicon.ico/route": "app/favicon.ico/route.js",
-  "/order/[orderNumber]/page": "app/order/[orderNumber]/page.js",
-  "/order/[orderNumber]/payment/page": "app/order/[orderNumber]/payment/page.js",
-  "/page": "app/page.js",
-  "/shop/[slug]/page": "app/shop/[slug]/page.js",
-  "/shop/page": "app/shop/page.js",
-  "/track/page": "app/track/page.js"
+  "/doctor/(dashboard)/dashboard/page": "app/doctor/(dashboard)/dashboard/page.js",
+  "/doctor/(dashboard)/payouts/page": "app/doctor/(dashboard)/payouts/page.js",
+  "/doctor/(dashboard)/profile/page": "app/doctor/(dashboard)/profile/page.js",
+  "/doctor/(dashboard)/transactions/page": "app/doctor/(dashboard)/transactions/page.js",
+  "/doctor/login/page": "app/doctor/login/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js"
 }

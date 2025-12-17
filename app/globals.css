@@ -68,6 +68,203 @@ body {
   color: var(--color-primary);
 }
 
+.hover\:border-primary:hover {
+  border-color: var(--color-primary);
+}
+
 .accent-primary {
   accent-color: var(--color-primary);
+}
+
+@layer utilities {
+  .animate-fade-in-up {
+    animation: fadeInUp 0.4s ease-out forwards;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px); /* Geser dari bawah sedikit */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  /* 1. Wrapper Input */
+  .react-datepicker-wrapper {
+    width: 100% !important;
+    display: block !important;
+  }
+  .react-datepicker__input-container {
+    display: block !important;
+  }
+  .react-datepicker__input-container input {
+    width: 100% !important;
+    padding-left: 2.5rem; /* Icon space */
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    font-size: 0.875rem; /* Text input lebih standar (14px) */
+  }
+
+  /* 2. Container Utama Kalender */
+  .react-datepicker {
+    font-family: inherit !important;
+    border: none !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    padding: 1rem !important; /* Padding dikurangi */
+    width: auto !important;
+    background-color: white !important;
+  }
+
+  /* 3. Header (Bulan & Tahun) */
+  .react-datepicker__header {
+    background-color: white !important;
+    border-bottom: none !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .react-datepicker__current-month {
+    font-size: 1rem !important; /* Ukuran font bulan diperkecil */
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .react-datepicker__day-name {
+    width: 2.25rem !important; /* Lebar kolom diperkecil (36px) */
+    line-height: 2.25rem !important;
+    font-size: 0.75rem !important; /* Font hari lebih kecil */
+    color: #9ca3af !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    margin: 0.1rem !important;
+  }
+
+  /* 4. Tanggal (Angka) - UKURAN PAS */
+  .react-datepicker__day {
+    width: 2.25rem !important; /* LEBAR KOTAK (36px) */
+    line-height: 2.25rem !important; /* TINGGI KOTAK */
+    font-size: 0.875rem !important; /* Font angka (14px) */
+    margin: 0.1rem !important;
+    border-radius: 50% !important; /* Lingkaran */
+    color: #374151 !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .react-datepicker__day:hover {
+    background-color: #f3f4f6 !important;
+  }
+
+  /* 5. Tanggal Terpilih (Start & End) */
+  .react-datepicker__day--selected,
+  .react-datepicker__day--range-start,
+  .react-datepicker__day--range-end {
+    background-color: #369d66 !important; /* Hijau Fukumi */
+    color: white !important;
+    font-weight: bold !important;
+    border-radius: 50% !important;
+    box-shadow: 0 4px 6px -1px rgba(54, 157, 102, 0.3);
+  }
+
+  /* 6. Rentang di Tengah (In Range) */
+  .react-datepicker__day--in-range,
+  .react-datepicker__day--in-selecting-range {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+    border-radius: 50% !important;
+  }
+  
+  /* Fix sudut range start/end */
+  .react-datepicker__day--range-start {
+     border-top-left-radius: 50% !important;
+     border-bottom-left-radius: 50% !important;
+  }
+  .react-datepicker__day--range-end {
+     border-top-right-radius: 50% !important;
+     border-bottom-right-radius: 50% !important;
+  }
+
+  /* 7. Navigasi Panah */
+  .react-datepicker__navigation {
+    top: 1rem !important;
+  }
+  .react-datepicker__navigation--previous {
+    left: 0.5rem !important;
+  }
+  .react-datepicker__navigation--next {
+    right: 0.5rem !important;
+  }
+  
+  .react-datepicker__triangle {
+    display: none !important;
+  }
+  
+  .react-datepicker__day--outside-month {
+    color: #e5e7eb !important;
+  }
+
+  .react-datepicker__close-icon:after {
+    background-color: #9ca3af !important;
+    width: 18px !important;
+    height: 18px !important;
+    vertical-align: baseline !important;
+  }
+
+  .react-datepicker__month-wrapper {
+    display: flex !important;
+    justify-content: space-between !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* 2. Kotak Nama Bulan (Jan, Feb, Mar) */
+  .react-datepicker__month-text {
+    width: 3.5rem !important; /* Lebar kotak bulan */
+    line-height: 2.5rem !important; /* Tinggi kotak */
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0.2rem !important;
+    border-radius: 0.5rem !important; /* Rounded kotak (Pill) */
+    font-size: 0.875rem !important; /* Ukuran font */
+    font-weight: 500 !important;
+    color: #374151 !important; /* Gray-700 */
+    transition: all 0.2s ease-in-out !important;
+  }
+
+  /* 3. Efek Hover Bulan */
+  .react-datepicker__month-text:hover {
+    background-color: #f3f4f6 !important; /* Abu muda */
+    color: #111827 !important;
+    transform: scale(1.05); /* Sedikit membesar saat hover */
+  }
+
+  /* 4. Bulan Terpilih (Selected) - HIJAU FUKUMI */
+  .react-datepicker__month-text--selected,
+  .react-datepicker__month-text--keyboard-selected {
+    background-color: #369d66 !important; /* Primary Green */
+    color: white !important;
+    font-weight: bold !important;
+    box-shadow: 0 4px 6px -1px rgba(54, 157, 102, 0.3) !important;
+  }
+
+  /* 5. Header Tahun (2025) */
+  .react-datepicker__year-read-view--down-arrow,
+  .react-datepicker__month-read-view--down-arrow,
+  .react-datepicker__month-year-read-view--down-arrow {
+    display: none !important; /* Hilangkan panah dropdown kecil */
+  }
+  
+  /* Pastikan container utama tetap konsisten */
+  .react-datepicker {
+    border: none !important;
+    border-radius: 1rem !important;
+    padding: 1.25rem !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  }
 }

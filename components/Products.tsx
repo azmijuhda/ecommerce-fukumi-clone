@@ -1,6 +1,6 @@
 'use client'; 
 
-import { useCart } from "@/app/cart/CartContext"; 
+import { useCart } from "@/app/(main)/cart/CartContext"; 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react"; // 1. Import hook
 import apiClient from "@/lib/api"; // 2. Import API client

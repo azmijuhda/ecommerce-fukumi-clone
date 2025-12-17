@@ -1,13 +1,18 @@
 {
+  "/(main)/cart/page": "/cart",
+  "/(main)/checkout/page": "/checkout",
+  "/(main)/order/[orderNumber]/page": "/order/[orderNumber]",
+  "/(main)/order/[orderNumber]/payment/page": "/order/[orderNumber]/payment",
+  "/(main)/page": "/",
+  "/(main)/shop/[slug]/page": "/shop/[slug]",
+  "/(main)/shop/page": "/shop",
+  "/(main)/track/page": "/track",
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",
-  "/cart/page": "/cart",
-  "/checkout/page": "/checkout",
-  "/favicon.ico/route": "/favicon.ico",
-  "/order/[orderNumber]/page": "/order/[orderNumber]",
-  "/order/[orderNumber]/payment/page": "/order/[orderNumber]/payment",
-  "/page": "/",
-  "/shop/[slug]/page": "/shop/[slug]",
-  "/shop/page": "/shop",
-  "/track/page": "/track"
+  "/doctor/(dashboard)/dashboard/page": "/doctor/dashboard",
+  "/doctor/(dashboard)/payouts/page": "/doctor/payouts",
+  "/doctor/(dashboard)/profile/page": "/doctor/profile",
+  "/doctor/(dashboard)/transactions/page": "/doctor/transactions",
+  "/doctor/login/page": "/doctor/login",
+  "/favicon.ico/route": "/favicon.ico"
 }

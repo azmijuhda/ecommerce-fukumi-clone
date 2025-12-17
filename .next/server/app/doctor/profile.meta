@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/doctor/layout,_N_T_/doctor/(dashboard)/layout,_N_T_/doctor/(dashboard)/profile/layout,_N_T_/doctor/(dashboard)/profile/page,_N_T_/doctor/profile"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/doctor/!KGRhc2hib2FyZCk/profile/__PAGE__",
+    "/doctor/!KGRhc2hib2FyZCk/profile",
+    "/doctor/!KGRhc2hib2FyZCk",
+    "/doctor",
+    "/_index"
+  ]
+}
