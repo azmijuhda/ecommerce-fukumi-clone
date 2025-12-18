@@ -11,7 +11,8 @@ import {
   Package,
   Loader2,
   ArrowDownRight,
-  Minus
+  Minus,
+  Link
 } from 'lucide-react';
 import { 
   AreaChart, 
@@ -89,9 +90,13 @@ export default function DoctorDashboard() {
       minimumFractionDigits: 0,
     }).format(num);
   };
+  
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  };
 
   useEffect(() => {
-    const profileCookie = Cookies.get('doctor_profile');
+    const profileCookie = Cookies.get('doctor_data');
     if (profileCookie) {
         try {
             const user = JSON.parse(profileCookie);
@@ -351,7 +356,7 @@ export default function DoctorDashboard() {
 
             <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-center">
                 <div className="bg-green-50 rounded-full w-16 h-16 flex items-center justify-center mb-4 mx-auto">
-                    <Copy className="text-primary w-8 h-8" />
+                    <Link className="text-primary w-8 h-8" />
                 </div>
                 <h3 className="text-lg font-bold text-gray-800 text-center mb-2">Link Referral Anda</h3>
                 <p className="text-sm text-gray-500 text-center mb-6">
@@ -381,9 +386,9 @@ export default function DoctorDashboard() {
             </div>
             <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm text-gray-600">
-                    <thead className="bg-gray-50 text-gray-800 font-semibold border-b">
+                    <thead className="bg-gray-50 text-gray-800 font-semibold border-b border-gray-100">
                         <tr>
-                            <th className="px-6 py-4">ID Pesanan</th>
+                            <th className="px-6 py-4">No Invoice</th>
                             <th className="px-6 py-4">Tanggal</th>
                             <th className="px-6 py-4">Produk</th>
                             <th className="px-6 py-4">Total</th>
@@ -396,7 +401,7 @@ export default function DoctorDashboard() {
                             dashboardData.last_order.data.map((trx, index) => (
                                 <tr key={index} className="hover:bg-gray-50/50 transition-colors">
                                     <td className="px-6 py-4 font-medium text-gray-900">{trx.order_number}</td>
-                                    <td className="px-6 py-4 whitespace-nowrap">{trx.date}</td>
+                                    <td className="px-6 py-4 whitespace-nowrap">{formatDate(trx.date)}</td>
                                     <td className="px-6 py-4 max-w-[200px] truncate" title={trx.products}>
                                         {trx.products}
                                     </td>

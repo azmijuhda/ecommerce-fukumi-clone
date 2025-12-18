@@ -15,6 +15,7 @@ import {
   Stethoscope, 
   User
 } from 'lucide-react';
+import { json } from 'stream/consumers';
 
 export default function DoctorLoginPage() {
   const router = useRouter();
@@ -41,6 +42,7 @@ export default function DoctorLoginPage() {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
       });
 
+
       // AMBIL DATA DARI RESPONSE BARU
       const { status, message, session_id, user } = response.data;
 
@@ -63,7 +65,8 @@ export default function DoctorLoginPage() {
       }
 
     } catch (error: any) {
-      // ... error handling ...
+        toast.error('Username atau password salah.');
+
     } finally {
       setIsLoading(false);
     }
@@ -80,14 +83,14 @@ export default function DoctorLoginPage() {
             <ArrowLeft size={16} /> Kembali ke Beranda
         </Link> */}
 
-        <div className="max-w-md w-full mx-auto">
+        <div className="max-w-md w-full mx-auto animate-fade-in-down">
             {/* Logo Mobile (Hanya muncul di layar kecil) */}
             <div className="lg:hidden mb-8 flex justify-center">
                 <Image src="/fukumi-logo.png" alt="Fukumi" width={120} height={40} />
             </div>
 
             <div className="mb-10">
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">Dokter Portal</h1>
+                <h1 className="text-3xl font-bold text-primary mb-2">Fukumi Healthcare</h1>
                 <p className="text-gray-500">Masuk untuk mengelola pasien dan melihat perkembangan cashback Anda.</p>
             </div>
 
@@ -169,13 +172,13 @@ export default function DoctorLoginPage() {
       <div className="hidden lg:flex lg:w-1/2 bg-primary relative overflow-hidden items-center justify-center">
         
         {/* Pattern Background Overlay */}
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '30px 30px' }}></div>
+        <div className="absolute inset-0 opacity-40" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '30px 30px' }}></div>
         
         {/* Lingkaran Hiasan */}
         <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-white opacity-5 rounded-full blur-3xl"></div>
         <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-green-900 opacity-20 rounded-full blur-3xl"></div>
 
-        <div className="relative z-10 text-center px-12 max-w-lg">
+        <div className="relative z-10 text-center px-12 max-w-lg animate-fade-in-up">
             <div className="p-4 inline-block mb-6">
                  <Image src="/fukumi-white.png" alt="Fukumi" width={180} height={60} className="object-contain" />
             </div>

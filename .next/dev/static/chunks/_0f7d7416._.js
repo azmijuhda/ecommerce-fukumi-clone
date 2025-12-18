@@ -443,6 +443,7 @@ function ReferralTracker() {
         "ReferralTracker.useEffect": ()=>{
             // 1. Cek apakah ada parameter 'ref' di URL
             const referralCode = searchParams.get('ref');
+            console.log(`Referral Code Ditemukan: ${referralCode}`);
             if (referralCode) {
                 // 2. Jika ada, simpan ke Cookie selama 30 hari
                 __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].set(REFERRAL_COOKIE_KEY, referralCode, {

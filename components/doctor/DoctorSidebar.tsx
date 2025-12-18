@@ -19,8 +19,8 @@ import { useEffect, useState } from 'react';
 const menuItems = [
   { name: 'Dashboard', href: '/doctor/dashboard', icon: LayoutDashboard },
   { name: 'Riwayat Transaksi', href: '/doctor/transactions', icon: ShoppingBag },
-  { name: 'Pencairan Cashback', href: '/doctor/payouts', icon: Wallet },
-  { name: 'Profil & Akun', href: '/doctor/profile', icon: UserCircle },
+  // { name: 'Pencairan Cashback', href: '/doctor/payouts', icon: Wallet },
+  // { name: 'Profil & Akun', href: '/doctor/profile', icon: UserCircle },
 ];
 
 // 1. Definisikan Props untuk Collapse
@@ -37,7 +37,7 @@ export default function DoctorSidebar({ isCollapsed, toggleSidebar }: SidebarPro
 
   useEffect(() => {
     // Ambil nama dari cookie sesuai kode Anda
-    const profileCookie = Cookies.get('doctor_profile');
+    const profileCookie = Cookies.get('doctor_data');
     if (profileCookie) {
         try {
             const user = JSON.parse(profileCookie);

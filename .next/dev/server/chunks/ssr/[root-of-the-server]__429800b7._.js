@@ -123,6 +123,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Loader2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/loader-circle.js [app-ssr] (ecmascript) <export default as Loader2>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$down$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowDownRight$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-down-right.js [app-ssr] (ecmascript) <export default as ArrowDownRight>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$minus$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Minus$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/minus.js [app-ssr] (ecmascript) <export default as Minus>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/link.js [app-ssr] (ecmascript) <export default as Link>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$chart$2f$AreaChart$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/recharts/es6/chart/AreaChart.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$cartesian$2f$Area$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/recharts/es6/cartesian/Area.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$cartesian$2f$XAxis$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/recharts/es6/cartesian/XAxis.js [app-ssr] (ecmascript)");
@@ -163,8 +164,15 @@ function DoctorDashboard() {
             minimumFractionDigits: 0
         }).format(num);
     };
+    const formatDate = (dateString)=>{
+        return new Date(dateString).toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+        });
+    };
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
-        const profileCookie = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].get('doctor_profile');
+        const profileCookie = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].get('doctor_data');
         if (profileCookie) {
             try {
                 const user = JSON.parse(profileCookie);
@@ -225,7 +233,7 @@ function DoctorDashboard() {
                     size: 16
                 }, void 0, false, {
                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                    lineNumber: 156,
+                    lineNumber: 161,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -236,13 +244,13 @@ function DoctorDashboard() {
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                    lineNumber: 157,
+                    lineNumber: 162,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-            lineNumber: 151,
+            lineNumber: 156,
             columnNumber: 5
         }, this));
     if (loading && !dashboardData) {
@@ -254,20 +262,20 @@ function DoctorDashboard() {
                     size: 40
                 }, void 0, false, {
                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                    lineNumber: 164,
+                    lineNumber: 169,
                     columnNumber: 13
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                     children: "Memuat data..."
                 }, void 0, false, {
                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                    lineNumber: 165,
+                    lineNumber: 170,
                     columnNumber: 13
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-            lineNumber: 163,
+            lineNumber: 168,
             columnNumber: 9
         }, this);
     }
@@ -276,7 +284,7 @@ function DoctorDashboard() {
         children: "Data tidak tersedia."
     }, void 0, false, {
         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-        lineNumber: 170,
+        lineNumber: 175,
         columnNumber: 30
     }, this);
     // --- 2. UPDATE LOGIKA CHART DATA ---
@@ -303,7 +311,7 @@ function DoctorDashboard() {
                         className: "mr-1"
                     }, void 0, false, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 192,
+                        lineNumber: 197,
                         columnNumber: 13
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -313,13 +321,13 @@ function DoctorDashboard() {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 193,
+                        lineNumber: 198,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                lineNumber: 191,
+                lineNumber: 196,
                 columnNumber: 9
             }, this);
         } else if (numValue < 0) {
@@ -332,7 +340,7 @@ function DoctorDashboard() {
                         className: "mr-1"
                     }, void 0, false, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 200,
+                        lineNumber: 205,
                         columnNumber: 13
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -342,13 +350,13 @@ function DoctorDashboard() {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 201,
+                        lineNumber: 206,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                lineNumber: 199,
+                lineNumber: 204,
                 columnNumber: 9
             }, this);
         } else {
@@ -361,20 +369,20 @@ function DoctorDashboard() {
                         className: "mr-1"
                     }, void 0, false, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 208,
+                        lineNumber: 213,
                         columnNumber: 13
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                         children: "Sama dengan bulan lalu"
                     }, void 0, false, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 209,
+                        lineNumber: 214,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                lineNumber: 207,
+                lineNumber: 212,
                 columnNumber: 9
             }, this);
         }
@@ -392,7 +400,7 @@ function DoctorDashboard() {
                                 children: "Dashboard Dokter"
                             }, void 0, false, {
                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                lineNumber: 221,
+                                lineNumber: 226,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -404,20 +412,20 @@ function DoctorDashboard() {
                                         children: userName
                                     }, void 0, false, {
                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                        lineNumber: 222,
+                                        lineNumber: 227,
                                         columnNumber: 58
                                     }, this),
                                     ". Berikut performa Anda."
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                lineNumber: 222,
+                                lineNumber: 227,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 220,
+                        lineNumber: 225,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -429,23 +437,23 @@ function DoctorDashboard() {
                             showMonthYearPicker: true,
                             customInput: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(CustomDateInput, {}, void 0, false, {
                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                lineNumber: 231,
+                                lineNumber: 236,
                                 columnNumber: 30
                             }, void 0)
                         }, void 0, false, {
                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                            lineNumber: 226,
+                            lineNumber: 231,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 225,
+                        lineNumber: 230,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                lineNumber: 219,
+                lineNumber: 224,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -463,7 +471,7 @@ function DoctorDashboard() {
                                             children: "Cashback Bulan Ini"
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 242,
+                                            lineNumber: 247,
                                             columnNumber: 25
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -471,20 +479,20 @@ function DoctorDashboard() {
                                             children: dashboardData.cashback.this_month
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 243,
+                                            lineNumber: 248,
                                             columnNumber: 25
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(GrowthIndicator, {
                                             value: dashboardData.cashback.percentage_growth
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 246,
+                                            lineNumber: 251,
                                             columnNumber: 25
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 241,
+                                    lineNumber: 246,
                                     columnNumber: 21
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -493,23 +501,23 @@ function DoctorDashboard() {
                                         size: 24
                                     }, void 0, false, {
                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                        lineNumber: 249,
+                                        lineNumber: 254,
                                         columnNumber: 25
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 248,
+                                    lineNumber: 253,
                                     columnNumber: 21
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                            lineNumber: 240,
+                            lineNumber: 245,
                             columnNumber: 17
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 239,
+                        lineNumber: 244,
                         columnNumber: 13
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -524,7 +532,7 @@ function DoctorDashboard() {
                                             children: "Belum Dicairkan"
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 258,
+                                            lineNumber: 263,
                                             columnNumber: 25
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -532,7 +540,7 @@ function DoctorDashboard() {
                                             children: dashboardData.cashback.unpaid_cashback
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 259,
+                                            lineNumber: 264,
                                             columnNumber: 25
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -540,13 +548,13 @@ function DoctorDashboard() {
                                             children: "Saldo tersedia"
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 262,
+                                            lineNumber: 267,
                                             columnNumber: 26
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 257,
+                                    lineNumber: 262,
                                     columnNumber: 21
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -555,23 +563,23 @@ function DoctorDashboard() {
                                         size: 24
                                     }, void 0, false, {
                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                        lineNumber: 265,
+                                        lineNumber: 270,
                                         columnNumber: 25
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 264,
+                                    lineNumber: 269,
                                     columnNumber: 21
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                            lineNumber: 256,
+                            lineNumber: 261,
                             columnNumber: 17
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 255,
+                        lineNumber: 260,
                         columnNumber: 13
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -586,7 +594,7 @@ function DoctorDashboard() {
                                             children: "Pesanan Bulan ini"
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 274,
+                                            lineNumber: 279,
                                             columnNumber: 25
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -594,7 +602,7 @@ function DoctorDashboard() {
                                             children: dashboardData.total_order.this_month
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 275,
+                                            lineNumber: 280,
                                             columnNumber: 25
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -605,13 +613,13 @@ function DoctorDashboard() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 278,
+                                            lineNumber: 283,
                                             columnNumber: 25
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 273,
+                                    lineNumber: 278,
                                     columnNumber: 21
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -620,23 +628,23 @@ function DoctorDashboard() {
                                         size: 24
                                     }, void 0, false, {
                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                        lineNumber: 283,
+                                        lineNumber: 288,
                                         columnNumber: 25
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 282,
+                                    lineNumber: 287,
                                     columnNumber: 21
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                            lineNumber: 272,
+                            lineNumber: 277,
                             columnNumber: 17
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 271,
+                        lineNumber: 276,
                         columnNumber: 13
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -651,7 +659,7 @@ function DoctorDashboard() {
                                             children: "Pengunjung Link"
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 292,
+                                            lineNumber: 297,
                                             columnNumber: 25
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -659,20 +667,20 @@ function DoctorDashboard() {
                                             children: dashboardData.total_referral_link_visitors.this_month
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 293,
+                                            lineNumber: 298,
                                             columnNumber: 25
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(GrowthIndicator, {
                                             value: dashboardData.total_referral_link_visitors.percentage_growth
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 296,
+                                            lineNumber: 301,
                                             columnNumber: 25
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 291,
+                                    lineNumber: 296,
                                     columnNumber: 21
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -681,29 +689,29 @@ function DoctorDashboard() {
                                         size: 24
                                     }, void 0, false, {
                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                        lineNumber: 299,
+                                        lineNumber: 304,
                                         columnNumber: 25
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 298,
+                                    lineNumber: 303,
                                     columnNumber: 21
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                            lineNumber: 290,
+                            lineNumber: 295,
                             columnNumber: 17
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 289,
+                        lineNumber: 294,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                lineNumber: 237,
+                lineNumber: 242,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -719,12 +727,12 @@ function DoctorDashboard() {
                                     children: "Tren Cashback Mingguan"
                                 }, void 0, false, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 309,
+                                    lineNumber: 314,
                                     columnNumber: 21
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                lineNumber: 308,
+                                lineNumber: 313,
                                 columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -755,7 +763,7 @@ function DoctorDashboard() {
                                                             stopOpacity: 0.2
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                            lineNumber: 317,
+                                                            lineNumber: 322,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("stop", {
@@ -764,18 +772,18 @@ function DoctorDashboard() {
                                                             stopOpacity: 0
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                            lineNumber: 318,
+                                                            lineNumber: 323,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                    lineNumber: 316,
+                                                    lineNumber: 321,
                                                     columnNumber: 33
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 315,
+                                                lineNumber: 320,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$cartesian$2f$XAxis$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["XAxis"], {
@@ -789,7 +797,7 @@ function DoctorDashboard() {
                                                 dy: 10
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 321,
+                                                lineNumber: 326,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$cartesian$2f$YAxis$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["YAxis"], {
@@ -802,7 +810,7 @@ function DoctorDashboard() {
                                                 tickFormatter: (val)=>`Rp${(val / 1000).toFixed(0)}k`
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 328,
+                                                lineNumber: 333,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$cartesian$2f$CartesianGrid$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CartesianGrid"], {
@@ -811,7 +819,7 @@ function DoctorDashboard() {
                                                 strokeDasharray: "3 3"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 334,
+                                                lineNumber: 339,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$component$2f$Tooltip$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Tooltip"], {
@@ -834,7 +842,7 @@ function DoctorDashboard() {
                                                 }
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 335,
+                                                lineNumber: 340,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$recharts$2f$es6$2f$cartesian$2f$Area$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Area"], {
@@ -846,29 +854,29 @@ function DoctorDashboard() {
                                                 fill: "url(#colorCommission)"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 346,
+                                                lineNumber: 351,
                                                 columnNumber: 29
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                        lineNumber: 314,
+                                        lineNumber: 319,
                                         columnNumber: 25
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 313,
+                                    lineNumber: 318,
                                     columnNumber: 21
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                lineNumber: 312,
+                                lineNumber: 317,
                                 columnNumber: 17
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 307,
+                        lineNumber: 312,
                         columnNumber: 13
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -876,16 +884,16 @@ function DoctorDashboard() {
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "bg-green-50 rounded-full w-16 h-16 flex items-center justify-center mb-4 mx-auto",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$copy$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Copy$3e$__["Copy"], {
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
                                     className: "text-primary w-8 h-8"
                                 }, void 0, false, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 354,
+                                    lineNumber: 359,
                                     columnNumber: 21
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                lineNumber: 353,
+                                lineNumber: 358,
                                 columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -893,7 +901,7 @@ function DoctorDashboard() {
                                 children: "Link Referral Anda"
                             }, void 0, false, {
                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                lineNumber: 356,
+                                lineNumber: 361,
                                 columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -901,7 +909,7 @@ function DoctorDashboard() {
                                 children: "Bagikan link ini untuk mendapatkan komisi."
                             }, void 0, false, {
                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                lineNumber: 357,
+                                lineNumber: 362,
                                 columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -914,7 +922,7 @@ function DoctorDashboard() {
                                         className: "bg-transparent flex-1 text-xs text-gray-600 outline-none px-2 truncate font-mono"
                                     }, void 0, false, {
                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                        lineNumber: 361,
+                                        lineNumber: 366,
                                         columnNumber: 21
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -925,18 +933,18 @@ function DoctorDashboard() {
                                             size: 16
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 363,
+                                            lineNumber: 368,
                                             columnNumber: 25
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                        lineNumber: 362,
+                                        lineNumber: 367,
                                         columnNumber: 21
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                lineNumber: 360,
+                                lineNumber: 365,
                                 columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -947,7 +955,7 @@ function DoctorDashboard() {
                                         children: "Kode Unik"
                                     }, void 0, false, {
                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                        lineNumber: 367,
+                                        lineNumber: 372,
                                         columnNumber: 21
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -957,7 +965,7 @@ function DoctorDashboard() {
                                                 children: "Referral Code"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 369,
+                                                lineNumber: 374,
                                                 columnNumber: 25
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -965,31 +973,31 @@ function DoctorDashboard() {
                                                 children: referralCode
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 370,
+                                                lineNumber: 375,
                                                 columnNumber: 25
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                        lineNumber: 368,
+                                        lineNumber: 373,
                                         columnNumber: 21
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                lineNumber: 366,
+                                lineNumber: 371,
                                 columnNumber: 17
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 352,
+                        lineNumber: 357,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                lineNumber: 306,
+                lineNumber: 311,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1003,7 +1011,7 @@ function DoctorDashboard() {
                                 children: "5 Transaksi Terakhir"
                             }, void 0, false, {
                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                lineNumber: 379,
+                                lineNumber: 384,
                                 columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1012,13 +1020,13 @@ function DoctorDashboard() {
                                 children: "Lihat Semua"
                             }, void 0, false, {
                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                lineNumber: 380,
+                                lineNumber: 385,
                                 columnNumber: 17
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 378,
+                        lineNumber: 383,
                         columnNumber: 13
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1027,15 +1035,15 @@ function DoctorDashboard() {
                             className: "w-full text-left text-sm text-gray-600",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("thead", {
-                                    className: "bg-gray-50 text-gray-800 font-semibold border-b",
+                                    className: "bg-gray-50 text-gray-800 font-semibold border-b border-gray-100",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                 className: "px-6 py-4",
-                                                children: "ID Pesanan"
+                                                children: "No Invoice"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 386,
+                                                lineNumber: 391,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -1043,7 +1051,7 @@ function DoctorDashboard() {
                                                 children: "Tanggal"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 387,
+                                                lineNumber: 392,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -1051,7 +1059,7 @@ function DoctorDashboard() {
                                                 children: "Produk"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 388,
+                                                lineNumber: 393,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -1059,7 +1067,7 @@ function DoctorDashboard() {
                                                 children: "Total"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 389,
+                                                lineNumber: 394,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -1067,7 +1075,7 @@ function DoctorDashboard() {
                                                 children: "Cashback"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 390,
+                                                lineNumber: 395,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -1075,18 +1083,18 @@ function DoctorDashboard() {
                                                 children: "Status"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                lineNumber: 391,
+                                                lineNumber: 396,
                                                 columnNumber: 29
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                        lineNumber: 385,
+                                        lineNumber: 390,
                                         columnNumber: 25
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 384,
+                                    lineNumber: 389,
                                     columnNumber: 21
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -1099,15 +1107,15 @@ function DoctorDashboard() {
                                                     children: trx.order_number
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                    lineNumber: 398,
+                                                    lineNumber: 403,
                                                     columnNumber: 37
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                     className: "px-6 py-4 whitespace-nowrap",
-                                                    children: trx.date
+                                                    children: formatDate(trx.date)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                    lineNumber: 399,
+                                                    lineNumber: 404,
                                                     columnNumber: 37
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1116,7 +1124,7 @@ function DoctorDashboard() {
                                                     children: trx.products
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                    lineNumber: 400,
+                                                    lineNumber: 405,
                                                     columnNumber: 37
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1124,7 +1132,7 @@ function DoctorDashboard() {
                                                     children: trx.total_price
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                    lineNumber: 403,
+                                                    lineNumber: 408,
                                                     columnNumber: 37
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1132,7 +1140,7 @@ function DoctorDashboard() {
                                                     children: trx.total_cashback
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                    lineNumber: 404,
+                                                    lineNumber: 409,
                                                     columnNumber: 37
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1150,18 +1158,18 @@ function DoctorDashboard() {
                                                         children: trx.status === 'completed' ? 'Selesai' : trx.status === 'cancelled' ? 'Batal' : trx.status
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                        lineNumber: 406,
+                                                        lineNumber: 411,
                                                         columnNumber: 41
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                                    lineNumber: 405,
+                                                    lineNumber: 410,
                                                     columnNumber: 37
                                                 }, this)
                                             ]
                                         }, index, true, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 397,
+                                            lineNumber: 402,
                                             columnNumber: 33
                                         }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1170,40 +1178,40 @@ function DoctorDashboard() {
                                             children: "Belum ada transaksi"
                                         }, void 0, false, {
                                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                            lineNumber: 418,
+                                            lineNumber: 423,
                                             columnNumber: 33
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                        lineNumber: 417,
+                                        lineNumber: 422,
                                         columnNumber: 29
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                                    lineNumber: 394,
+                                    lineNumber: 399,
                                     columnNumber: 21
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                            lineNumber: 383,
+                            lineNumber: 388,
                             columnNumber: 17
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                        lineNumber: 382,
+                        lineNumber: 387,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-                lineNumber: 377,
+                lineNumber: 382,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/doctor/(dashboard)/dashboard/page.tsx",
-        lineNumber: 216,
+        lineNumber: 221,
         columnNumber: 5
     }, this);
 }

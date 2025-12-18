@@ -377,7 +377,7 @@ function DoctorTransactionsPage() {
                                 lineNumber: 239,
                                 columnNumber: 75
                             }, this),
-                            "Export Excel"
+                            "Export Excel (.xlsx)"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/doctor/(dashboard)/transactions/page.tsx",

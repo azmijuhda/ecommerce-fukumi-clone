@@ -2416,6 +2416,10 @@
     opacity: .25;
   }
 
+  .opacity-40 {
+    opacity: .4;
+  }
+
   .opacity-75 {
     opacity: .75;
   }
@@ -3088,6 +3092,10 @@
   .animate-fade-in-up {
     animation: .4s ease-out forwards fadeInUp;
   }
+
+  .animate-fade-in-down {
+    animation: .4s ease-out forwards fadeInDown;
+  }
 }
 
 :root {
@@ -3133,7 +3141,19 @@ body {
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
   }
 
   to {

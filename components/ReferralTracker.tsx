@@ -1,10 +1,10 @@
-'use client'; // Wajib, karena kita perlu akses browser (URL & Cookies)
+'use client'; 
 
 import { useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Cookies from 'js-cookie';
+import apiClient from '@/lib/api'; // Pastikan path import ini sesuai project Anda
 
-// Nama cookie yang akan kita simpan
 const REFERRAL_COOKIE_KEY = 'fukumi_ref';
 
 export default function ReferralTracker() {
@@ -15,15 +15,35 @@ export default function ReferralTracker() {
     const referralCode = searchParams.get('ref');
 
     if (referralCode) {
-      // 2. Jika ada, simpan ke Cookie selama 30 hari
       Cookies.set(REFERRAL_COOKIE_KEY, referralCode, { 
-        expires: 30, // Cookie berlaku 30 hari
-        path: '/',    // Berlaku di semua halaman website
+        expires: 30, 
+        path: '/',    
       });
-      console.log(`Cookie Referral Disimpan: ${referralCode}`);
-    }
-  }, [searchParams]); // Jalankan setiap kali parameter URL berubah
 
-  // Komponen ini tidak menampilkan apapun (invisible)
+      const trackScan = async () => {
+        try {
+            const formData = new URLSearchParams();
+            // Mengirim key 'referral_code' sesuai value dari URL
+            formData.append('referral_code', referralCode); 
+
+            await apiClient.post('/scan-qrcode', formData, {
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+            });
+            
+            // console.log("Scan tracked successfully");
+
+        } catch (error: any) {
+            if (error.status == 404) {
+                return; 
+            }
+            console.error("Referral Tracking Error:", error);
+        }
+      };
+
+      // Eksekusi fungsi tracking
+      trackScan();
+    }
+  }, [searchParams]); 
+
   return null;
 }

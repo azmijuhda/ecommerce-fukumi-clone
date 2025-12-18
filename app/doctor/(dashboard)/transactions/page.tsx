@@ -237,7 +237,7 @@ export default function DoctorTransactionsPage() {
           className="flex items-center gap-2 bg-white px-4 py-2 rounded-lg border shadow-sm text-sm text-gray-6"
         >
           {isExporting ? <Loader2 className="animate-spin" size={18} /> : <Download size={18} />}
-          Export Excel
+          Export Excel (.xlsx)
         </button>
       </div>
 
