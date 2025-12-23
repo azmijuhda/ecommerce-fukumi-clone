@@ -38,7 +38,7 @@ export default function DoctorProfilePage() {
     current_password: '',
     new_password: '',
     confirm_password: ''
-  });
+  }); 
 
   useEffect(() => {
     const doctorDataCookie = Cookies.get('doctor_data');

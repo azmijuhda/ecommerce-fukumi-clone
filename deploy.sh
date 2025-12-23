@@ -8,7 +8,7 @@ USER="fukumico"
 PORT="45022"
 REMOTE_PATH="ecommerce.fukumi.co.id"
 ZIP_FILE="deploy_frontend.zip"
-KEY_FILE="./fukumi_ecommerce"  # Lokasi private key yang kita buat tadi
+KEY_FILE="./id_ed25519"  # Lokasi private key yang kita buat tadi
 
 echo "=========================================="
 echo "MULAI PROSES DEPLOYMENT NEXT.JS"

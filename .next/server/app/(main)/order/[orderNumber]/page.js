@@ -1,7 +1,7 @@
 var R=require("../../../../chunks/ssr/[turbopack]_runtime.js")("server/app/(main)/order/[orderNumber]/page.js")
 R.c("server/chunks/ssr/[root-of-the-server]__40dcfe07._.js")
 R.c("server/chunks/ssr/_0796ab80._.js")
-R.c("server/chunks/ssr/_07bfd0dc._.js")
+R.c("server/chunks/ssr/_0b322b0d._.js")
 R.c("server/chunks/ssr/_d25179f9._.js")
 R.c("server/chunks/ssr/_b06824d3._.js")
 R.c("server/chunks/ssr/[root-of-the-server]__d396bed4._.js")

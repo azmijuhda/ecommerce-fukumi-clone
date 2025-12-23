@@ -1,11 +1,12 @@
 import apiClient from '@/lib/api';
 import { FullOrder, ApiDetailResponse } from '@/types';
 import { notFound } from 'next/navigation';
-import { CheckCircle, Truck, Package, FileText, PackageSearch, XCircle, Clock, PackageCheck } from 'lucide-react';
+import { CheckCircle, Truck, Package, FileText, PackageSearch, XCircle, Clock, PackageCheck, ExternalLink, Navigation } from 'lucide-react';
 import Link from 'next/link';
 import CopyButton from '@/components/CopyButton';
 import CompleteOrderButton from '@/components/CompleteOrderButton';
 import LocalDate from '@/components/LocalDate';
+import TrackingTimeline from '@/components/TrackingTimeline';
 
 // Fungsi helper untuk memformat Rupiah
 const formatRupiah = (numberString: string) => {
@@ -116,6 +117,19 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
   const waNumber = "6281130777887"; 
   const helpMessage = `Halo Admin, saya butuh bantuan untuk order #${order?.order_number}`;
   const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(helpMessage)}`;
+
+  const courierName = order?.shipping?.courier?.toUpperCase() || '';
+  const trackingNumber = order?.shipping?.tracking_number;
+
+  // 1. Cek apakah Grab (Diawali "GRAB")
+  const isGrab = courierName.startsWith('GRAB');
+
+  // 2. Cek apakah Kurir Support Tracking Internal
+  // Daftar kurir yang disupport API Tracking Anda
+  const internalTrackingCouriers = ['JNE', 'J&T EXPRESS', 'J&T CARGO', 'Ninja', 'Lion'];
+  
+  // Cek apakah nama kurir mengandung salah satu kata kunci di atas
+  const isInternalTrackingAvailable = internalTrackingCouriers.some(c => courierName.includes(c));
 
   if (!order) {
     return notFound(); // Tampilkan 404 jika order tidak ditemukan
@@ -241,7 +255,36 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
                         </div>
                     </div>
 
-                    {/* 4. TAMPILKAN TOMBOL 'PESANAN DITERIMA' HANYA JIKA MASIH 'SHIPPED' */}
+                    {trackingNumber && (
+                      <>
+                        {/* KONDISI 1: JIKA GRAB -> Link External */}
+                        {isGrab ? (
+                           <div className="mt-4 border-t border-green-200 pt-4">
+                              <a 
+                                href={`https://express.grab.com/track/orders?ids=${trackingNumber}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center justify-between w-full bg-white border border-green-200 px-4 py-3 rounded-lg hover:bg-green-100 transition-colors text-green-700 font-semibold"
+                              >
+                                <div className="flex items-center gap-3">
+                                  <Navigation size={20} />
+                                  <span>Lacak Driver Grab</span>
+                                </div>
+                                <ExternalLink size={18} />
+                              </a>
+                           </div>
+                        ) 
+                        
+                        /* KONDISI 2: JIKA SUPPORTED COURIER -> Timeline Internal */
+                        : isInternalTrackingAvailable ? (
+                           <TrackingTimeline invoice={order.order_number} />
+                        ) 
+                        
+                        /* KONDISI 3: KURIR LAIN -> Tidak muncul apa-apa (null) */
+                        : null}
+                      </>
+                    )}
+
                     {order.order_status === 'shipped' && (
                         <div className="mt-4 border-t border-green-200 flex justify-end">
                              <CompleteOrderButton orderNumber={order.order_number} />
