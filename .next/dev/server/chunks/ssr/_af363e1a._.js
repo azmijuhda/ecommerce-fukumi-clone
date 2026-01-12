@@ -509,7 +509,7 @@ function TrackingTimeline({ invoice }) {
                                 lineNumber: 107,
                                 columnNumber: 15
                             }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            data.detail.origin && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "flex items-center gap-2 text-xs text-gray-500 bg-gray-50 p-3 rounded-md",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$map$2d$pin$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__MapPin$3e$__["MapPin"], {
@@ -517,8 +517,8 @@ function TrackingTimeline({ invoice }) {
                                         className: "flex-shrink-0"
                                     }, void 0, false, {
                                         fileName: "[project]/components/TrackingTimeline.tsx",
-                                        lineNumber: 130,
-                                        columnNumber: 17
+                                        lineNumber: 131,
+                                        columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "flex-1 truncate",
@@ -528,36 +528,36 @@ function TrackingTimeline({ invoice }) {
                                                 children: data.detail.origin
                                             }, void 0, false, {
                                                 fileName: "[project]/components/TrackingTimeline.tsx",
-                                                lineNumber: 132,
-                                                columnNumber: 21
+                                                lineNumber: 133,
+                                                columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "mx-2",
                                                 children: "➝"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/TrackingTimeline.tsx",
-                                                lineNumber: 133,
-                                                columnNumber: 21
+                                                lineNumber: 134,
+                                                columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "font-semibold",
                                                 children: data.detail.destination
                                             }, void 0, false, {
                                                 fileName: "[project]/components/TrackingTimeline.tsx",
-                                                lineNumber: 134,
-                                                columnNumber: 21
+                                                lineNumber: 135,
+                                                columnNumber: 23
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/TrackingTimeline.tsx",
-                                        lineNumber: 131,
-                                        columnNumber: 17
+                                        lineNumber: 132,
+                                        columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/TrackingTimeline.tsx",
-                                lineNumber: 129,
-                                columnNumber: 15
+                                lineNumber: 130,
+                                columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "relative pl-4 border-l-2 border-gray-200 space-y-6",
@@ -569,7 +569,7 @@ function TrackingTimeline({ invoice }) {
                         ${index === 0 ? 'bg-primary ring-1 ring-primary/20' : 'bg-gray-300'}`
                                             }, void 0, false, {
                                                 fileName: "[project]/components/TrackingTimeline.tsx",
-                                                lineNumber: 145,
+                                                lineNumber: 148,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -579,7 +579,7 @@ function TrackingTimeline({ invoice }) {
                                                         children: hist.desc
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/TrackingTimeline.tsx",
-                                                        lineNumber: 150,
+                                                        lineNumber: 153,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -591,24 +591,24 @@ function TrackingTimeline({ invoice }) {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/TrackingTimeline.tsx",
-                                                        lineNumber: 153,
+                                                        lineNumber: 156,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/TrackingTimeline.tsx",
-                                                lineNumber: 149,
+                                                lineNumber: 152,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, index, true, {
                                         fileName: "[project]/components/TrackingTimeline.tsx",
-                                        lineNumber: 143,
+                                        lineNumber: 146,
                                         columnNumber: 19
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/components/TrackingTimeline.tsx",
-                                lineNumber: 139,
+                                lineNumber: 142,
                                 columnNumber: 15
                             }, this),
                             data.history.length > INITIAL_DISPLAY_COUNT && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -622,7 +622,7 @@ function TrackingTimeline({ invoice }) {
                                                 size: 16
                                             }, void 0, false, {
                                                 fileName: "[project]/components/TrackingTimeline.tsx",
-                                                lineNumber: 171,
+                                                lineNumber: 174,
                                                 columnNumber: 33
                                             }, this),
                                             " Sembunyikan Detail"
@@ -633,7 +633,7 @@ function TrackingTimeline({ invoice }) {
                                                 size: 16
                                             }, void 0, false, {
                                                 fileName: "[project]/components/TrackingTimeline.tsx",
-                                                lineNumber: 175,
+                                                lineNumber: 178,
                                                 columnNumber: 33
                                             }, this),
                                             " Lihat ",
@@ -643,12 +643,12 @@ function TrackingTimeline({ invoice }) {
                                     }, void 0, true)
                                 }, void 0, false, {
                                     fileName: "[project]/components/TrackingTimeline.tsx",
-                                    lineNumber: 165,
+                                    lineNumber: 168,
                                     columnNumber: 21
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/TrackingTimeline.tsx",
-                                lineNumber: 164,
+                                lineNumber: 167,
                                 columnNumber: 18
                             }, this)
                         ]

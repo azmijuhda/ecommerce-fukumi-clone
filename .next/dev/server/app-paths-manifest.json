@@ -1,6 +1,5 @@
 {
   "/(main)/order/[orderNumber]/page": "app/(main)/order/[orderNumber]/page.js",
   "/(main)/page": "app/(main)/page.js",
-  "/(main)/shop/page": "app/(main)/shop/page.js",
   "/(main)/track/page": "app/(main)/track/page.js"
 }

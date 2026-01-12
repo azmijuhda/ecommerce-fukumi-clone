@@ -126,14 +126,17 @@ export default function TrackingTimeline({ invoice }: { invoice: string }) {
               </div>
 
               {/* Rute */}
-              <div className="flex items-center gap-2 text-xs text-gray-500 bg-gray-50 p-3 rounded-md">
-                <MapPin size={14} className="flex-shrink-0" />
-                <div className="flex-1 truncate">
-                    <span className="font-semibold">{data.detail.origin}</span>
-                    <span className="mx-2">➝</span>
-                    <span className="font-semibold">{data.detail.destination}</span>
+              {data.detail.origin && (
+                <div className="flex items-center gap-2 text-xs text-gray-500 bg-gray-50 p-3 rounded-md">
+                  <MapPin size={14} className="flex-shrink-0" />
+                  <div className="flex-1 truncate">
+                      <span className="font-semibold">{data.detail.origin}</span>
+                      <span className="mx-2">➝</span>
+                      <span className="font-semibold">{data.detail.destination}</span>
+                  </div>
                 </div>
-              </div>
+              ) }
+              
 
               {/* Timeline History */}
               <div className="relative pl-4 border-l-2 border-gray-200 space-y-6">

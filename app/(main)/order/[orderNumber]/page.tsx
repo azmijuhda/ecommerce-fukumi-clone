@@ -126,8 +126,7 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
 
   // 2. Cek apakah Kurir Support Tracking Internal
   // Daftar kurir yang disupport API Tracking Anda
-  const internalTrackingCouriers = ['JNE', 'J&T EXPRESS', 'J&T CARGO', 'Ninja', 'Lion'];
-  
+  const internalTrackingCouriers = ['JNE', 'J&T EXPRESS', 'J&T CARGO', 'NINJA', 'LION'];
   // Cek apakah nama kurir mengandung salah satu kata kunci di atas
   const isInternalTrackingAvailable = internalTrackingCouriers.some(c => courierName.includes(c));
 

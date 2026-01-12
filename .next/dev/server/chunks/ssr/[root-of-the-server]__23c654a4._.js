@@ -480,9 +480,10 @@ async function OrderStatusPage({ params }) {
         'JNE',
         'J&T EXPRESS',
         'J&T CARGO',
-        'Ninja',
-        'Lion'
+        'NINJA',
+        'LION'
     ];
+    console.log('kurir ', courierName);
     // Cek apakah nama kurir mengandung salah satu kata kunci di atas
     const isInternalTrackingAvailable = internalTrackingCouriers.some((c)=>courierName.includes(c));
     if (!order) {
