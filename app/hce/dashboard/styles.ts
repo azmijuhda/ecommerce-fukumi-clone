@@ -1,0 +1,2 @@
+export const LABEL_STYLE = "block text-xs font-bold text-gray-700 mb-1";
+export const INPUT_STYLE = "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20";
