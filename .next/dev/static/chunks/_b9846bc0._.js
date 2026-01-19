@@ -85,7 +85,6 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
     });
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "HCIFormModal.useEffect": ()=>{
-            console.log("initial data ", initialData);
             if (initialData) {
                 // MODE EDIT: Mapping dari nama field API ke nama state Form
                 setFormData({
@@ -224,7 +223,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                     className: "text-primary"
                                 }, void 0, false, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 139,
+                                    lineNumber: 138,
                                     columnNumber: 13
                                 }, this),
                                 " ",
@@ -232,7 +231,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                            lineNumber: 138,
+                            lineNumber: 137,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -242,18 +241,18 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                 size: 20
                             }, void 0, false, {
                                 fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                lineNumber: 141,
+                                lineNumber: 140,
                                 columnNumber: 84
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                            lineNumber: 141,
+                            lineNumber: 140,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                    lineNumber: 137,
+                    lineNumber: 136,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -271,7 +270,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             children: "HCI Name"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 148,
+                                            lineNumber: 147,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -282,13 +281,13 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             required: true
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 149,
+                                            lineNumber: 148,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 147,
+                                    lineNumber: 146,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -298,7 +297,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             children: "Type"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 153,
+                                            lineNumber: 152,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -312,7 +311,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     children: "- Pilih -"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 155,
+                                                    lineNumber: 154,
                                                     columnNumber: 25
                                                 }, this),
                                                 typeOpts.map((opt)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -320,19 +319,19 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                         children: opt
                                                     }, opt, false, {
                                                         fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                        lineNumber: 156,
+                                                        lineNumber: 155,
                                                         columnNumber: 46
                                                     }, this))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 154,
+                                            lineNumber: 153,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 152,
+                                    lineNumber: 151,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -342,7 +341,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             children: "Sub Type"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 160,
+                                            lineNumber: 159,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -356,7 +355,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     children: "- Pilih -"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 162,
+                                                    lineNumber: 161,
                                                     columnNumber: 25
                                                 }, this),
                                                 subTypeOpts.map((opt)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -364,19 +363,19 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                         children: opt
                                                     }, opt, false, {
                                                         fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                        lineNumber: 163,
+                                                        lineNumber: 162,
                                                         columnNumber: 49
                                                     }, this))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 161,
+                                            lineNumber: 160,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 159,
+                                    lineNumber: 158,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -386,7 +385,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             children: "Segmentation"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 169,
+                                            lineNumber: 168,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -400,7 +399,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     children: "- Pilih -"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 171,
+                                                    lineNumber: 170,
                                                     columnNumber: 25
                                                 }, this),
                                                 segmentationOpts.map((opt)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -408,19 +407,19 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                         children: opt
                                                     }, opt, false, {
                                                         fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                        lineNumber: 172,
+                                                        lineNumber: 171,
                                                         columnNumber: 54
                                                     }, this))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 170,
+                                            lineNumber: 169,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 168,
+                                    lineNumber: 167,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -430,7 +429,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             children: "Type of Governance"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 176,
+                                            lineNumber: 175,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -444,7 +443,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     children: "- Pilih -"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 178,
+                                                    lineNumber: 177,
                                                     columnNumber: 25
                                                 }, this),
                                                 governanceOpts.map((opt)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -452,19 +451,19 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                         children: opt
                                                     }, opt, false, {
                                                         fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                        lineNumber: 179,
+                                                        lineNumber: 178,
                                                         columnNumber: 52
                                                     }, this))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 177,
+                                            lineNumber: 176,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 175,
+                                    lineNumber: 174,
                                     columnNumber: 18
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -474,7 +473,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             children: "Classification"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 185,
+                                            lineNumber: 184,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -488,7 +487,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     children: "- Pilih -"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 187,
+                                                    lineNumber: 186,
                                                     columnNumber: 25
                                                 }, this),
                                                 classificationOpts.map((opt)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -496,19 +495,19 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                         children: opt
                                                     }, opt, false, {
                                                         fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                        lineNumber: 188,
+                                                        lineNumber: 187,
                                                         columnNumber: 56
                                                     }, this))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 186,
+                                            lineNumber: 185,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 184,
+                                    lineNumber: 183,
                                     columnNumber: 18
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -518,7 +517,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             children: "Primary City"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 192,
+                                            lineNumber: 191,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -529,13 +528,13 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             placeholder: "Contoh: Surabaya"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 193,
+                                            lineNumber: 192,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 191,
+                                    lineNumber: 190,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -546,7 +545,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             children: "Primary Address Line 1"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 196,
+                                            lineNumber: 195,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -561,7 +560,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     required: true
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 198,
+                                                    lineNumber: 197,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -575,24 +574,24 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                         className: "animate-spin text-primary"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                        lineNumber: 213,
+                                                        lineNumber: 212,
                                                         columnNumber: 43
                                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$map$2d$pin$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MapPin$3e$__["MapPin"], {
                                                         size: 18
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                        lineNumber: 213,
+                                                        lineNumber: 212,
                                                         columnNumber: 104
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 206,
+                                                    lineNumber: 205,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 197,
+                                            lineNumber: 196,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -600,13 +599,13 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             children: "*Klik ikon pin untuk isi otomatis dari GPS"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 216,
+                                            lineNumber: 215,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 195,
+                                    lineNumber: 194,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -616,7 +615,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             children: "Zip/Postal Code"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 219,
+                                            lineNumber: 218,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -626,13 +625,13 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             className: __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$hce$2f$dashboard$2f$styles$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["INPUT_STYLE"]
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 220,
+                                            lineNumber: 219,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 218,
+                                    lineNumber: 217,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -642,7 +641,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             children: "Telephone 1"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 223,
+                                            lineNumber: 222,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -652,19 +651,19 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                             className: __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$hce$2f$dashboard$2f$styles$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["INPUT_STYLE"]
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 224,
+                                            lineNumber: 223,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 222,
+                                    lineNumber: 221,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                            lineNumber: 146,
+                            lineNumber: 145,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -675,7 +674,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                     children: "Estimasi Pasien (per bulan)"
                                 }, void 0, false, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 230,
+                                    lineNumber: 229,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -688,7 +687,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     children: "General"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 233,
+                                                    lineNumber: 232,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -699,13 +698,13 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     className: __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$hce$2f$dashboard$2f$styles$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["INPUT_STYLE"]
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 234,
+                                                    lineNumber: 233,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 232,
+                                            lineNumber: 231,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -715,7 +714,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     children: "Internist"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 237,
+                                                    lineNumber: 236,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -726,13 +725,13 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     className: __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$hce$2f$dashboard$2f$styles$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["INPUT_STYLE"]
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 238,
+                                                    lineNumber: 237,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 236,
+                                            lineNumber: 235,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -742,7 +741,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     children: "Diabetic"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 241,
+                                                    lineNumber: 240,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -753,25 +752,25 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     className: __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$hce$2f$dashboard$2f$styles$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["INPUT_STYLE"]
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 242,
+                                                    lineNumber: 241,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 240,
+                                            lineNumber: 239,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 231,
+                                    lineNumber: 230,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                            lineNumber: 229,
+                            lineNumber: 228,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -782,7 +781,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                     children: "Jumlah Kamar"
                                 }, void 0, false, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 249,
+                                    lineNumber: 248,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -795,7 +794,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     children: "VIP Class"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 252,
+                                                    lineNumber: 251,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -806,13 +805,13 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     className: __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$hce$2f$dashboard$2f$styles$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["INPUT_STYLE"]
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 253,
+                                                    lineNumber: 252,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 251,
+                                            lineNumber: 250,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -822,7 +821,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     children: "VVIP Class"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 256,
+                                                    lineNumber: 255,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -833,13 +832,13 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     className: __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$hce$2f$dashboard$2f$styles$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["INPUT_STYLE"]
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 257,
+                                                    lineNumber: 256,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 255,
+                                            lineNumber: 254,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -849,7 +848,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     children: "Presiden Suite"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 260,
+                                                    lineNumber: 259,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -860,25 +859,25 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                                     className: __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$hce$2f$dashboard$2f$styles$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["INPUT_STYLE"]
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                                    lineNumber: 261,
+                                                    lineNumber: 260,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                            lineNumber: 259,
+                                            lineNumber: 258,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 250,
+                                    lineNumber: 249,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                            lineNumber: 248,
+                            lineNumber: 247,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -888,7 +887,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                     children: "Remarks / Catatan"
                                 }, void 0, false, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 268,
+                                    lineNumber: 267,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -899,13 +898,13 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                     className: __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$hce$2f$dashboard$2f$styles$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["INPUT_STYLE"]
                                 }, void 0, false, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 269,
+                                    lineNumber: 268,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                            lineNumber: 267,
+                            lineNumber: 266,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -918,7 +917,7 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                     children: "Batal"
                                 }, void 0, false, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 273,
+                                    lineNumber: 272,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -927,30 +926,30 @@ function HCIFormModal({ isOpen, onClose, initialName, initialData, onSubmit }) {
                                     children: "Simpan HCI"
                                 }, void 0, false, {
                                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                                    lineNumber: 274,
+                                    lineNumber: 273,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                            lineNumber: 272,
+                            lineNumber: 271,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-                    lineNumber: 144,
+                    lineNumber: 143,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-            lineNumber: 136,
+            lineNumber: 135,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/app/hce/dashboard/components/HCIFormModal.tsx",
-        lineNumber: 135,
+        lineNumber: 134,
         columnNumber: 5
     }, this);
 }
@@ -2169,7 +2168,6 @@ __turbopack_context__.s([
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$plus$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Plus$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/plus.js [app-client] (ecmascript) <export default as Plus>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2d$plus$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__UserPlus$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/user-plus.js [app-client] (ecmascript) <export default as UserPlus>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/search.js [app-client] (ecmascript) <export default as Search>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$building$2d$2$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Building2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/building-2.js [app-client] (ecmascript) <export default as Building2>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$stethoscope$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Stethoscope$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/stethoscope.js [app-client] (ecmascript) <export default as Stethoscope>");
@@ -2187,6 +2185,12 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$database$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Database$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/database.js [app-client] (ecmascript) <export default as Database>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-right.js [app-client] (ecmascript) <export default as ArrowRight>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$file$2d$spreadsheet$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__FileSpreadsheet$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/file-spreadsheet.js [app-client] (ecmascript) <export default as FileSpreadsheet>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$briefcase$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Briefcase$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/briefcase.js [app-client] (ecmascript) <export default as Briefcase>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$globe$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Globe$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/globe.js [app-client] (ecmascript) <export default as Globe>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$users$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Users$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/users.js [app-client] (ecmascript) <export default as Users>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mail$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Mail$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/mail.js [app-client] (ecmascript) <export default as Mail>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-down.js [app-client] (ecmascript) <export default as ChevronDown>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/x.js [app-client] (ecmascript) <export default as X>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$xlsx$2d$js$2d$style$2f$dist$2f$xlsx$2e$min$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/xlsx-js-style/dist/xlsx.min.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$hot$2d$toast$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/react-hot-toast/dist/index.mjs [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/js-cookie/dist/js.cookie.mjs [app-client] (ecmascript)"); // Import Cookies
@@ -2242,6 +2246,7 @@ function HCEDashboard() {
     const [isSubmitting, setIsSubmitting] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [showSuccessModal, setShowSuccessModal] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [registeredData, setRegisteredData] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const [showProfile, setShowProfile] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     // HISTORY STATE
     const getFormattedDate = (date)=>{
         const year = date.getFullYear();
@@ -2804,7 +2809,7 @@ function HCEDashboard() {
                 onSubmit: handleSaveHCI
             }, void 0, false, {
                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                lineNumber: 560,
+                lineNumber: 569,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$hce$2f$dashboard$2f$components$2f$HCPFormModal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -2815,7 +2820,7 @@ function HCEDashboard() {
                 onSubmit: handleSaveHCP
             }, void 0, false, {
                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                lineNumber: 564,
+                lineNumber: 573,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$hce$2f$dashboard$2f$components$2f$RegistrationSuccessModal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -2827,111 +2832,490 @@ function HCEDashboard() {
                 data: registeredData
             }, void 0, false, {
                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                lineNumber: 568,
+                lineNumber: 577,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
-                className: "bg-primary text-white p-6 pb-12 rounded-b-[2.5rem] shadow-lg",
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "max-w-3xl mx-auto flex justify-between items-start",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-primary-100 text-sm font-medium mb-1",
-                                    children: "Selamat Datang,"
-                                }, void 0, false, {
-                                    fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 579,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                                    className: "text-2xl font-bold leading-tight",
-                                    children: user ? user.name : 'Agent HCE'
-                                }, void 0, false, {
-                                    fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 582,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "flex items-center gap-2 mt-1 text-primary-200 text-xs bg-primary-dark/20 px-2 py-1 rounded-lg w-fit",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__User$3e$__["User"], {
-                                            size: 12
+                className: "relative z-40 w-full bg-gradient-to-br from-[#369D66] to-[#1a4d3e] text-white shadow-xl rounded-b-[2.5rem] mb-15 transition-colors duration-300",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] rounded-b-[2.5rem] pointer-events-none"
+                    }, void 0, false, {
+                        fileName: "[project]/app/hce/dashboard/page.tsx",
+                        lineNumber: 586,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "max-w-3xl mx-auto px-4 py-5 flex justify-between items-center relative z-10",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex items-center gap-3",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "bg-white p-1.5 rounded-lg shadow-md shadow-green-900/10",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                            src: "/fukumi-logo.png",
+                                            alt: "Fukumi Logo",
+                                            className: "h-5 w-auto"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 586,
-                                            columnNumber: 17
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            children: user ? user.email : 'Guest Mode'
-                                        }, void 0, false, {
-                                            fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 587,
-                                            columnNumber: 17
+                                            lineNumber: 594,
+                                            columnNumber: 21
                                         }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 585,
-                                    columnNumber: 13
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/app/hce/dashboard/page.tsx",
-                            lineNumber: 578,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex flex-col items-end gap-2",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm border-2 border-white/30 text-white font-bold text-lg shadow-sm",
-                                    children: user ? user.name.charAt(0).toUpperCase() : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2d$plus$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__UserPlus$3e$__["UserPlus"], {
-                                        size: 20
                                     }, void 0, false, {
                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                        lineNumber: 595,
-                                        columnNumber: 61
+                                        lineNumber: 593,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "flex flex-col",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: "text-sm font-bold tracking-widest uppercase leading-none text-white drop-shadow-sm",
+                                                children: "Fukumi"
+                                            }, void 0, false, {
+                                                fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                lineNumber: 601,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: "text-[10px] text-green-100 font-medium tracking-wide uppercase leading-none mt-0.5",
+                                                children: "Healthcare"
+                                            }, void 0, false, {
+                                                fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                lineNumber: 602,
+                                                columnNumber: 21
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/app/hce/dashboard/page.tsx",
+                                        lineNumber: 600,
+                                        columnNumber: 17
                                     }, this)
-                                }, void 0, false, {
-                                    fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 594,
-                                    columnNumber: 15
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                    onClick: handleLogout,
-                                    className: "text-[10px] flex items-center gap-1 text-primary-100 hover:text-white transition-colors",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$log$2d$out$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__LogOut$3e$__["LogOut"], {
-                                            size: 12
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/app/hce/dashboard/page.tsx",
+                                lineNumber: 592,
+                                columnNumber: 13
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex items-center gap-3",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        onClick: ()=>setShowProfile(!showProfile),
+                                        className: `flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-xl border transition-all duration-300 backdrop-blur-sm ${showProfile ? 'bg-white/20 border-white/40 shadow-inner' : 'bg-white/10 border-white/10 hover:bg-white/20 hover:border-white/30'}`,
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "w-8 h-8 rounded-lg bg-white p-[2px] shadow-sm",
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "w-full h-full bg-green-50 rounded-[6px] flex items-center justify-center",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "text-sm font-bold text-primary",
+                                                        children: user?.name?.charAt(0).toUpperCase() || /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__User$3e$__["User"], {
+                                                            size: 14
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                            lineNumber: 622,
+                                                            columnNumber: 73
+                                                        }, this)
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                        lineNumber: 621,
+                                                        columnNumber: 29
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                    lineNumber: 620,
+                                                    columnNumber: 26
+                                                }, this)
+                                            }, void 0, false, {
+                                                fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                lineNumber: 619,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "hidden md:flex flex-col items-start text-left",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "text-xs font-bold text-white leading-none mb-0.5 drop-shadow-md",
+                                                        children: user?.name || 'Agent'
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                        lineNumber: 629,
+                                                        columnNumber: 25
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "text-[10px] text-green-100 font-medium leading-none max-w-[100px] truncate",
+                                                        children: user?.hce?.territory || user?.hce?.area || 'No Area'
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                        lineNumber: 632,
+                                                        columnNumber: 25
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                lineNumber: 628,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__["ChevronDown"], {
+                                                size: 14,
+                                                className: `text-green-100 transition-transform duration-300 ${showProfile ? 'rotate-180' : ''}`
+                                            }, void 0, false, {
+                                                fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                lineNumber: 637,
+                                                columnNumber: 21
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/app/hce/dashboard/page.tsx",
+                                        lineNumber: 610,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        onClick: handleLogout,
+                                        className: "p-2.5 rounded-xl bg-white/10 hover:bg-red-500 hover:text-white text-white border border-white/10 transition-all shadow-sm",
+                                        title: "Logout",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$log$2d$out$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__LogOut$3e$__["LogOut"], {
+                                            size: 16
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 603,
-                                            columnNumber: 17
-                                        }, this),
-                                        " Logout"
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 599,
-                                    columnNumber: 15
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/app/hce/dashboard/page.tsx",
-                            lineNumber: 592,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/app/hce/dashboard/page.tsx",
-                    lineNumber: 575,
-                    columnNumber: 9
-                }, this)
-            }, void 0, false, {
+                                            lineNumber: 646,
+                                            columnNumber: 21
+                                        }, this)
+                                    }, void 0, false, {
+                                        fileName: "[project]/app/hce/dashboard/page.tsx",
+                                        lineNumber: 641,
+                                        columnNumber: 17
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/app/hce/dashboard/page.tsx",
+                                lineNumber: 607,
+                                columnNumber: 13
+                            }, this),
+                            showProfile && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "fixed inset-0 z-40 cursor-default",
+                                        onClick: ()=>setShowProfile(false)
+                                    }, void 0, false, {
+                                        fileName: "[project]/app/hce/dashboard/page.tsx",
+                                        lineNumber: 656,
+                                        columnNumber: 21
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "absolute top-full right-4 md:right-0 mt-2 w-[90vw] md:w-[500px] z-50 animate-fade-in-up",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "bg-[#369D66]/95 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl shadow-green-900/30 p-6 text-white relative overflow-hidden",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-[80px] -mr-10 -mt-10 pointer-events-none"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                    lineNumber: 663,
+                                                    columnNumber: 29
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    onClick: ()=>setShowProfile(false),
+                                                    className: "absolute top-4 right-4 text-white/50 hover:text-white transition-colors",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
+                                                        size: 18
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                        lineNumber: 666,
+                                                        columnNumber: 33
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                    lineNumber: 665,
+                                                    columnNumber: 29
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex items-center gap-5 mb-6 relative z-10",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "w-16 h-16 rounded-2xl bg-white p-1 shadow-lg",
+                                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "w-full h-full bg-green-50 rounded-xl flex items-center justify-center",
+                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "text-2xl font-bold text-[#369D66]",
+                                                                    children: user?.name?.charAt(0).toUpperCase() || "A"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                    lineNumber: 673,
+                                                                    columnNumber: 41
+                                                                }, this)
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                lineNumber: 672,
+                                                                columnNumber: 37
+                                                            }, this)
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                            lineNumber: 671,
+                                                            columnNumber: 33
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                                                                    className: "text-xl font-bold text-white tracking-tight",
+                                                                    children: user?.name
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                    lineNumber: 679,
+                                                                    columnNumber: 37
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "flex items-center gap-2 text-green-100 text-xs mt-1",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$briefcase$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Briefcase$3e$__["Briefcase"], {
+                                                                            size: 12
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                            lineNumber: 681,
+                                                                            columnNumber: 41
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            children: user?.hce?.position || 'Healthcare Executive'
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                            lineNumber: 682,
+                                                                            columnNumber: 41
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                    lineNumber: 680,
+                                                                    columnNumber: 37
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                            lineNumber: 678,
+                                                            columnNumber: 33
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                    lineNumber: 670,
+                                                    columnNumber: 29
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "grid grid-cols-2 gap-3 relative z-10",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "bg-white/10 border border-white/10 rounded-xl p-3 hover:bg-white/20 transition-colors",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "flex justify-between mb-1",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "text-[10px] text-green-200 font-bold uppercase",
+                                                                            children: "Territory"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                            lineNumber: 692,
+                                                                            columnNumber: 41
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$map$2d$pin$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MapPin$3e$__["MapPin"], {
+                                                                            size: 12,
+                                                                            className: "text-white/60"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                            lineNumber: 693,
+                                                                            columnNumber: 41
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                    lineNumber: 691,
+                                                                    columnNumber: 37
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-sm font-semibold truncate",
+                                                                    title: user?.hce?.territory || '-',
+                                                                    children: user?.hce?.territory || '-'
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                    lineNumber: 695,
+                                                                    columnNumber: 37
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                            lineNumber: 690,
+                                                            columnNumber: 33
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "bg-white/10 border border-white/10 rounded-xl p-3 hover:bg-white/20 transition-colors",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "flex justify-between mb-1",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "text-[10px] text-green-200 font-bold uppercase",
+                                                                            children: "Region / Area"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                            lineNumber: 703,
+                                                                            columnNumber: 41
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$globe$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Globe$3e$__["Globe"], {
+                                                                            size: 12,
+                                                                            className: "text-white/60"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                            lineNumber: 704,
+                                                                            columnNumber: 41
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                    lineNumber: 702,
+                                                                    columnNumber: 37
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-sm font-semibold truncate",
+                                                                    children: [
+                                                                        user?.hce?.region || '-',
+                                                                        " ",
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "text-white/40",
+                                                                            children: "/"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                            lineNumber: 707,
+                                                                            columnNumber: 68
+                                                                        }, this),
+                                                                        " ",
+                                                                        user?.hce?.area || '-'
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                    lineNumber: 706,
+                                                                    columnNumber: 37
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                            lineNumber: 701,
+                                                            columnNumber: 33
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "bg-white/10 border border-white/10 rounded-xl p-3 hover:bg-white/20 transition-colors",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "flex justify-between mb-1",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "text-[10px] text-green-200 font-bold uppercase",
+                                                                            children: "Reporting To"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                            lineNumber: 714,
+                                                                            columnNumber: 41
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$users$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Users$3e$__["Users"], {
+                                                                            size: 12,
+                                                                            className: "text-white/60"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                            lineNumber: 715,
+                                                                            columnNumber: 41
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                    lineNumber: 713,
+                                                                    columnNumber: 37
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-sm font-semibold truncate",
+                                                                    children: user?.hce?.reporting || '-'
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                    lineNumber: 717,
+                                                                    columnNumber: 37
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                            lineNumber: 712,
+                                                            columnNumber: 33
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "bg-white/10 border border-white/10 rounded-xl p-3 hover:bg-white/20 transition-colors",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "flex justify-between mb-1",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "text-[10px] text-green-200 font-bold uppercase",
+                                                                            children: "Email Account"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                            lineNumber: 725,
+                                                                            columnNumber: 41
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mail$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Mail$3e$__["Mail"], {
+                                                                            size: 12,
+                                                                            className: "text-white/60"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                            lineNumber: 726,
+                                                                            columnNumber: 41
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                    lineNumber: 724,
+                                                                    columnNumber: 37
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-xs md:text-sm font-mono font-semibold truncate",
+                                                                    title: user?.email || '-',
+                                                                    children: user?.email || '-'
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                                    lineNumber: 728,
+                                                                    columnNumber: 37
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                            lineNumber: 723,
+                                                            columnNumber: 33
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/app/hce/dashboard/page.tsx",
+                                                    lineNumber: 688,
+                                                    columnNumber: 29
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/app/hce/dashboard/page.tsx",
+                                            lineNumber: 660,
+                                            columnNumber: 25
+                                        }, this)
+                                    }, void 0, false, {
+                                        fileName: "[project]/app/hce/dashboard/page.tsx",
+                                        lineNumber: 658,
+                                        columnNumber: 21
+                                    }, this)
+                                ]
+                            }, void 0, true)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/app/hce/dashboard/page.tsx",
+                        lineNumber: 589,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                lineNumber: 574,
+                lineNumber: 583,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -2951,12 +3335,12 @@ function HCEDashboard() {
                                                 size: 20
                                             }, void 0, false, {
                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                lineNumber: 616,
+                                                lineNumber: 747,
                                                 columnNumber: 25
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 615,
+                                            lineNumber: 746,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2966,7 +3350,7 @@ function HCEDashboard() {
                                                     children: "Master Data HCI & HCP"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 619,
+                                                    lineNumber: 750,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2974,19 +3358,19 @@ function HCEDashboard() {
                                                     children: "Kelola database Rumah Sakit & Dokter"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 620,
+                                                    lineNumber: 751,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 618,
+                                            lineNumber: 749,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 614,
+                                    lineNumber: 745,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2995,23 +3379,23 @@ function HCEDashboard() {
                                         size: 16
                                     }, void 0, false, {
                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                        lineNumber: 624,
+                                        lineNumber: 755,
                                         columnNumber: 21
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 623,
+                                    lineNumber: 754,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                            lineNumber: 613,
+                            lineNumber: 744,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                        lineNumber: 612,
+                        lineNumber: 743,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3025,14 +3409,14 @@ function HCEDashboard() {
                                         size: 18
                                     }, void 0, false, {
                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                        lineNumber: 631,
+                                        lineNumber: 762,
                                         columnNumber: 17
                                     }, this),
                                     " Catat Visit Baru"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                lineNumber: 630,
+                                lineNumber: 761,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3043,20 +3427,20 @@ function HCEDashboard() {
                                         size: 18
                                     }, void 0, false, {
                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                        lineNumber: 634,
+                                        lineNumber: 765,
                                         columnNumber: 17
                                     }, this),
                                     " Riwayat"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                lineNumber: 633,
+                                lineNumber: 764,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                        lineNumber: 629,
+                        lineNumber: 760,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3075,14 +3459,14 @@ function HCEDashboard() {
                                                     className: "text-primary"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 645,
+                                                    lineNumber: 776,
                                                     columnNumber: 25
                                                 }, this),
                                                 " Pilih Health Care Institute (HCI)"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 644,
+                                            lineNumber: 775,
                                             columnNumber: 21
                                         }, this),
                                         !selectedHCI ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3093,7 +3477,7 @@ function HCEDashboard() {
                                                     size: 18
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 649,
+                                                    lineNumber: 780,
                                                     columnNumber: 29
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -3104,7 +3488,7 @@ function HCEDashboard() {
                                                     onChange: (e)=>setHciSearch(e.target.value)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 651,
+                                                    lineNumber: 782,
                                                     columnNumber: 29
                                                 }, this),
                                                 hciSearch && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3117,14 +3501,14 @@ function HCEDashboard() {
                                                                 size: 14
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                lineNumber: 662,
+                                                                lineNumber: 793,
                                                                 columnNumber: 45
                                                             }, this),
                                                             " Memuat data..."
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                        lineNumber: 661,
+                                                        lineNumber: 792,
                                                         columnNumber: 41
                                                     }, this) : filteredHCIs.length > 0 ? filteredHCIs.map((hci)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                             onClick: ()=>handleSelectHCI(hci),
@@ -3135,7 +3519,7 @@ function HCEDashboard() {
                                                                     children: hci.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 667,
+                                                                    lineNumber: 798,
                                                                     columnNumber: 49
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3143,13 +3527,13 @@ function HCEDashboard() {
                                                                     children: hci.primary_address || 'Alamat belum tersedia'
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 668,
+                                                                    lineNumber: 799,
                                                                     columnNumber: 49
                                                                 }, this)
                                                             ]
                                                         }, hci.id, true, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 666,
+                                                            lineNumber: 797,
                                                             columnNumber: 45
                                                         }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                         onClick: ()=>setShowHCIModal(true),
@@ -3159,7 +3543,7 @@ function HCEDashboard() {
                                                                 size: 16
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                lineNumber: 673,
+                                                                lineNumber: 804,
                                                                 columnNumber: 45
                                                             }, this),
                                                             ' Tambahkan "',
@@ -3168,18 +3552,18 @@ function HCEDashboard() {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                        lineNumber: 672,
+                                                        lineNumber: 803,
                                                         columnNumber: 41
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 659,
+                                                    lineNumber: 790,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 648,
+                                            lineNumber: 779,
                                             columnNumber: 25
                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "bg-green-50 border border-green-200 rounded-lg p-4 flex justify-between items-center",
@@ -3191,7 +3575,7 @@ function HCEDashboard() {
                                                             children: selectedHCI.isNew ? 'HCI BARU' : 'HCI TERDAFTAR'
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 682,
+                                                            lineNumber: 813,
                                                             columnNumber: 33
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3199,7 +3583,7 @@ function HCEDashboard() {
                                                             children: selectedHCI.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 685,
+                                                            lineNumber: 816,
                                                             columnNumber: 33
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3207,13 +3591,13 @@ function HCEDashboard() {
                                                             children: selectedHCI.primary_address || 'Alamat tidak tersedia'
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 686,
+                                                            lineNumber: 817,
                                                             columnNumber: 33
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 681,
+                                                    lineNumber: 812,
                                                     columnNumber: 29
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3226,19 +3610,19 @@ function HCEDashboard() {
                                                     children: "Ganti"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 688,
+                                                    lineNumber: 819,
                                                     columnNumber: 29
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 680,
+                                            lineNumber: 811,
                                             columnNumber: 25
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 643,
+                                    lineNumber: 774,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3252,14 +3636,14 @@ function HCEDashboard() {
                                                     className: "text-blue-600"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 696,
+                                                    lineNumber: 827,
                                                     columnNumber: 25
                                                 }, this),
                                                 " Pilih Health Care Personality (HCP)"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 695,
+                                            lineNumber: 826,
                                             columnNumber: 21
                                         }, this),
                                         !selectedHCP ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3270,7 +3654,7 @@ function HCEDashboard() {
                                                     size: 18
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 700,
+                                                    lineNumber: 831,
                                                     columnNumber: 29
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -3282,7 +3666,7 @@ function HCEDashboard() {
                                                     disabled: !selectedHCI
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 702,
+                                                    lineNumber: 833,
                                                     columnNumber: 29
                                                 }, this),
                                                 hcpSearch && selectedHCI && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3295,14 +3679,14 @@ function HCEDashboard() {
                                                                 size: 14
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                lineNumber: 714,
+                                                                lineNumber: 845,
                                                                 columnNumber: 45
                                                             }, this),
                                                             " Memuat data dokter..."
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                        lineNumber: 713,
+                                                        lineNumber: 844,
                                                         columnNumber: 41
                                                     }, this) : filteredHCPs.length > 0 ? filteredHCPs.map((hcp)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                             onClick: ()=>{
@@ -3316,7 +3700,7 @@ function HCEDashboard() {
                                                                     children: hcp.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 719,
+                                                                    lineNumber: 850,
                                                                     columnNumber: 49
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3328,13 +3712,13 @@ function HCEDashboard() {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 720,
+                                                                    lineNumber: 851,
                                                                     columnNumber: 49
                                                                 }, this)
                                                             ]
                                                         }, hcp.id, true, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 718,
+                                                            lineNumber: 849,
                                                             columnNumber: 45
                                                         }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                         onClick: ()=>setShowHCPModal(true),
@@ -3344,7 +3728,7 @@ function HCEDashboard() {
                                                                 size: 16
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                lineNumber: 725,
+                                                                lineNumber: 856,
                                                                 columnNumber: 45
                                                             }, this),
                                                             ' Tambahkan "',
@@ -3353,18 +3737,18 @@ function HCEDashboard() {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                        lineNumber: 724,
+                                                        lineNumber: 855,
                                                         columnNumber: 41
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 711,
+                                                    lineNumber: 842,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 699,
+                                            lineNumber: 830,
                                             columnNumber: 25
                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "bg-blue-50 border border-blue-200 rounded-lg p-4 flex justify-between items-center",
@@ -3376,7 +3760,7 @@ function HCEDashboard() {
                                                             children: selectedHCP.isNew ? 'HCP BARU' : 'HCP TERDAFTAR'
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 734,
+                                                            lineNumber: 865,
                                                             columnNumber: 33
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3384,7 +3768,7 @@ function HCEDashboard() {
                                                             children: selectedHCP.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 735,
+                                                            lineNumber: 866,
                                                             columnNumber: 33
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3396,13 +3780,13 @@ function HCEDashboard() {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 736,
+                                                            lineNumber: 867,
                                                             columnNumber: 33
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 733,
+                                                    lineNumber: 864,
                                                     columnNumber: 29
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3411,19 +3795,19 @@ function HCEDashboard() {
                                                     children: "Ganti"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 738,
+                                                    lineNumber: 869,
                                                     columnNumber: 29
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 732,
+                                            lineNumber: 863,
                                             columnNumber: 25
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 694,
+                                    lineNumber: 825,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3436,7 +3820,7 @@ function HCEDashboard() {
                                                     children: "Insight Visit"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 746,
+                                                    lineNumber: 877,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -3447,13 +3831,13 @@ function HCEDashboard() {
                                                     onChange: (e)=>setInsight(e.target.value)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 748,
+                                                    lineNumber: 879,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 745,
+                                            lineNumber: 876,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3463,7 +3847,7 @@ function HCEDashboard() {
                                                     children: "Next Plan"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 757,
+                                                    lineNumber: 888,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -3474,19 +3858,19 @@ function HCEDashboard() {
                                                     onChange: (e)=>setNextPlan(e.target.value)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 759,
+                                                    lineNumber: 890,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 756,
+                                            lineNumber: 887,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 744,
+                                    lineNumber: 875,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3503,12 +3887,12 @@ function HCEDashboard() {
                                                     strokeWidth: 3
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 773,
+                                                    lineNumber: 904,
                                                     columnNumber: 47
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                lineNumber: 772,
+                                                lineNumber: 903,
                                                 columnNumber: 25
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3519,7 +3903,7 @@ function HCEDashboard() {
                                                         children: "Daftarkan HCP ke Fukumi Medical Program"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                        lineNumber: 776,
+                                                        lineNumber: 907,
                                                         columnNumber: 29
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3527,7 +3911,7 @@ function HCEDashboard() {
                                                         children: "HCP akan otomatis didaftarkan sebagai Official Partner (Dapat Dashboard & QR)."
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                        lineNumber: 777,
+                                                        lineNumber: 908,
                                                         columnNumber: 29
                                                     }, this),
                                                     isJoinProgram && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3537,31 +3921,31 @@ function HCEDashboard() {
                                                                 size: 16
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                lineNumber: 780,
+                                                                lineNumber: 911,
                                                                 columnNumber: 37
                                                             }, this),
                                                             " QR Code & Akses Login akan muncul setelah disimpan."
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                        lineNumber: 779,
+                                                        lineNumber: 910,
                                                         columnNumber: 33
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                lineNumber: 775,
+                                                lineNumber: 906,
                                                 columnNumber: 25
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                        lineNumber: 771,
+                                        lineNumber: 902,
                                         columnNumber: 21
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 770,
+                                    lineNumber: 901,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3574,7 +3958,7 @@ function HCEDashboard() {
                                             children: "Reset"
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 789,
+                                            lineNumber: 920,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3588,7 +3972,7 @@ function HCEDashboard() {
                                                         className: "animate-spin"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                        lineNumber: 791,
+                                                        lineNumber: 922,
                                                         columnNumber: 43
                                                     }, this),
                                                     " Menyimpan..."
@@ -3599,7 +3983,7 @@ function HCEDashboard() {
                                                         size: 18
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                        lineNumber: 791,
+                                                        lineNumber: 922,
                                                         columnNumber: 109
                                                     }, this),
                                                     " Simpan Laporan"
@@ -3607,19 +3991,19 @@ function HCEDashboard() {
                                             }, void 0, true)
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 790,
+                                            lineNumber: 921,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 788,
+                                    lineNumber: 919,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                            lineNumber: 640,
+                            lineNumber: 771,
                             columnNumber: 13
                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "space-y-6 animate-fade-in-up",
@@ -3638,7 +4022,7 @@ function HCEDashboard() {
                                                             children: "Cari Nama"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 805,
+                                                            lineNumber: 936,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3649,7 +4033,7 @@ function HCEDashboard() {
                                                                     size: 16
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 807,
+                                                                    lineNumber: 938,
                                                                     columnNumber: 33
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -3663,19 +4047,19 @@ function HCEDashboard() {
                                                                     }
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 808,
+                                                                    lineNumber: 939,
                                                                     columnNumber: 33
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 806,
+                                                            lineNumber: 937,
                                                             columnNumber: 29
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 804,
+                                                    lineNumber: 935,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3685,7 +4069,7 @@ function HCEDashboard() {
                                                             children: "Rentang Tanggal"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 813,
+                                                            lineNumber: 944,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3701,7 +4085,7 @@ function HCEDashboard() {
                                                                     }
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 815,
+                                                                    lineNumber: 946,
                                                                     columnNumber: 33
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3709,7 +4093,7 @@ function HCEDashboard() {
                                                                     children: "-"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 816,
+                                                                    lineNumber: 947,
                                                                     columnNumber: 33
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -3722,25 +4106,25 @@ function HCEDashboard() {
                                                                     }
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 817,
+                                                                    lineNumber: 948,
                                                                     columnNumber: 33
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 814,
+                                                            lineNumber: 945,
                                                             columnNumber: 29
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 812,
+                                                    lineNumber: 943,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 802,
+                                            lineNumber: 933,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3754,25 +4138,25 @@ function HCEDashboard() {
                                                         size: 18
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                        lineNumber: 829,
+                                                        lineNumber: 960,
                                                         columnNumber: 29
                                                     }, this),
                                                     " Export Data ke Excel"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                lineNumber: 824,
+                                                lineNumber: 955,
                                                 columnNumber: 26
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 823,
+                                            lineNumber: 954,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 800,
+                                    lineNumber: 931,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3785,7 +4169,7 @@ function HCEDashboard() {
                                                 size: 32
                                             }, void 0, false, {
                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                lineNumber: 839,
+                                                lineNumber: 970,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3793,13 +4177,13 @@ function HCEDashboard() {
                                                 children: "Memuat riwayat..."
                                             }, void 0, false, {
                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                lineNumber: 840,
+                                                lineNumber: 971,
                                                 columnNumber: 29
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                        lineNumber: 838,
+                                        lineNumber: 969,
                                         columnNumber: 25
                                     }, this) : currentHistoryItems.length > 0 ? currentHistoryItems.map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "border border-gray-100 rounded-lg p-4 hover:bg-gray-50 transition-colors group shadow-sm hover:shadow-md",
@@ -3814,7 +4198,7 @@ function HCEDashboard() {
                                                                     children: item.hcp.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 849,
+                                                                    lineNumber: 980,
                                                                     columnNumber: 41
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3825,7 +4209,7 @@ function HCEDashboard() {
                                                                             className: "text-gray-400"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                            lineNumber: 853,
+                                                                            lineNumber: 984,
                                                                             columnNumber: 45
                                                                         }, this),
                                                                         " ",
@@ -3833,13 +4217,13 @@ function HCEDashboard() {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 852,
+                                                                    lineNumber: 983,
                                                                     columnNumber: 41
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 848,
+                                                            lineNumber: 979,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3847,13 +4231,13 @@ function HCEDashboard() {
                                                             children: "Done"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 856,
+                                                            lineNumber: 987,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 847,
+                                                    lineNumber: 978,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3866,7 +4250,7 @@ function HCEDashboard() {
                                                                     children: "Insight Visit"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 865,
+                                                                    lineNumber: 996,
                                                                     columnNumber: 41
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3878,13 +4262,13 @@ function HCEDashboard() {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 866,
+                                                                    lineNumber: 997,
                                                                     columnNumber: 41
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 864,
+                                                            lineNumber: 995,
                                                             columnNumber: 37
                                                         }, this),
                                                         item.next_plan && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3895,7 +4279,7 @@ function HCEDashboard() {
                                                                     children: "Next Plan Visit"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 872,
+                                                                    lineNumber: 1003,
                                                                     columnNumber: 45
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3907,19 +4291,19 @@ function HCEDashboard() {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 873,
+                                                                    lineNumber: 1004,
                                                                     columnNumber: 45
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 871,
+                                                            lineNumber: 1002,
                                                             columnNumber: 41
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 862,
+                                                    lineNumber: 993,
                                                     columnNumber: 33
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3933,7 +4317,7 @@ function HCEDashboard() {
                                                                     className: "text-primary"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 881,
+                                                                    lineNumber: 1012,
                                                                     columnNumber: 41
                                                                 }, this),
                                                                 new Date(item.created_at).toLocaleString('id-ID', {
@@ -3947,7 +4331,7 @@ function HCEDashboard() {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 880,
+                                                            lineNumber: 1011,
                                                             columnNumber: 37
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3959,7 +4343,7 @@ function HCEDashboard() {
                                                                     className: "text-primary flex-shrink-0"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 893,
+                                                                    lineNumber: 1024,
                                                                     columnNumber: 41
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3967,25 +4351,25 @@ function HCEDashboard() {
                                                                     children: item.hcp.primary_address ? item.hcp.primary_address : 'Lokasi tidak tersedia'
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                                    lineNumber: 894,
+                                                                    lineNumber: 1025,
                                                                     columnNumber: 41
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 892,
+                                                            lineNumber: 1023,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 879,
+                                                    lineNumber: 1010,
                                                     columnNumber: 33
                                                 }, this)
                                             ]
                                         }, item.id, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 844,
+                                            lineNumber: 975,
                                             columnNumber: 29
                                         }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "text-center py-10 border-2 border-dashed border-gray-100 rounded-xl",
@@ -3996,12 +4380,12 @@ function HCEDashboard() {
                                                     size: 20
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 903,
+                                                    lineNumber: 1034,
                                                     columnNumber: 140
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                lineNumber: 903,
+                                                lineNumber: 1034,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4009,7 +4393,7 @@ function HCEDashboard() {
                                                 children: "Tidak ada data ditemukan"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                lineNumber: 904,
+                                                lineNumber: 1035,
                                                 columnNumber: 29
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4017,18 +4401,18 @@ function HCEDashboard() {
                                                 children: "Coba ubah filter tanggal."
                                             }, void 0, false, {
                                                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                lineNumber: 905,
+                                                lineNumber: 1036,
                                                 columnNumber: 29
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                        lineNumber: 902,
+                                        lineNumber: 1033,
                                         columnNumber: 25
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 836,
+                                    lineNumber: 967,
                                     columnNumber: 17
                                 }, this),
                                 !isLoadingHistory && filteredHistory.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4047,7 +4431,7 @@ function HCEDashboard() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 913,
+                                                    lineNumber: 1044,
                                                     columnNumber: 74
                                                 }, this),
                                                 " dari ",
@@ -4056,7 +4440,7 @@ function HCEDashboard() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 913,
+                                            lineNumber: 1044,
                                             columnNumber: 25
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4070,12 +4454,12 @@ function HCEDashboard() {
                                                         size: 16
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                        lineNumber: 915,
+                                                        lineNumber: 1046,
                                                         columnNumber: 237
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 915,
+                                                    lineNumber: 1046,
                                                     columnNumber: 29
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4088,12 +4472,12 @@ function HCEDashboard() {
                                                             children: idx + 1
                                                         }, idx, false, {
                                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                            lineNumber: 918,
+                                                            lineNumber: 1049,
                                                             columnNumber: 37
                                                         }, this))
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 916,
+                                                    lineNumber: 1047,
                                                     columnNumber: 29
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4104,51 +4488,51 @@ function HCEDashboard() {
                                                         size: 16
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                        lineNumber: 921,
+                                                        lineNumber: 1052,
                                                         columnNumber: 246
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                                    lineNumber: 921,
+                                                    lineNumber: 1052,
                                                     columnNumber: 29
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                                            lineNumber: 914,
+                                            lineNumber: 1045,
                                             columnNumber: 25
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/hce/dashboard/page.tsx",
-                                    lineNumber: 912,
+                                    lineNumber: 1043,
                                     columnNumber: 21
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/hce/dashboard/page.tsx",
-                            lineNumber: 797,
+                            lineNumber: 928,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/hce/dashboard/page.tsx",
-                        lineNumber: 638,
+                        lineNumber: 769,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/hce/dashboard/page.tsx",
-                lineNumber: 611,
+                lineNumber: 742,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/hce/dashboard/page.tsx",
-        lineNumber: 557,
+        lineNumber: 566,
         columnNumber: 5
     }, this);
 }
-_s(HCEDashboard, "YNMDuB/YOGdLzt7eY3e7asr/v4w=", false, function() {
+_s(HCEDashboard, "ac+FWtNAKBUwvPwMXAHcqGI2rts=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"]
     ];

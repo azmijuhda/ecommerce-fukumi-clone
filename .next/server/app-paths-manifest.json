@@ -14,5 +14,8 @@
   "/doctor/(dashboard)/profile/page": "app/doctor/(dashboard)/profile/page.js",
   "/doctor/(dashboard)/transactions/page": "app/doctor/(dashboard)/transactions/page.js",
   "/doctor/login/page": "app/doctor/login/page.js",
-  "/favicon.ico/route": "app/favicon.ico/route.js"
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/hce/dashboard/page": "app/hce/dashboard/page.js",
+  "/hce/list/page": "app/hce/list/page.js",
+  "/hce/login/page": "app/hce/login/page.js"
 }

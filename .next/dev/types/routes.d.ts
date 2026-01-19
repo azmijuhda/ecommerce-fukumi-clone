@@ -3,7 +3,7 @@
 
 type AppRoutes = "/" | "/cart" | "/checkout" | "/doctor/dashboard" | "/doctor/login" | "/doctor/payouts" | "/doctor/profile" | "/doctor/transactions" | "/hce/dashboard" | "/hce/list" | "/hce/login" | "/order/[orderNumber]" | "/order/[orderNumber]/payment" | "/shop" | "/shop/[slug]" | "/track"
 type PageRoutes = never
-type LayoutRoutes = "/" | "/cart" | "/checkout" | "/doctor" | "/doctor/dashboard" | "/doctor/login" | "/doctor/payouts" | "/doctor/profile" | "/doctor/transactions" | "/track"
+type LayoutRoutes = "/" | "/cart" | "/checkout" | "/doctor" | "/doctor/dashboard" | "/doctor/login" | "/doctor/payouts" | "/doctor/profile" | "/doctor/transactions" | "/hce/dashboard" | "/hce/list" | "/hce/login" | "/track"
 type RedirectRoutes = never
 type RewriteRoutes = never
 type Routes = AppRoutes | PageRoutes | LayoutRoutes | RedirectRoutes | RewriteRoutes
@@ -42,6 +42,9 @@ interface LayoutSlotMap {
   "/doctor/payouts": never
   "/doctor/profile": never
   "/doctor/transactions": never
+  "/hce/dashboard": never
+  "/hce/list": never
+  "/hce/login": never
   "/track": never
 }
 

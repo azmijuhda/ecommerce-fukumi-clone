@@ -2,16 +2,23 @@
 
 import { useEffect, useState } from 'react';
 import { 
-  Plus, UserPlus, Search, Building2, Stethoscope, 
+  Plus, Search, Building2, Stethoscope, 
   Send, History, Check, QrCode, Loader2,
   Calendar,
   MapPin,
-  ChevronLeft, ChevronRight, Filter,
+  ChevronLeft, ChevronRight,
   User,
   LogOut,
   Database,
   ArrowRight,
-  FileSpreadsheet
+  FileSpreadsheet,
+  Briefcase,
+  Globe,
+  Users,
+  LayoutGrid,
+  Mail,
+  ChevronDown,
+  X
 } from 'lucide-react';
 import * as XLSX from 'xlsx-js-style';
 import toast from 'react-hot-toast';
@@ -66,6 +73,8 @@ export default function HCEDashboard() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [registeredData, setRegisteredData] = useState<any>(null);
+
+  const [showProfile, setShowProfile] = useState(false);
 
   // HISTORY STATE
 
@@ -570,40 +579,162 @@ export default function HCEDashboard() {
           data={registeredData}
       />
 
-      {/* HEADER */}
-      <header className="bg-primary text-white p-6 pb-12 rounded-b-[2.5rem] shadow-lg">
-        <div className="max-w-3xl mx-auto flex justify-between items-start">
-          
-          {/* Kiri: Info User */}
-          <div>
-            <p className="text-primary-100 text-sm font-medium mb-1">
-                Selamat Datang,
-            </p>
-            <h1 className="text-2xl font-bold leading-tight">
-                {user ? user.name : 'Agent HCE'}
-            </h1>
-            <div className="flex items-center gap-2 mt-1 text-primary-200 text-xs bg-primary-dark/20 px-2 py-1 rounded-lg w-fit">
-                <User size={12} />
-                <span>{user ? user.email : 'Guest Mode'}</span>
+{/* HEADER V5: PRIMARY COLOR THEME */}
+      <header className="relative z-40 w-full bg-gradient-to-br from-[#369D66] to-[#1a4d3e] text-white shadow-xl rounded-b-[2.5rem] mb-15 transition-colors duration-300">
+        
+        {/* Background Texture (Opsional: Membuat warna primary tidak terlalu flat) */}
+        <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] rounded-b-[2.5rem] pointer-events-none"></div>
+
+        {/* Container Tengah */}
+        <div className="max-w-3xl mx-auto px-4 py-5 flex justify-between items-center relative z-10">
+            
+            {/* A. LOGO & BRANDING */}
+            <div className="flex items-center gap-3">
+                <div className="bg-white p-1.5 rounded-lg shadow-md shadow-green-900/10">
+                    <img 
+                        src="/fukumi-logo.png" 
+                        alt="Fukumi Logo" 
+                        className="h-5 w-auto"
+                    />
+                </div>
+                <div className="flex flex-col">
+                    <span className="text-sm font-bold tracking-widest uppercase leading-none text-white drop-shadow-sm">Fukumi</span>
+                    <span className="text-[10px] text-green-100 font-medium tracking-wide uppercase leading-none mt-0.5">Healthcare</span>
+                </div>
             </div>
-          </div>
 
-          {/* Kanan: Avatar & Logout */}
-          <div className="flex flex-col items-end gap-2">
-              {/* Avatar Inisial */}
-              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm border-2 border-white/30 text-white font-bold text-lg shadow-sm">
-                {user ? user.name.charAt(0).toUpperCase() : <UserPlus size={20} />}
-              </div>
-              
-              {/* Tombol Logout Kecil */}
-              <button 
-                onClick={handleLogout}
-                className="text-[10px] flex items-center gap-1 text-primary-100 hover:text-white transition-colors"
-              >
-                <LogOut size={12} /> Logout
-              </button>
-          </div>
+            {/* B. RIGHT SIDE: PROFILE & LOGOUT */}
+            <div className="flex items-center gap-3">
+                
+                {/* 1. PROFILE TRIGGER */}
+                <button 
+                    onClick={() => setShowProfile(!showProfile)}
+                    className={`flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-xl border transition-all duration-300 backdrop-blur-sm ${
+                        showProfile 
+                        ? 'bg-white/20 border-white/40 shadow-inner' 
+                        : 'bg-white/10 border-white/10 hover:bg-white/20 hover:border-white/30'
+                    }`}
+                >
+                    {/* Small Avatar */}
+                    <div className="w-8 h-8 rounded-lg bg-white p-[2px] shadow-sm">
+                         <div className="w-full h-full bg-green-50 rounded-[6px] flex items-center justify-center">
+                            <span className="text-sm font-bold text-primary">
+                                {user?.name?.charAt(0).toUpperCase() || <User size={14}/>}
+                            </span>
+                         </div>
+                    </div>
 
+                    {/* Name & Area */}
+                    <div className="hidden md:flex flex-col items-start text-left">
+                        <span className="text-xs font-bold text-white leading-none mb-0.5 drop-shadow-md">
+                            {user?.name || 'Agent'}
+                        </span>
+                        <span className="text-[10px] text-green-100 font-medium leading-none max-w-[100px] truncate">
+                            {user?.hce?.territory || user?.hce?.area || 'No Area'}
+                        </span>
+                    </div>
+
+                    <ChevronDown size={14} className={`text-green-100 transition-transform duration-300 ${showProfile ? 'rotate-180' : ''}`}/>
+                </button>
+
+                {/* 2. LOGOUT BUTTON */}
+                <button 
+                    onClick={handleLogout}
+                    className="p-2.5 rounded-xl bg-white/10 hover:bg-red-500 hover:text-white text-white border border-white/10 transition-all shadow-sm"
+                    title="Logout"
+                >
+                    <LogOut size={16} />
+                </button>
+            </div>
+
+
+            {/* ========================================================= */}
+            {/* C. DROPDOWN PANEL (THEME: PRIMARY) */}
+            {/* ========================================================= */}
+            {showProfile && (
+                <>
+                    <div className="fixed inset-0 z-40 cursor-default" onClick={() => setShowProfile(false)}></div>
+                    
+                    <div className="absolute top-full right-4 md:right-0 mt-2 w-[90vw] md:w-[500px] z-50 animate-fade-in-up">
+                        {/* Ubah Background Dropdown juga jadi Primary agar senada */}
+                        <div className="bg-[#369D66]/95 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl shadow-green-900/30 p-6 text-white relative overflow-hidden">
+                            
+                            {/* Ornament */}
+                            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-[80px] -mr-10 -mt-10 pointer-events-none"></div>
+                            
+                            <button onClick={() => setShowProfile(false)} className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors">
+                                <X size={18} />
+                            </button>
+
+                            {/* 1. Header Detail */}
+                            <div className="flex items-center gap-5 mb-6 relative z-10">
+                                <div className="w-16 h-16 rounded-2xl bg-white p-1 shadow-lg">
+                                    <div className="w-full h-full bg-green-50 rounded-xl flex items-center justify-center">
+                                        <span className="text-2xl font-bold text-[#369D66]">
+                                            {user?.name?.charAt(0).toUpperCase() || "A"}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h2 className="text-xl font-bold text-white tracking-tight">{user?.name}</h2>
+                                    <div className="flex items-center gap-2 text-green-100 text-xs mt-1">
+                                        <Briefcase size={12} />
+                                        <span>{user?.hce?.position || 'Healthcare Executive'}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* 2. Grid Info Details */}
+                            <div className="grid grid-cols-2 gap-3 relative z-10">
+                                {/* Territory */}
+                                <div className="bg-white/10 border border-white/10 rounded-xl p-3 hover:bg-white/20 transition-colors">
+                                    <div className="flex justify-between mb-1">
+                                        <span className="text-[10px] text-green-200 font-bold uppercase">Territory</span>
+                                        <MapPin size={12} className="text-white/60"/>
+                                    </div>
+                                    <p className="text-sm font-semibold truncate" title={user?.hce?.territory || '-'}>
+                                        {user?.hce?.territory || '-'}
+                                    </p>
+                                </div>
+
+                                {/* Region / Area */}
+                                <div className="bg-white/10 border border-white/10 rounded-xl p-3 hover:bg-white/20 transition-colors">
+                                    <div className="flex justify-between mb-1">
+                                        <span className="text-[10px] text-green-200 font-bold uppercase">Region / Area</span>
+                                        <Globe size={12} className="text-white/60"/>
+                                    </div>
+                                    <p className="text-sm font-semibold truncate">
+                                        {user?.hce?.region || '-'} <span className="text-white/40">/</span> {user?.hce?.area || '-'}
+                                    </p>
+                                </div>
+
+                                {/* Reporting */}
+                                <div className="bg-white/10 border border-white/10 rounded-xl p-3 hover:bg-white/20 transition-colors">
+                                    <div className="flex justify-between mb-1">
+                                        <span className="text-[10px] text-green-200 font-bold uppercase">Reporting To</span>
+                                        <Users size={12} className="text-white/60"/>
+                                    </div>
+                                    <p className="text-sm font-semibold truncate">
+                                        {user?.hce?.reporting || '-'}
+                                    </p>
+                                </div>
+
+                                {/* Email */}
+                                <div className="bg-white/10 border border-white/10 rounded-xl p-3 hover:bg-white/20 transition-colors">
+                                    <div className="flex justify-between mb-1">
+                                        <span className="text-[10px] text-green-200 font-bold uppercase">Email Account</span>
+                                        <Mail size={12} className="text-white/60"/>
+                                    </div>
+                                    <p className="text-xs md:text-sm font-mono font-semibold truncate" title={user?.email || '-'}>
+                                        {user?.email || '-'}
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </>
+            )}
         </div>
       </header>
 

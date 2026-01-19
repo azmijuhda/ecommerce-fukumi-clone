@@ -153,6 +153,33 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
   type __Unused = __Check
 }
 
+// Validate ../../app/hce/dashboard/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/hce/dashboard">> = Specific
+  const handler = {} as typeof import("../../app/hce/dashboard/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/hce/list/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/hce/list">> = Specific
+  const handler = {} as typeof import("../../app/hce/list/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/hce/login/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/hce/login">> = Specific
+  const handler = {} as typeof import("../../app/hce/login/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 
 
 
@@ -244,6 +271,33 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
 {
   type __IsExpected<Specific extends LayoutConfig<"/doctor/login">> = Specific
   const handler = {} as typeof import("../../app/doctor/login/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/hce/dashboard/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/hce/dashboard">> = Specific
+  const handler = {} as typeof import("../../app/hce/dashboard/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/hce/list/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/hce/list">> = Specific
+  const handler = {} as typeof import("../../app/hce/list/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/hce/login/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/hce/login">> = Specific
+  const handler = {} as typeof import("../../app/hce/login/layout.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

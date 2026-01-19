@@ -29,7 +29,6 @@ export default function HCIFormModal({ isOpen, onClose, initialName, initialData
   });
 
   useEffect(() => {
-    console.log("initial data ",initialData)
     if (initialData) {
       // MODE EDIT: Mapping dari nama field API ke nama state Form
       setFormData({

@@ -113,6 +113,24 @@
       "namedRegex": "^/favicon\\.ico(?:/)?$"
     },
     {
+      "page": "/hce/dashboard",
+      "regex": "^/hce/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hce/dashboard(?:/)?$"
+    },
+    {
+      "page": "/hce/list",
+      "regex": "^/hce/list(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hce/list(?:/)?$"
+    },
+    {
+      "page": "/hce/login",
+      "regex": "^/hce/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hce/login(?:/)?$"
+    },
+    {
       "page": "/shop",
       "regex": "^/shop(?:/)?$",
       "routeKeys": {},

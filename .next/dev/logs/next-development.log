@@ -1,6 +1,6 @@
-[00:00:01.147] Server  LOG      ✓ Ready in 896ms
-[00:00:06.025] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:07.026] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[00:00:01.306] Server  LOG      ✓ Ready in 973ms
+[00:00:06.238] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:06.480] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
 
 - A server/client branch `if (typeof window !== 'undefined')`.
 - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
@@ -35,8 +35,124 @@ It can also happen if the client has a browser extension installed which messes 
                           >
                   ...
 
-[00:00:07.026] Browser WARN    Image with src "/fukumi-logo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
-[00:00:07.026] Browser WARN    Image with src "/fukumi-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
-[00:01:19.140] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:01:19.358] Browser LOG     initial data  undefined
-[00:07:20.920] Browser LOG     initial data  null
+[00:00:06.480] Browser WARN    Image with src "/fukumi-logo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:00:06.480] Browser WARN    Image with src "/fukumi-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:00:10.189] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:10.447] Browser LOG     initial data  undefined
+[00:00:11.524] Browser ERROR   Gagal memuat list HCI {"code":"ERR_BAD_REQUEST","config":{"adapter":["xhr","http","fetch"],"allowAbsoluteUrls":true,"baseURL":"https://admin-ecommerce.fukumi.co.id/api","data":"session_id=L74vzWi1uPHNLvspTT17XDVISnQiid3qS2pMV7kM","env":{},"headers":{"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"},"maxBodyLength":-1,"maxContentLength":-1,"method":"post","timeout":0,"transformRequest":[null],"transformResponse":[null],"transitional":{"clarifyTimeoutError":false,"forcedJSONParsing":true,"silentJSONParsing":true},"url":"/get-hci","withCredentials":false,"xsrfCookieName":"XSRF-TOKEN","xsrfHeaderName":"X-XSRF-TOKEN"},"message":"Request failed with status code 400","name":"AxiosError","stack":"AxiosError: Request failed with status code 400\n    at settle (http://localhost:3000/_next/static/chunks/node_modules_axios_lib_99e19c7d._.js:1954:16)\n    at XMLHttpRequest.onloadend (http://localhost:3000/_next/static/chunks/node_modules_axios_lib_99e19c7d._.js:2469:174)\n    at Axios.request (http://localhost:3000/_next/static/chunks/node_modules_axios_lib_99e19c7d._.js:3273:49)\n    at async HCEDashboard.useEffect.fetchHCIs (http://localhost:3000/_next/static/chunks/_b9846bc0._.js:2292:42)","status":400}
+[00:00:32.254] Server  LOG      ✓ Compiled in 176ms
+[00:01:54.187] Server  LOG      ✓ Compiled in 143ms
+[00:02:10.877] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:11.061] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" suppressHydrationWarning={true} className="exo_2_c4de...">
+                          <body
+-                           className="flex flex-col min-h-screen"
+                          >
+                  ...
+
+[00:02:11.061] Browser WARN    Image with src "/fukumi-logo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:02:11.061] Browser WARN    Image with src "/fukumi-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:02:30.815] Server  LOG      ✓ Compiled in 48ms
+[00:03:19.479] Browser LOG     initial data  undefined
+[00:03:32.882] Browser LOG     initial data  undefined
+[00:03:51.480] Browser LOG     initial data  undefined
+[00:04:18.330] Server  LOG      ✓ Compiled in 568ms
+[00:04:23.539] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:04:23.743] Browser LOG     initial data  undefined
+[00:05:44.169] Server  LOG      ✓ Compiled in 59ms
+[00:05:50.422] Server  LOG      ✓ Compiled in 51ms
+[00:05:53.054] Server  LOG      ✓ Compiled in 39ms
+[00:06:09.115] Server  LOG      ✓ Compiled in 57ms
+[00:06:10.884] Server  LOG      ✓ Compiled in 32ms
+[00:07:02.185] Server  LOG      ✓ Compiled in 77ms
+[00:07:07.758] Server  LOG      ✓ Compiled in 43ms
+[00:07:17.527] Browser LOG     initial data  undefined
+[00:07:17.951] Browser ERROR   Gagal memuat list HCI {"code":"ERR_BAD_REQUEST","config":{"adapter":["xhr","http","fetch"],"allowAbsoluteUrls":true,"baseURL":"https://admin-ecommerce.fukumi.co.id/api","data":"","env":{},"headers":{"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"},"maxBodyLength":-1,"maxContentLength":-1,"method":"post","timeout":0,"transformRequest":[null],"transformResponse":[null],"transitional":{"clarifyTimeoutError":false,"forcedJSONParsing":true,"silentJSONParsing":true},"url":"/get-hci","withCredentials":false,"xsrfCookieName":"XSRF-TOKEN","xsrfHeaderName":"X-XSRF-TOKEN"},"message":"Request failed with status code 422","name":"AxiosError","stack":"AxiosError: Request failed with status code 422\n    at settle (http://localhost:3000/_next/static/chunks/node_modules_axios_lib_99e19c7d._.js:1954:16)\n    at XMLHttpRequest.onloadend (http://localhost:3000/_next/static/chunks/node_modules_axios_lib_99e19c7d._.js:2469:174)\n    at Axios.request (http://localhost:3000/_next/static/chunks/node_modules_axios_lib_99e19c7d._.js:3273:49)\n    at async HCEDashboard.useEffect.fetchHCIs (http://localhost:3000/_next/static/chunks/_b9846bc0._.js:2292:42)","status":422}
+[00:07:20.231] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:07:32.017] Browser LOG     initial data  undefined
+[00:07:42.510] Browser LOG     initial data  null
+[00:08:02.594] Browser LOG     initial data  {"classification":"A","created_at":"2026-01-13T07:08:43.000000Z","hce_area":"Yogyakarta","hce_id":"4","hce_name":"St. Dimas Pietriano Anggala D","hce_position":null,"hce_region":"EAST","hce_reporting":"Manager","hce_territory":"HCYOG","id":5,"name":"RSUP Dr. Sardjito Yogyakarta","patients_diabetic":"300","patients_general":"5000","patients_internist":"2000","postal_code":"55281","primary_address":"Jl. Kesehatan Sendowo No.1, Sendowo, Sinduadi, Kec. Mlati, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55281","primary_city":"Yogyakarta","remarks":"","segmentation":"Mainstream ","status":"y","sub_type":"General","suite_class":null,"telephone":"(0274) 587333","type":"Hospital","type_of_governance":"Government","updated_at":"2026-01-14T10:02:18.000000Z","vip_class":"96","vvip_class":"6"}
+[00:08:12.831] Browser LOG     initial data  null
+[00:08:14.408] Browser LOG     initial data  {"classification":"B","created_at":"2026-01-13T07:08:44.000000Z","hce_area":"Yogyakarta","hce_id":"4","hce_name":"St. Dimas Pietriano Anggala D","hce_position":null,"hce_region":"EAST","hce_reporting":"Manager","hce_territory":"HCYOG","id":9,"name":"RS PKU Muhammadiyah Yogyakarta","patients_diabetic":"100","patients_general":"1000","patients_internist":"200","postal_code":"55122","primary_address":"Jl. KH. Ahmad Dahlan No.20, Ngupasan, Kec. Gondomanan, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55122","primary_city":"Yogyakarta","remarks":"","segmentation":"Premium","status":"y","sub_type":"Private","suite_class":null,"telephone":"(0274) 512653","type":"Hospital","type_of_governance":"Private","updated_at":"2026-01-14T10:02:40.000000Z","vip_class":"21","vvip_class":"5"}
+[00:08:18.078] Browser LOG     initial data  null
+[00:08:19.353] Browser LOG     initial data  {"classification":"B","created_at":"2026-01-13T07:08:44.000000Z","hce_area":"Yogyakarta","hce_id":"4","hce_name":"St. Dimas Pietriano Anggala D","hce_position":null,"hce_region":"EAST","hce_reporting":"Manager","hce_territory":"HCYOG","id":7,"name":"RS Bethesda Yogyakarta","patients_diabetic":"200","patients_general":"3000","patients_internist":"300","postal_code":"55224","primary_address":"Jl. Jend. Sudirman No.70, Kotabaru, Kec. Gondokusuman, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55224","primary_city":"Yogyakarta","remarks":"","segmentation":"Premium","status":"y","sub_type":"Private","suite_class":"7","telephone":"(0274) 586688","type":"Hospital","type_of_governance":"Private","updated_at":"2026-01-14T10:02:40.000000Z","vip_class":"62","vvip_class":"20"}
+[00:08:21.044] Browser LOG     initial data  null
+[00:08:23.969] Browser LOG     initial data  {"birthdate":null,"classification":"A","created_at":"2026-01-13T07:31:36.000000Z","doctor_id":null,"email":null,"hce_area":"Yogyakarta","hce_id":"4","hce_name":"St. Dimas Pietriano Anggala D","hce_position":null,"hce_region":"EAST","hce_reporting":"Manager","hce_territory":"HCYOG","hci_id":"6","hci_name":"RS Panti Rapih Yogyakarta","id":8,"name":"dr Vina Yanti Susanti Sp.PD KDME","patients":"200","personal_style":null,"primary_address":"Jl. Jend. Sudirman No.70, Kotabaru, Kec. Gondokusuman, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55224","primary_city":"Yogyakarta","primary_parent":"Hospital","segmentation":"KDME","speciality_1":"Internist","speciality_2":"KDEM","status":"y","telephone":"6281234675834","total_vf":"0","type":"Doctor","type_hcp":"Doctor","updated_at":"2026-01-14T05:17:05.000000Z"}
+[00:08:25.031] Browser LOG     initial data  null
+[00:08:27.423] Browser LOG     initial data  undefined
+[00:08:40.358] Server  LOG      ✓ Compiled in 316ms
+[00:08:55.916] Server  LOG      ✓ Compiled in 45ms
+[00:08:57.675] Browser LOG     initial data  null
+[00:09:19.663] Browser LOG     initial data  undefined
+[00:09:26.267] Browser LOG     initial data  undefined
+[00:12:03.351] Server  LOG      ✓ Compiled in 133ms
+[00:12:20.747] Server  LOG      ✓ Compiled in 165ms
+[00:14:07.964] Server  LOG      ✓ Compiled in 524ms
+[00:21:52.072] Server  LOG      ✓ Compiled in 1767ms
+[00:24:31.959] Server  LOG      ✓ Compiled in 413ms
+[00:27:42.052] Server  LOG      ✓ Compiled in 337ms
+[00:27:42.172] Browser ERROR   uncaughtError: ReferenceError: Mail is not defined
+[00:27:45.286] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:27:45.287] Server  LOG      ✓ Compiled in 139ms
+[00:27:46.624] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:35:06.951] Server  LOG      ✓ Compiled in 390ms
+[00:39:46.193] Server  LOG      ✓ Compiled in 260ms
+[00:39:56.196] Server  LOG      ✓ Compiled in 83ms
+[00:40:06.044] Server  LOG      ✓ Compiled in 73ms
+[00:40:09.211] Server  LOG      ✓ Compiled in 114ms
+[00:40:14.019] Server  LOG      ✓ Compiled in 117ms
+[00:40:18.204] Server  LOG      ✓ Compiled in 117ms
+[00:41:23.284] Server  LOG      ✓ Compiled in 85ms
+[00:41:27.288] Server  LOG      ✓ Compiled in 69ms
+[00:41:40.412] Browser ERROR   Gagal memuat list HCI {"code":"ERR_BAD_REQUEST","config":{"adapter":["xhr","http","fetch"],"allowAbsoluteUrls":true,"baseURL":"https://admin-ecommerce.fukumi.co.id/api","data":"","env":{},"headers":{"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"},"maxBodyLength":-1,"maxContentLength":-1,"method":"post","timeout":0,"transformRequest":[null],"transformResponse":[null],"transitional":{"clarifyTimeoutError":false,"forcedJSONParsing":true,"silentJSONParsing":true},"url":"/get-hci","withCredentials":false,"xsrfCookieName":"XSRF-TOKEN","xsrfHeaderName":"X-XSRF-TOKEN"},"message":"Request failed with status code 422","name":"AxiosError","stack":"AxiosError: Request failed with status code 422\n    at settle (http://localhost:3000/_next/static/chunks/node_modules_axios_lib_99e19c7d._.js:1954:16)\n    at XMLHttpRequest.onloadend (http://localhost:3000/_next/static/chunks/node_modules_axios_lib_99e19c7d._.js:2469:174)\n    at Axios.request (http://localhost:3000/_next/static/chunks/node_modules_axios_lib_99e19c7d._.js:3273:49)\n    at async HCEDashboard.useEffect.fetchHCIs (http://localhost:3000/_next/static/chunks/_b9846bc0._.js?id=%255Bproject%255D%252Fapp%252Fhce%252Fdashboard%252Fpage.tsx+%255Bapp-client%255D+%2528ecmascript%2529:137:42)","status":422}
+[00:41:41.817] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:41:43.171] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:41:44.110] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:41:44.949] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:41:45.625] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:41:46.188] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:41:47.063] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:44:18.025] Server  LOG      ✓ Compiled in 280ms
+[00:44:34.364] Server  LOG      ✓ Compiled in 103ms
+[00:44:35.910] Server  LOG      ✓ Compiled in 104ms
+[00:45:01.602] Server  LOG      ✓ Compiled in 278ms
+[00:45:09.252] Server  LOG      ✓ Compiled in 120ms
+[00:45:13.950] Server  LOG      ✓ Compiled in 79ms
+[00:45:17.095] Server  LOG      ✓ Compiled in 72ms
+[00:45:21.871] Server  LOG      ✓ Compiled in 89ms
+[00:47:27.813] Server  LOG      ✓ Compiled in 211ms
+[00:48:10.383] Server  LOG      ✓ Compiled in 107ms
+[00:48:36.268] Server  LOG      ✓ Compiled in 120ms
+[00:48:58.599] Server  LOG      ✓ Compiled in 168ms
+[00:49:24.267] Server  LOG      ✓ Compiled in 64ms
+[00:50:30.156] Browser ERROR   Gagal memuat list HCI {"code":"ERR_BAD_REQUEST","config":{"adapter":["xhr","http","fetch"],"allowAbsoluteUrls":true,"baseURL":"https://admin-ecommerce.fukumi.co.id/api","data":"","env":{},"headers":{"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"},"maxBodyLength":-1,"maxContentLength":-1,"method":"post","timeout":0,"transformRequest":[null],"transformResponse":[null],"transitional":{"clarifyTimeoutError":false,"forcedJSONParsing":true,"silentJSONParsing":true},"url":"/get-hci","withCredentials":false,"xsrfCookieName":"XSRF-TOKEN","xsrfHeaderName":"X-XSRF-TOKEN"},"message":"Request failed with status code 422","name":"AxiosError","stack":"AxiosError: Request failed with status code 422\n    at settle (http://localhost:3000/_next/static/chunks/node_modules_cf110bcb._.js:4136:16)\n    at XMLHttpRequest.onloadend (http://localhost:3000/_next/static/chunks/node_modules_cf110bcb._.js:4651:174)\n    at Axios.request (http://localhost:3000/_next/static/chunks/node_modules_cf110bcb._.js:5455:49)\n    at async HCEDashboard.useEffect.fetchHCIs (http://localhost:3000/_next/static/chunks/_b9846bc0._.js?id=%255Bproject%255D%252Fapp%252Fhce%252Fdashboard%252Fpage.tsx+%255Bapp-client%255D+%2528ecmascript%2529:137:42)","status":422}
+[00:50:46.406] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:50:58.256] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold

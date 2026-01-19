@@ -14,5 +14,8 @@
   "/doctor/(dashboard)/profile/page": "/doctor/profile",
   "/doctor/(dashboard)/transactions/page": "/doctor/transactions",
   "/doctor/login/page": "/doctor/login",
-  "/favicon.ico/route": "/favicon.ico"
+  "/favicon.ico/route": "/favicon.ico",
+  "/hce/dashboard/page": "/hce/dashboard",
+  "/hce/list/page": "/hce/list",
+  "/hce/login/page": "/hce/login"
 }
