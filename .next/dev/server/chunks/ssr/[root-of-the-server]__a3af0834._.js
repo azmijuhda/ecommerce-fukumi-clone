@@ -109,16 +109,88 @@ __turbopack_context__.s([
     ()=>__TURBOPACK__default__export__
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/axios/lib/axios.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/js-cookie/dist/js.cookie.mjs [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$hot$2d$toast$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/react-hot-toast/dist/index.mjs [app-ssr] (ecmascript)");
 ;
-// Sesuaikan URL ini dengan backend Laravel Anda
+;
+;
+// 1. Setup URL Backend
 const API_BASE_URL = ("TURBOPACK compile-time value", "https://admin-ecommerce.fukumi.co.id/api") || 'http://localhost:8000/api';
+// 2. Buat Instance Axios
 const apiClient = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].create({
     baseURL: API_BASE_URL,
     headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
     },
+    // withCredentials: false biasanya default, tapi jika nanti butuh cookie antar domain, ubah jadi true
     withCredentials: false
+});
+// =====================================================================
+// HELPER: FUNGSI LOGOUT OTOMATIS
+// =====================================================================
+const handleSessionExpired = ()=>{
+    // 1. Tentukan Tujuan Redirect Berdasarkan URL Saat Ini
+    let loginUrl = '/login'; // Default url jika tidak terdeteksi
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    // 2. Tampilkan Toast (Cegah Spam)
+    if (!document.cookie.includes('session_expired_toast=true')) {
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$hot$2d$toast$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].error("Sesi Anda telah berakhir. Silakan login kembali.", {
+            id: 'session-expired',
+            duration: 4000
+        });
+        document.cookie = "session_expired_toast=true; max-age=5; path=/";
+    }
+    // 3. Hapus Semua Kemungkinan Cookie (HCE & Doctor)
+    // Sebaiknya hapus semua agar bersih
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].remove('token');
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].remove('user_role');
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].remove('hce_profile'); // Data profil HCE
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].remove('doctor_profile'); // Data profil Doctor (jika ada)
+    // 4. Redirect ke Halaman Login yang Sesuai
+    setTimeout(()=>{
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+    }, 1000);
+};
+// =====================================================================
+// INTERCEPTOR: PENJAGA PINTU RESPON
+// =====================================================================
+apiClient.interceptors.response.use(// 1. JIKA RESPON SUKSES (Status 2xx)
+(response)=>{
+    // Cek Logic API Custom:
+    // Kadang backend return status 200, tapi isinya { status: false, message: "Invalid session" }
+    if (response.data && response.data.status === false) {
+        const msg = response.data.message?.toLowerCase() || '';
+        // Deteksi kata kunci error session
+        if (msg.includes('session') || msg.includes('token') || msg.includes('unauthorized') || msg.includes('expired')) {
+            handleSessionExpired();
+            // Reject agar masuk ke catch di component, tapi redirect sudah jalan
+            return Promise.reject(new Error("Session Expired"));
+        }
+    }
+    return response;
+}, // 2. JIKA RESPON ERROR (Status 4xx, 5xx)
+(error)=>{
+    if (error.response) {
+        const { status } = error.response;
+        // Tangkap 401 (Unauthorized) atau 403 (Forbidden)
+        if (status === 401 || status === 403) {
+            handleSessionExpired();
+        }
+        // Tangkap 400 Bad Request (Jika backend pakai 400 untuk session mati)
+        if (status === 400) {
+            const msg = error.response.data?.message?.toLowerCase() || '';
+            if (msg.includes('session') || msg.includes('token')) {
+                handleSessionExpired();
+            }
+        }
+    } else {
+        // Error Network / Server Down
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$hot$2d$toast$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].error("Gagal terhubung ke server. Periksa koneksi internet Anda.");
+    }
+    return Promise.reject(error);
 });
 const __TURBOPACK__default__export__ = apiClient;
 }),
