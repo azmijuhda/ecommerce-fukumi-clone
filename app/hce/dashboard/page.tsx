@@ -18,7 +18,8 @@ import {
   LayoutGrid,
   Mail,
   ChevronDown,
-  X
+  X,
+  Edit
 } from 'lucide-react';
 import * as XLSX from 'xlsx-js-style';
 import toast from 'react-hot-toast';
@@ -56,6 +57,10 @@ export default function HCEDashboard() {
   const [selectedHCI, setSelectedHCI] = useState<any>(null);
   const [selectedHCP, setSelectedHCP] = useState<any>(null);
   
+  // STATE DROPDOWN
+  const [showHCIDropdown, setShowHCIDropdown] = useState(false);
+  const [showHCPDropdown, setShowHCPDropdown] = useState(false);
+  
   // STATE SEARCH
   const [hciSearch, setHciSearch] = useState('');
   const [hcpSearch, setHcpSearch] = useState('');
@@ -63,6 +68,12 @@ export default function HCEDashboard() {
   // STATE MODALS
   const [showHCIModal, setShowHCIModal] = useState(false);
   const [showHCPModal, setShowHCPModal] = useState(false);
+
+  // STATE EDIT VISIT
+  const [showEditVisitModal, setShowEditVisitModal] = useState(false);
+  const [editingVisit, setEditingVisit] = useState<any>(null);
+  const [editForm, setEditForm] = useState({ insight: '', next_plan: '' });
+  const [isUpdatingVisit, setIsUpdatingVisit] = useState(false);
 
   // FORM INPUTS
   const [insight, setInsight] = useState('');
@@ -274,6 +285,72 @@ export default function HCEDashboard() {
     setShowHCPModal(false);
     setHcpSearch('');
     toast.success("HCP Baru disiapkan");
+  };
+
+  // FUNGSI: Buka Modal Edit
+  const openEditVisitModal = (item: any) => {
+    setEditingVisit(item);
+    setEditForm({ 
+        insight: item.insight || '', 
+        next_plan: item.next_plan || '' 
+    });
+    setShowEditVisitModal(true);
+  };
+
+  // FUNGSI: Simpan Perubahan (API Call)
+  const handleUpdateVisit = () => {
+    setIsUpdatingVisit(true);
+
+    // Ambil GPS saat ini (untuk update location history pengeditan)
+    if (!navigator.geolocation) {
+        toast.error("Browser tidak support GPS");
+        setIsUpdatingVisit(false);
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(async (position) => {
+        try {
+            const token = Cookies.get('token');
+            const { latitude, longitude } = position.coords;
+
+            // 1. Siapkan Payload
+            const payload = {
+                session_id: token,
+                visit_id: editingVisit.id,
+                insight: editForm.insight,
+                next_plan: editForm.next_plan,
+                latitude: latitude.toString(),
+                longitude: longitude.toString()
+            };
+
+            // 2. Call API
+            const response = await apiClient.post('/edit-visit-hce', payload);
+
+            if (response.data.status) {
+                toast.success("Data visit berhasil diperbarui!");
+                
+                // 3. Update State Lokal (Agar data berubah tanpa refresh halaman)
+                setHistoryData(prev => prev.map(item => 
+                    item.id === editingVisit.id 
+                    ? { ...item, insight: editForm.insight, next_plan: editForm.next_plan } 
+                    : item
+                ));
+
+                setShowEditVisitModal(false);
+            } else {
+                toast.error(response.data.message || "Gagal update visit");
+            }
+
+        } catch (error) {
+            console.error("Update Error:", error);
+            toast.error("Terjadi kesalahan server");
+        } finally {
+            setIsUpdatingVisit(false);
+        }
+    }, () => {
+        setIsUpdatingVisit(false);
+        toast.error("Gagal mendapatkan lokasi GPS. Pastikan GPS aktif.");
+    });
   };
 
   const filteredHistory = historyData.filter(item => {
@@ -775,98 +852,153 @@ export default function HCEDashboard() {
                     <label className={LABEL_STYLE + " flex items-center gap-2"}>
                         <Building2 size={18} className="text-primary"/> Pilih Health Care Institute (HCI)
                     </label>
+                    
                     {!selectedHCI ? (
                         <div className="relative">
-                            <Search className="absolute left-3 top-3 text-gray-400" size={18} />
-                            {/* Gunakan INPUT_STYLE di sini */}
-                            <input 
-                                type="text" 
-                                placeholder="Cari nama RS / Klinik..." 
-                                className={`${INPUT_STYLE} pl-10`} 
-                                value={hciSearch} 
-                                onChange={(e) => setHciSearch(e.target.value)}
-                            />
-                            {hciSearch && (
-                                <div className="absolute z-10 w-full mt-1 bg-white border border-gray-100 rounded-lg shadow-xl max-h-60 overflow-y-auto">
-                                    {isLoadingHCI ? (
-                                        <div className="p-4 text-center text-gray-400 text-xs">
-                                            <Loader2 className="animate-spin inline mr-2" size={14}/> Memuat data...
+                            <div className="flex gap-2">
+                                {/* INPUT PENCARIAN */}
+                                <div className="relative flex-1">
+                                    <Search className="absolute left-3 top-3 text-gray-400" size={18} />
+                                    <input 
+                                        type="text" 
+                                        placeholder="Klik untuk pilih atau cari nama RS..." 
+                                        className={`${INPUT_STYLE} pl-10`} 
+                                        value={hciSearch} 
+                                        onChange={(e) => setHciSearch(e.target.value)}
+                                        // UX: Buka list saat diklik/fokus
+                                        onFocus={() => setShowHCIDropdown(true)}
+                                        // UX: Tutup list saat klik di luar (delay agar klik item terbaca)
+                                        onBlur={() => setTimeout(() => setShowHCIDropdown(false), 200)}
+                                    />
+                                    
+                                    {/* DROPDOWN LIST */}
+                                    {showHCIDropdown && (
+                                        <div className="absolute z-50 w-full mt-1 bg-white border border-gray-100 rounded-lg shadow-xl max-h-60 overflow-y-auto animate-fade-in-down">
+                                            {isLoadingHCI ? (
+                                                <div className="p-4 text-center text-gray-400 text-xs">
+                                                    <Loader2 className="animate-spin inline mr-2" size={14}/> Memuat data...
+                                                </div>
+                                            ) : (hciSearch ? filteredHCIs : hcis).length > 0 ? (
+                                                // Tampilkan hasil filter ATAU semua data jika search kosong
+                                                (hciSearch ? filteredHCIs : hcis).map(hci => (
+                                                    <button 
+                                                        key={hci.id} 
+                                                        onClick={() => handleSelectHCI(hci)} 
+                                                        className="w-full text-left px-4 py-3 hover:bg-green-50 border-b border-gray-50 last:border-0 text-sm text-gray-700 transition-colors"
+                                                    >
+                                                        <span className="font-bold block text-gray-800">{hci.name}</span>
+                                                        <span className="text-xs text-gray-400 block truncate">{hci.primary_address || 'Alamat belum tersedia'}</span>
+                                                    </button>
+                                                ))
+                                            ) : (
+                                                <div className="p-4 text-center text-gray-400 text-xs">
+                                                    Tidak ada data ditemukan.
+                                                </div>
+                                            )}
                                         </div>
-                                    ) : filteredHCIs.length > 0 ? (
-                                        filteredHCIs.map(hci => (
-                                            <button key={hci.id} onClick={() => handleSelectHCI(hci)} className="w-full text-left px-4 py-3 hover:bg-gray-50 border-b border-gray-50 last:border-0 text-sm text-gray-700">
-                                                <span className="font-bold block">{hci.name}</span>
-                                                <span className="text-xs text-gray-400 block truncate">{hci.primary_address || 'Alamat belum tersedia'}</span>
-                                            </button>
-                                        ))
-                                    ) : (
-                                        <button onClick={() => setShowHCIModal(true)} className="w-full text-left px-4 py-3 text-primary font-medium hover:bg-green-50 text-sm flex items-center gap-2">
-                                            <Plus size={16} /> Tambahkan "{hciSearch}" (Buka Form)
-                                        </button>
                                     )}
                                 </div>
-                            )}
+
+                                {/* TOMBOL TAMBAH BARU (DISAMPING) */}
+                                <button 
+                                    onClick={() => setShowHCIModal(true)}
+                                    className="bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 rounded-lg px-4 flex items-center justify-center transition-colors"
+                                    title="Buat HCI Baru"
+                                >
+                                    <Plus size={20} />
+                                </button>
+                            </div>
                         </div>
                     ) : (
-                        <div className="bg-green-50 border border-green-200 rounded-lg p-4 flex justify-between items-center">
+                        <div className="bg-green-50 border border-green-200 rounded-lg p-4 flex justify-between items-center animate-fade-in">
                             <div>
-                                <p className="text-xs text-green-600 font-bold uppercase tracking-wider mb-1">
+                                <p className="text-[10px] text-green-600 font-bold uppercase tracking-wider mb-1 bg-green-200 w-fit px-2 py-0.5 rounded-full">
                                     {selectedHCI.isNew ? 'HCI BARU' : 'HCI TERDAFTAR'}
                                 </p>
                                 <p className="font-bold text-gray-800 text-lg">{selectedHCI.name}</p>
                                 <p className="text-sm text-gray-500">{selectedHCI.primary_address || 'Alamat tidak tersedia'}</p>
                             </div>
-                            <button onClick={() => { setSelectedHCI(null); setSelectedHCP(null); setHcps([]); }} className="text-xs text-red-500 hover:underline font-semibold">Ganti</button>
+                            <button onClick={() => { setSelectedHCI(null); setSelectedHCP(null); setHcps([]); setHciSearch(''); }} className="text-xs text-red-500 hover:text-red-700 hover:underline font-bold px-3 py-2">
+                                GANTI
+                            </button>
                         </div>
                     )}
                 </div>
 
                 {/* 2. SECTION HCP */}
-                <div className={`space-y-3 transition-opacity ${!selectedHCI ? 'opacity-50 pointer-events-none' : 'opacity-100'}`}>
+                <div className={`space-y-3 transition-all duration-300 ${!selectedHCI ? 'opacity-50 pointer-events-none blur-[1px]' : 'opacity-100'}`}>
                     <label className={LABEL_STYLE + " flex items-center gap-2"}>
                         <Stethoscope size={18} className="text-blue-600"/> Pilih Health Care Personality (HCP)
                     </label>
+                    
                     {!selectedHCP ? (
                         <div className="relative">
-                            <Search className="absolute left-3 top-3 text-gray-400" size={18} />
-                            {/* Gunakan INPUT_STYLE di sini */}
-                            <input 
-                                type="text" 
-                                placeholder={selectedHCI ? `Cari Dokter di ${selectedHCI.name}...` : "Pilih HCI terlebih dahulu"} 
-                                className={`${INPUT_STYLE} pl-10`} 
-                                value={hcpSearch} 
-                                onChange={(e) => setHcpSearch(e.target.value)} 
-                                disabled={!selectedHCI}
-                            />
-                            {hcpSearch && selectedHCI && (
-                                <div className="absolute z-10 w-full mt-1 bg-white border border-gray-100 rounded-lg shadow-xl max-h-60 overflow-y-auto">
-                                    {isLoadingHCP ? (
-                                        <div className="p-4 text-center text-gray-400 text-xs">
-                                            <Loader2 className="animate-spin inline mr-2" size={14}/> Memuat data dokter...
+                            <div className="flex gap-2">
+                                {/* INPUT PENCARIAN HCP */}
+                                <div className="relative flex-1">
+                                    <Search className="absolute left-3 top-3 text-gray-400" size={18} />
+                                    <input 
+                                        type="text" 
+                                        placeholder={selectedHCI ? "Klik untuk pilih dokter..." : "Pilih HCI dulu"} 
+                                        className={`${INPUT_STYLE} pl-10`} 
+                                        value={hcpSearch} 
+                                        onChange={(e) => setHcpSearch(e.target.value)} 
+                                        disabled={!selectedHCI}
+                                        onFocus={() => setShowHCPDropdown(true)}
+                                        onBlur={() => setTimeout(() => setShowHCPDropdown(false), 200)}
+                                    />
+
+                                    {/* DROPDOWN LIST HCP */}
+                                    {showHCPDropdown && selectedHCI && (
+                                        <div className="absolute z-40 w-full mt-1 bg-white border border-gray-100 rounded-lg shadow-xl max-h-60 overflow-y-auto animate-fade-in-down">
+                                            {isLoadingHCP ? (
+                                                <div className="p-4 text-center text-gray-400 text-xs">
+                                                    <Loader2 className="animate-spin inline mr-2" size={14}/> Memuat data dokter...
+                                                </div>
+                                            ) : (hcpSearch ? filteredHCPs : hcps).length > 0 ? (
+                                                 // Tampilkan hasil filter ATAU semua dokter di RS tsb
+                                                (hcpSearch ? filteredHCPs : hcps).map(hcp => (
+                                                    <button 
+                                                        key={hcp.id} 
+                                                        onClick={() => { setSelectedHCP(hcp); setHcpSearch(''); }} 
+                                                        className="w-full text-left px-4 py-3 hover:bg-blue-50 border-b border-gray-50 last:border-0 text-sm text-gray-700 transition-colors"
+                                                    >
+                                                        <span className="font-bold block text-gray-800">{hcp.name}</span>
+                                                        <span className="text-xs text-gray-500">{hcp.type_hcp} • {hcp.speciality_1 || 'Umum'}</span>
+                                                    </button>
+                                                ))
+                                            ) : (
+                                                <div className="p-4 text-center text-gray-400 text-xs">
+                                                    Belum ada data dokter di RS ini.
+                                                </div>
+                                            )}
                                         </div>
-                                    ) : filteredHCPs.length > 0 ? (
-                                        filteredHCPs.map(hcp => (
-                                            <button key={hcp.id} onClick={() => { setSelectedHCP(hcp); setHcpSearch(''); }} className="w-full text-left px-4 py-3 hover:bg-gray-50 border-b border-gray-50 last:border-0 text-sm text-gray-700">
-                                                <span className="font-bold block">{hcp.name}</span>
-                                                <span className="text-xs text-gray-500">{hcp.type_hcp} - {hcp.speciality_1}</span>
-                                            </button>
-                                        ))
-                                    ) : (
-                                        <button onClick={() => setShowHCPModal(true)} className="w-full text-left px-4 py-3 text-blue-600 font-medium hover:bg-blue-50 text-sm flex items-center gap-2">
-                                            <Plus size={16} /> Tambahkan "{hcpSearch}" (Buka Form)
-                                        </button>
                                     )}
                                 </div>
-                            )}
+
+                                {/* TOMBOL TAMBAH HCP (DISAMPING) */}
+                                <button 
+                                    onClick={() => setShowHCPModal(true)}
+                                    disabled={!selectedHCI}
+                                    className="bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded-lg px-4 flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                    title="Buat HCP Baru"
+                                >
+                                    <Plus size={20} />
+                                </button>
+                            </div>
                         </div>
                     ) : (
-                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex justify-between items-center">
+                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex justify-between items-center animate-fade-in">
                             <div>
-                                <p className="text-xs text-blue-600 font-bold uppercase tracking-wider mb-1">{selectedHCP.isNew ? 'HCP BARU' : 'HCP TERDAFTAR'}</p>
+                                <p className="text-[10px] text-blue-600 font-bold uppercase tracking-wider mb-1 bg-blue-100 w-fit px-2 py-0.5 rounded-full">
+                                    {selectedHCP.isNew ? 'HCP BARU' : 'HCP TERDAFTAR'}
+                                </p>
                                 <p className="font-bold text-gray-800 text-lg">{selectedHCP.name}</p>
                                 <p className="text-xs text-gray-500 mt-1">{selectedHCP.type_hcp} {selectedHCP.speciality_1 && `• ${selectedHCP.speciality_1}`}</p>
                             </div>
-                            <button onClick={() => setSelectedHCP(null)} className="text-xs text-red-500 hover:underline font-semibold">Ganti</button>
+                            <button onClick={() => setSelectedHCP(null)} className="text-xs text-red-500 hover:text-red-700 hover:underline font-bold px-3 py-2">
+                                GANTI
+                            </button>
                         </div>
                     )}
                 </div>
@@ -984,9 +1116,21 @@ export default function HCEDashboard() {
                                             <Building2 size={10} className="text-gray-400"/> {item.hci.name}
                                         </p>
                                     </div>
-                                    <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold uppercase tracking-wide">
-                                        Done
-                                    </span>
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold uppercase tracking-wide">
+                                            Done
+                                        </span>
+                                        
+                                        {/* --- TOMBOL EDIT BARU --- */}
+                                        <button 
+                                            onClick={() => openEditVisitModal(item)}
+                                            className="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors border border-transparent hover:border-blue-100"
+                                            title="Edit Visit"
+                                        >
+                                            <Edit size={14} />
+                                        </button>
+                                        {/* ------------------------ */}
+                                    </div>
                                 </div>
                                 
                                 {/* Content: Insight & Next Plan */}
@@ -1056,6 +1200,67 @@ export default function HCEDashboard() {
             </div>
           )}
         </div>
+        {/* === MODAL EDIT VISIT === */}
+        {showEditVisitModal && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-fade-in">
+                <div className="bg-white w-full max-w-lg rounded-xl shadow-2xl overflow-hidden animate-scale-in">
+                    
+                    {/* Header Modal */}
+                    <div className="bg-gray-50 border-b border-gray-100 p-4 flex justify-between items-center">
+                        <div>
+                            <h3 className="font-bold text-gray-800">Edit Catatan Visit</h3>
+                            <p className="text-xs text-gray-500">{editingVisit?.hcp?.name} di {editingVisit?.hci?.name}</p>
+                        </div>
+                        <button onClick={() => setShowEditVisitModal(false)} className="p-1 hover:bg-gray-200 rounded-full transition-colors">
+                            <X size={20} className="text-gray-500"/>
+                        </button>
+                    </div>
+
+                    {/* Form Content */}
+                    <div className="p-6 space-y-4">
+                        <div>
+                            <label className="block text-xs font-bold text-gray-700 mb-1">Insight Visit</label>
+                            <textarea 
+                                rows={3}
+                                className="w-full p-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
+                                value={editForm.insight}
+                                onChange={(e) => setEditForm({...editForm, insight: e.target.value})}
+                                placeholder="Tulis insight..."
+                            ></textarea>
+                        </div>
+                        <div>
+                            <label className="block text-xs font-bold text-gray-700 mb-1">Next Plan Visit</label>
+                            <textarea 
+                                rows={2}
+                                className="w-full p-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
+                                value={editForm.next_plan}
+                                onChange={(e) => setEditForm({...editForm, next_plan: e.target.value})}
+                                placeholder="Rencana selanjutnya..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    {/* Footer Actions */}
+                    <div className="p-4 border-t border-gray-100 flex justify-end gap-3 bg-gray-50">
+                        <button 
+                            onClick={() => setShowEditVisitModal(false)}
+                            className="px-4 py-2 text-sm font-bold text-gray-600 hover:bg-gray-200 rounded-lg transition-colors"
+                            disabled={isUpdatingVisit}
+                        >
+                            Batal
+                        </button>
+                        <button 
+                            onClick={handleUpdateVisit}
+                            disabled={isUpdatingVisit}
+                            className="px-6 py-2 text-sm font-bold text-white bg-primary hover:bg-green-700 rounded-lg shadow-sm flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                        >
+                            {isUpdatingVisit ? <Loader2 size={16} className="animate-spin"/> : <Edit size={16}/>}
+                            Simpan Perubahan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        )}
       </main>
     </div>
   );

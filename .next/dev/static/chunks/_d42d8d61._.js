@@ -29,27 +29,39 @@ const apiClient = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2
 // HELPER: FUNGSI LOGOUT OTOMATIS
 // =====================================================================
 const handleSessionExpired = ()=>{
-    // A. Mencegah Toast Muncul Berkali-kali (Spam)
-    // Jika ada 5 request gagal bersamaan, kita hanya mau 1 notifikasi muncul.
+    // 1. Tentukan Tujuan Redirect Berdasarkan URL Saat Ini
+    let loginUrl = '/login'; // Default url jika tidak terdeteksi
+    if ("TURBOPACK compile-time truthy", 1) {
+        const currentPath = window.location.pathname;
+        // Cek apakah user sedang di halaman HCE atau Doctor
+        if (currentPath.includes('/hce')) {
+            loginUrl = '/hce/login';
+        } else if (currentPath.includes('/doctor')) {
+            loginUrl = '/doctor/login'; // Sesuaikan dengan route login dokter Anda
+        } else if (currentPath.includes('/admin')) {
+            loginUrl = '/admin/login'; // Jika nanti ada admin panel
+        }
+    }
+    // 2. Tampilkan Toast (Cegah Spam)
     if (!document.cookie.includes('session_expired_toast=true')) {
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$hot$2d$toast$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].error("Sesi Anda telah berakhir. Silakan login kembali.", {
             id: 'session-expired',
             duration: 4000
         });
-        // Set flag sementara selama 5 detik
         document.cookie = "session_expired_toast=true; max-age=5; path=/";
     }
-    // B. Hapus Semua Data User dari Cookie
+    // 3. Hapus Semua Kemungkinan Cookie (HCE & Doctor)
+    // Sebaiknya hapus semua agar bersih
     __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].remove('token');
     __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].remove('user_role');
-    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].remove('hce_profile');
-    // C. Redirect Paksa ke Halaman Login
-    // Kita gunakan window.location agar browser melakukan full refresh & state bersih
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].remove('hce_profile'); // Data profil HCE
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$js$2d$cookie$2f$dist$2f$js$2e$cookie$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].remove('doctor_profile'); // Data profil Doctor (jika ada)
+    // 4. Redirect ke Halaman Login yang Sesuai
     setTimeout(()=>{
         if ("TURBOPACK compile-time truthy", 1) {
-            window.location.href = '/hce/login';
+            window.location.href = loginUrl; // <-- Redirect dinamis
         }
-    }, 1000); // Beri jeda 1 detik agar user sempat baca toast
+    }, 1000);
 };
 // =====================================================================
 // INTERCEPTOR: PENJAGA PINTU RESPON

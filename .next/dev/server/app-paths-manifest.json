@@ -1,13 +1,5 @@
 {
-  "/(main)/cart/page": "app/(main)/cart/page.js",
-  "/(main)/checkout/page": "app/(main)/checkout/page.js",
-  "/(main)/order/[orderNumber]/payment/page": "app/(main)/order/[orderNumber]/payment/page.js",
   "/(main)/page": "app/(main)/page.js",
-  "/(main)/shop/page": "app/(main)/shop/page.js",
-  "/(main)/track/page": "app/(main)/track/page.js",
-  "/doctor/(dashboard)/dashboard/page": "app/doctor/(dashboard)/dashboard/page.js",
-  "/doctor/(dashboard)/transactions/page": "app/doctor/(dashboard)/transactions/page.js",
-  "/doctor/login/page": "app/doctor/login/page.js",
   "/hce/dashboard/page": "app/hce/dashboard/page.js",
   "/hce/list/page": "app/hce/list/page.js",
   "/hce/login/page": "app/hce/login/page.js"

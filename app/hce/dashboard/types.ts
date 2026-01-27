@@ -74,6 +74,7 @@ export interface VisitHistory {
     created_at: string;
     hcp: {
       id: number;
+      visit_id: number;
       name: string;
       type_hcp: string;
       primary_address: string | null;
