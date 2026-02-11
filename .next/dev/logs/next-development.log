@@ -1,6 +1,6 @@
-[00:00:02.203] Server  LOG      ✓ Ready in 1938ms
-[00:00:04.581] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:04.774] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[00:00:02.150] Server  LOG      ✓ Ready in 1899ms
+[00:00:04.554] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:04.763] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
 
 - A server/client branch `if (typeof window !== 'undefined')`.
 - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
@@ -35,14 +35,9 @@ It can also happen if the client has a browser extension installed which messes 
                           >
                   ...
 
-[00:00:04.774] Browser WARN    Image with src "/fukumi-logo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
-[00:00:04.774] Browser WARN    Image with src "/fukumi-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
-[00:00:07.766] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:08:50.264] Server  LOG      ✓ Compiled in 241ms
-[00:10:16.202] Server  LOG      ✓ Compiled in 94ms
-[00:11:09.849] Server  LOG      ✓ Compiled in 83ms
-[00:32:57.383] Server  LOG      ✓ Compiled in 325ms
-[00:34:11.282] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:34:40.921] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:36:17.858] Server  LOG      ✓ Compiled in 4s
-[00:37:10.960] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:04.763] Browser WARN    Image with src "/fukumi-logo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:00:04.763] Browser WARN    Image with src "/fukumi-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:00:08.584] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:35.864] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:04:01.600] Server  LOG      ✓ Compiled in 277ms
+[00:05:53.591] Server  LOG      ✓ Compiled in 76ms

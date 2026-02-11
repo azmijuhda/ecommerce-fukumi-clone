@@ -3,11 +3,11 @@ export interface UserProfile {
   email: string;
   username: string;
   hce: {
-    territory : string;
-    position : string;
-    reporting : string;
-    region : string;
-    area : string;
+    territory: string;
+    position: string;
+    reporting: string;
+    region: string;
+    area: string;
   }
 }
 
@@ -66,39 +66,43 @@ export interface HCPData {
 }
 
 export interface VisitHistory {
+  id: number;
+  insight: string;
+  next_plan: string;
+  latitude: string;
+  longitude: string;
+  created_at: string;
+  hcp: {
     id: number;
-    insight: string;
-    next_plan: string;
-    latitude: string;
-    longitude: string;
-    created_at: string;
-    hcp: {
-      id: number;
-      visit_id: number;
-      name: string;
-      type_hcp: string;
-      primary_address: string | null;
-      type: string | null;
-      speciality_1: string | null;
-      speciality_2: string | null;
-      classification: string | null;
-      segmentation: string | null;
-      primary_city: string | null;
-      telephone: string | null;
-      total_vf: string | null;
-      patients: string | null;
-      primary_parent: string | null;
-      status: string | null;
-      created_at: string | null;
-      updated_at: string | null;
-      hce_name: string | null,
-      hce_territory: string | null,
-      hce_position: string | null,
-      hce_reporting: string | null,
-      hce_region: string | null,
-      hce_area: string | null,
-};
-    hci: {
-        name: string;
-    };
+    visit_id: number;
+    name: string;
+    type_hcp: string;
+    primary_address: string | null;
+    type: string | null;
+    speciality_1: string | null;
+    speciality_2: string | null;
+    classification: string | null;
+    segmentation: string | null;
+    primary_city: string | null;
+    telephone: string | null;
+    total_vf: string | null;
+    patients: string | null;
+    primary_parent: string | null;
+    status: string | null;
+    created_at: string | null;
+    updated_at: string | null;
+    hce_name: string | null,
+    hce_territory: string | null,
+    hce_position: string | null,
+    hce_reporting: string | null,
+    hce_region: string | null,
+    hce_area: string | null,
+  };
+  hci: {
+    name: string;
+  };
+  hce: {
+    name: string;
+    territory: string;
+  };
 }
