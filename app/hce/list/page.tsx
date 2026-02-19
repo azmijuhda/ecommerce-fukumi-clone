@@ -84,15 +84,54 @@ export default function MasterDataPage() {
     // 2. EXPORT EXCEL FUNCTION
     // =================================================================
     const handleExportExcel = () => {
-        const dataToExport = activeTab === 'hci' ? hcis : hcps;
-        const fileName = activeTab === 'hci' ? 'Data_HCI_Fukumi_Medical.xlsx' : 'Data_HCP_Fukumi_Medical.xlsx';
+        let dataToExport: any[] = [];
+        let fileName = '';
 
-        // 1. Convert JSON ke Sheet
+        if (activeTab === 'hci') {
+            // Untuk HCI, kita bisa langsung pakai datanya (atau di-map jika butuh penyesuaian)
+            dataToExport = hcis;
+            fileName = 'Data_HCI_Fukumi_Medical.xlsx';
+        } else {
+            // Untuk HCP, kita harus memecah object "data_doctor" agar menjadi kolom terpisah di Excel
+            dataToExport = hcps.map((hcp) => {
+                // Pisahkan data_doctor dari data utama
+                const { data_doctor, ...restData } = hcp;
+
+                return {
+                    // Masukkan semua data bawaan HCP
+                    ...restData,
+
+                    // Tambahkan kolom baru khusus data dokter (cek jika null pakai '?')
+                    "Doctor Username": data_doctor?.username || "-",
+                    "Doctor Password": data_doctor?.password || "-",
+                    "Referral Code": data_doctor?.referral || "-",
+                    "Referral Link": data_doctor?.referral_link || "-"
+                };
+            });
+            fileName = 'Data_HCP_Fukumi_Medical.xlsx';
+        }
+
+        if (dataToExport.length === 0) {
+            toast.error("Tidak ada data untuk diexport");
+            return;
+        }
+
+        // 1. Convert JSON yang sudah diratakan (flatten) ke Sheet
         const worksheet = XLSX.utils.json_to_sheet(dataToExport);
+
+        // (Opsional) Lebarkan sedikit kolom agar enak dibaca
+        worksheet['!cols'] = [
+            { wch: 5 },  // id
+            { wch: 10 }, // hce_id
+            { wch: 10 }, // hci_id
+            { wch: 15 }, // type_hcp
+            { wch: 35 }, // name (Lebar untuk nama dokter)
+            // ... (dan seterusnya otomatis menyesuaikan)
+        ];
 
         // 2. Buat Workbook baru
         const workbook = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Data");
 
         // 3. Download File
         XLSX.writeFile(workbook, fileName);
