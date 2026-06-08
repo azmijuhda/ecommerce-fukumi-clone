@@ -3,7 +3,7 @@ import { Exo_2, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { CartProvider } from "./cart/CartContext"; 
+import { CartProvider } from "./cart/CartContext";
 import { Suspense } from 'react';
 import ReferralTracker from '@/components/ReferralTracker';
 import { Toaster } from "react-hot-toast";
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | Fukumi Official Store", // Template untuk halaman lain (misal: "Keranjang | Fukumi Store")
   },
   description: "Beras Porang, Beras Masa Depan",
-  
+
   // 2. Ini akan mengatur ikon website (Favicon)
   icons: {
     icon: '/favicon.ico', // Menggunakan logo Anda
@@ -43,21 +43,21 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${exo2.variable} ${geistMono.variable}`}>
       <body className="flex flex-col min-h-screen">
-        
+
         {/* --- BARIS TAMBAHAN 2 --- */}
         {/* Bungkus semua komponen di dalam Provider */}
         <CartProvider>
-          <Toaster 
+          <Toaster
             position="top-center"
             toastOptions={{
               // Tentukan style default untuk toast 'success'
               success: {
-                style: {                  
+                style: {
                   background: '#369d66',
-                  color: '#ffffff',    
+                  color: '#ffffff',
                 },
                 iconTheme: {
-                  primary: '#ffffff',  
+                  primary: '#ffffff',
                   secondary: '#369d66',
                 },
               },
@@ -73,11 +73,11 @@ export default function RootLayout({
             <ReferralTracker />
           </Suspense>
           <Header />
-          
+
           <main className="flex-1">
             {children}
           </main>
-          
+
           <Footer />
         </CartProvider> {/* --- Penutup --- */}
 

@@ -4,10 +4,10 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/app/(main)/cart/CartContext';
 import { ProductDetail } from '@/types';
-import { ShoppingCart, Share2, Heart, MessageCircle } from 'lucide-react';
+import { ShoppingCart, ChevronRight, ShieldCheck, Truck } from 'lucide-react';
+import Link from 'next/link';
 import toast from 'react-hot-toast';
 
-// Terima data produk dari Server Component
 interface ProductDetailClientProps {
   product: ProductDetail;
 }
@@ -15,193 +15,209 @@ interface ProductDetailClientProps {
 export default function ProductDetailClient({ product }: ProductDetailClientProps) {
   const router = useRouter();
   const { addToCart } = useCart();
-  
-  // State untuk melacak gambar yang sedang dipilih
+
   const [selectedImage, setSelectedImage] = useState(product.images[0] || '/pouch.jpeg');
-  
-  // State untuk jumlah barang
   const [quantity, setQuantity] = useState(1);
 
-  // Fungsi untuk menambah/mengurangi kuantitas
   const handleQuantityChange = (amount: number) => {
     setQuantity((prev) => {
       const newQty = prev + amount;
-      if (newQty < 1) return 1; // Minimal 1
-      if (newQty > product.stock) return product.stock; // Maksimal stok
+      if (newQty < 1) return 1;
+      if (newQty > product.stock) return product.stock;
       return newQty;
     });
   };
 
-  // Fungsi untuk tombol "+ Keranjang"
   const handleAddToCart = () => {
-    addToCart(product, quantity); // Gunakan fungsi baru dari CartContext
+    addToCart(product, quantity);
     toast.success(`${quantity} ${product.name} berhasil ditambahkan!`);
   };
 
-  // Fungsi untuk tombol "Beli Langsung"
   const handleBuyNow = () => {
     addToCart(product, quantity);
-    router.push('/checkout'); // Langsung arahkan ke checkout
+    router.push('/checkout');
   };
-  
-  // Format deskripsi (mengganti \n menjadi <p> atau <br>)
+
   const formattedDescription = product.description
     .split('\n')
     .map((line, index) => (
       <p key={`desc-line-${index}`} className="mb-2">
-        {line || <br />} {/* Tampilkan <br> jika baris kosong */}
+        {line || <br />}
       </p>
     ));
 
   return (
-    <div className="bg-white py-8 md:py-12">
-      <div className="container mx-auto px-4">
-        {/* Layout 3 kolom untuk Desktop */}
-        <div className="flex flex-col lg:flex-row lg:gap-8">
-          
+    // Padding top untuk menghindari bentrok dengan Header
+    <div className="bg-gray-50/50 min-h-screen pt-[90px] md:pt-[110px] pb-32 lg:pb-20">
+      <div className="container mx-auto px-4 md:px-6">
+
+        {/* Breadcrumb Navigation ala Premium Web */}
+        <nav className="flex items-center text-sm text-gray-500 mb-8 font-medium">
+          <Link href="/" className="hover:text-[#0E5B31] transition-colors">Beranda</Link>
+          <ChevronRight size={16} className="mx-2 text-gray-400" />
+          <Link href="/shop" className="hover:text-[#0E5B31] transition-colors">Belanja</Link>
+          <ChevronRight size={16} className="mx-2 text-gray-400" />
+          <span className="text-gray-900 truncate max-w-[150px] sm:max-w-none">{product.name}</span>
+        </nav>
+
+        {/* Layout 3 Kolom / Grid */}
+        <div className="flex flex-col lg:flex-row lg:gap-10 xl:gap-14">
+
           {/* === KOLOM 1: GAMBAR (KIRI) === */}
-          <div className="w-full lg:w-2/5">
-            {/* 1. Pindahkan 'sticky top-28' ke div parent ini */}
-            <div className="sticky top-28">
-              
-              {/* 2. Hapus 'sticky' dari div gambar utama ini */}
-              <div className="bg-gray-100 rounded-lg overflow-hidden">
-                <img 
-                  src={selectedImage} 
-                  alt={product.name} 
-                  className="w-full aspect-square object-cover" 
+          <div className="w-full lg:w-5/12 xl:w-1/2">
+            <div className="sticky top-[100px]">
+              {/* Gambar Utama */}
+              <div className="bg-white rounded-3xl p-4 md:p-8 border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-4 flex items-center justify-center aspect-square group overflow-hidden">
+                <img
+                  src={selectedImage}
+                  alt={product.name}
+                  className="w-full h-full object-contain mix-blend-multiply transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
 
-              {/* 3. Thumbnails SEKARANG BERADA DI DALAM div sticky */}
-              <div className="flex space-x-2 mt-4 overflow-x-auto pb-2">
+              {/* Thumbnails */}
+              <div className="flex space-x-3 overflow-x-auto p-1 hide-scrollbar">
                 {product.images.map((image, index) => (
                   <button
-                    key={image} // Key-nya sudah benar
+                    key={image}
                     onClick={() => setSelectedImage(image)}
-                    className={`flex-shrink-0 w-16 h-16 rounded-md overflow-hidden border-2 transition-all
-                                ${selectedImage === image ? 'border-primary' : 'border-gray-200 hover:border-gray-400'}`}
+                    className={`flex-shrink-0 w-20 h-20 rounded-2xl overflow-hidden bg-white p-2 transition-all duration-300
+                                ${selectedImage === image ? 'ring-2 ring-[#0E5B31] shadow-md' : 'border border-gray-200 hover:border-[#0E5B31]/50'}`}
                   >
-                    <img src={image} alt={`thumbnail ${index + 1}`} className="w-full h-full object-cover" />
+                    <img src={image} alt={`thumbnail ${index + 1}`} className="w-full h-full object-contain mix-blend-multiply" />
                   </button>
                 ))}
               </div>
-            </div> {/* <-- Penutup div sticky */}
+            </div>
           </div>
 
           {/* === KOLOM 2: INFO PRODUK (TENGAH) === */}
-          <div className="w-full lg:w-3/5 mt-6 lg:mt-0">
-            <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">{product.name}</h1>
-            {/* <div className="flex items-center space-x-2 mt-2 text-sm text-gray-500">
-              <span>Terjual 10 rb+</span>
-              <span className="text-gray-300">|</span>
-              <span>⭐ 5 (3.753 rating)</span>
-            </div> */}
-            <div className="mt-4">
-              <span className="text-3xl font-bold text-gray-900">{product.price_formatted}</span>
-              {/* <span className="text-gray-400 line-through ml-2">Rp210.000</span> */}
+          <div className="w-full lg:w-7/12 xl:w-1/2 mt-8 lg:mt-0 flex flex-col">
+            <h1 className="text-2xl md:text-xl lg:text-2xl font-extrabold text-gray-900 leading-tight tracking-tight mb-2">
+              {product.name}
+            </h1>
+            <p className="text-[#0E5B31] font-semibold text-sm md:text-base tracking-wide uppercase mb-6">
+              Fukumi Official Store
+            </p>
+
+            <div className="mb-8">
+              <span className="text-2xl md:text-2xl font-black text-gray-900 tracking-tighter">
+                {product.price_formatted}
+              </span>
             </div>
 
-            <div className="pt-4">
-              {/* Tabs */}
-              <div className="flex">
-                <span className="py-2 px-4 border-b-2 border-primary text-primary font-semibold cursor-pointer">
-                  Detail Produk
-                </span>
-                {/* <span className="py-2 px-4 text-gray-500 cursor-pointer hover:text-gray-700">
-                  Spesifikasi
-                </span> */}
+            {/* Badges Info (Pemanis Premium) */}
+            <div className="flex flex-wrap gap-4 mb-10">
+              <div className="flex items-center gap-2 bg-green-50 text-[#0E5B31] px-4 py-2 rounded-full text-sm font-semibold border border-green-100">
+                <ShieldCheck size={18} />
+                <span>Jaminan Kualitas 100%</span>
               </div>
-              <div className="mt-4 text-gray-700 leading-relaxed">
-                {/* Render deskripsi yang sudah diformat */}
+              <div className="flex items-center gap-2 bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm font-semibold border border-gray-200">
+                <Truck size={18} />
+                <span>Pengiriman Aman</span>
+              </div>
+            </div>
+
+            {/* Deskripsi Produk */}
+            <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex-grow">
+              <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-3">
+                Deskripsi Produk
+                <div className="h-[2px] bg-gray-100 flex-grow"></div>
+              </h3>
+              <div className="text-gray-600 leading-relaxed text-sm md:text-base">
                 {formattedDescription}
               </div>
             </div>
           </div>
 
           {/* === KOLOM 3: KARTU AKSI (KANAN) - HANYA DESKTOP === */}
-          <div className="hidden lg:block w-full lg:w-[300px] flex-shrink-0">
-            <div className="rounded-lg border border-[#8e8e8e] shadow-lg p-6 sticky top-28">
-              <h3 className="font-bold text-lg mb-4">Jumlah</h3>
-              {/* <div className="flex items-center space-x-2 mb-4">
-                <span className="font-semibold text-gray-700">POUCH</span>
-              </div> */}
-              
-              {/* Kontrol Kuantitas */}
-              <div className="flex items-center space-x-3 border border-[#8e8e8e] w-fit p-1 rounded-lg">
-                <button 
+          <div className="hidden lg:block w-[320px] flex-shrink-0 relative">
+            <div className="sticky top-[100px] bg-white/80 backdrop-blur-xl rounded-3xl border border-white shadow-[0_20px_50px_rgba(0,0,0,0.08)] p-6 z-10">
+              <h3 className="font-extrabold text-gray-900 text-lg mb-6">Atur Pembelian</h3>
+
+              {/* Kontrol Kuantitas Pill */}
+              <div className="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-full p-1.5 mb-6">
+                <button
                   onClick={() => handleQuantityChange(-1)}
                   disabled={quantity <= 1}
-                  className="w-8 h-8 text-lg text-gray-500 disabled:opacity-40"
+                  className="w-10 h-10 rounded-full flex items-center justify-center text-lg text-gray-600 hover:bg-white hover:shadow-sm disabled:opacity-40 transition-all"
                 >
                   -
                 </button>
-                <span className="font-bold w-12 text-center text-lg">{quantity}</span>
-                <button 
+                <span className="font-bold w-12 text-center text-gray-900 text-lg">{quantity}</span>
+                <button
                   onClick={() => handleQuantityChange(1)}
                   disabled={quantity >= product.stock}
-                  className="w-8 h-8 text-lg text-primary disabled:opacity-40"
+                  className="w-10 h-10 rounded-full flex items-center justify-center text-lg text-gray-600 hover:bg-white hover:shadow-sm disabled:opacity-40 transition-all"
                 >
                   +
                 </button>
               </div>
-              {/* <p className="text-sm text-gray-500 mt-2">Stok: <span className="font-semibold text-gray-700">{product.stock}</span></p> */}
 
-              <div className="flex justify-between items-center mt-6 mb-4">
-                <span className="text-gray-500">Subtotal</span>
-                <span className="font-bold text-xl text-gray-900">
-                  Rp {(product.price * quantity).toLocaleString()}
+              <div className="flex justify-between items-center mb-6 pt-4 border-t border-gray-100">
+                <span className="text-gray-500 font-medium">Subtotal</span>
+                <span className="font-black text-2xl text-gray-900">
+                  Rp {(product.price * quantity).toLocaleString('id-ID')}
                 </span>
               </div>
 
               {/* Tombol Aksi */}
               <div className="flex flex-col space-y-3">
-                <button 
+                <button
                   onClick={handleAddToCart}
-                  className="flex justify-center items-center gap-2 bg-white text-primary border border-primary font-bold py-2 px-4 rounded-lg hover:bg-green-50 transition-colors"
+                  className="flex justify-center items-center gap-2 bg-white text-[#0E5B31] border-2 border-[#0E5B31] font-bold py-3.5 px-4 rounded-full hover:bg-green-50 transition-colors shadow-sm"
                 >
-                  <ShoppingCart size={20} />
-                  + Keranjang
+                  <ShoppingCart size={18} />
+                  Masukkan Keranjang
                 </button>
-                <button 
+                <button
                   onClick={handleBuyNow}
-                  className="bg-primary text-white font-bold py-2 px-4 rounded-lg hover:bg-primary-dark transition-colors"
+                  className="bg-[#0E5B31] text-white font-bold py-3.5 px-4 rounded-full shadow-[0_8px_20px_rgba(14,91,49,0.3)] hover:-translate-y-0.5 hover:shadow-[0_12px_25px_rgba(14,91,49,0.4)] transition-all duration-300"
                 >
                   Beli Langsung
                 </button>
               </div>
-
-              {/* Tombol Bantuan */}
-              {/* <div className="flex justify-center space-x-4 mt-6 text-sm text-gray-500">
-                <button className="flex items-center gap-1 hover:text-primary"><MessageCircle size={16}/> Chat</button>
-                <button className="flex items-center gap-1 hover:text-primary"><Heart size={16}/> Wishlist</button>
-                <button className="flex items-center gap-1 hover:text-primary"><Share2 size={16}/> Share</button>
-              </div> */}
             </div>
           </div>
         </div>
 
-        {/* === BOTTOM BAR - HANYA MOBILE === */}
-        <div className="lg:hidden h-24"> {/* Spacer agar konten tidak tertutup bar */}
+        {/* === BOTTOM BAR - HANYA MOBILE (Glassmorphism Floating Dock) === */}
+        <div className="lg:hidden fixed bottom-4 left-4 right-4 bg-white/85 backdrop-blur-xl border border-white shadow-[0_10px_40px_rgba(0,0,0,0.15)] rounded-2xl p-4 flex items-center justify-between gap-3 z-50">
+
+          <div className="flex flex-col flex-shrink-0">
+            <span className="text-xs text-gray-500 font-medium">Subtotal</span>
+            <span className="font-black text-lg text-gray-900">Rp {(product.price * quantity).toLocaleString('id-ID')}</span>
+          </div>
+
+          <div className="flex gap-2 w-full justify-end">
+            <button
+              onClick={handleAddToCart}
+              className="flex items-center justify-center bg-green-50 text-[#0E5B31] w-12 h-12 rounded-xl flex-shrink-0 border border-green-100"
+              title="Masukan Keranjang"
+            >
+              <ShoppingCart size={20} />
+            </button>
+            <button
+              onClick={handleBuyNow}
+              className="bg-[#0E5B31] text-white font-bold py-3 px-6 rounded-xl flex-grow max-w-[160px] shadow-[0_8px_20px_rgba(14,91,49,0.3)]"
+            >
+              Beli Sekarang
+            </button>
+          </div>
         </div>
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.1)] p-4 flex space-x-3 z-40">
-          {/* <button className="w-1/4 flex justify-center items-center border rounded-lg py-3 hover:bg-gray-50">
-            <MessageCircle size={20} className="text-gray-600"/>
-          </button> */}
-          <button 
-            onClick={handleAddToCart}
-            className="w-1/2 bg-white text-primary border border-primary font-bold py-3 rounded-lg hover:bg-green-50"
-          >
-            + Keranjang
-          </button>
-          <button 
-            onClick={handleBuyNow}
-            className="w-1/2 bg-primary text-white font-bold py-3 rounded-lg hover:bg-primary-dark"
-          >
-            Beli Langsung
-          </button>
-        </div>
+
       </div>
+
+      <style dangerouslySetInnerHTML={{
+        __html: `
+        .hide-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+        .hide-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}} />
     </div>
   );
 }

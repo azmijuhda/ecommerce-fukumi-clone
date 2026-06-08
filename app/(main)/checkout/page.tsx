@@ -1,35 +1,32 @@
-"use client";
+'use client';
 
 import { useEffect, useState } from "react";
 import { useCart } from "../cart/CartContext";
 import { useRouter } from "next/navigation";
 import Cookies from "js-cookie";
-import apiClient from "@/lib/api"; // Pastikan Anda sudah membuat file ini
+import apiClient from "@/lib/api";
 import toast from "react-hot-toast";
 import Select from 'react-select';
 import { Province, City, District, SelectOption } from "@/types";
+import { ShieldCheck, Truck, ArrowLeft, Building, User, Phone, MapPin } from 'lucide-react';
+import Link from 'next/link';
 
 const paymentMethods = [
-  { id: 'va_bca', img: 'bca.png', fee : 0, percent : 0, name: 'BCA Virtual Account'},
-  { id: 'bank_transfer', img: 'bca.png', fee : 0, percent : 0, name: 'Bank Transfer BCA'},
-  // { id: 'dana', img: 'dana.png', fee : 0, percent : 1.5, name: 'DANA' },
-  // { id: 'alfamart', img: 'alfamart.png', fee : 5000, percent : 0, name: 'Alfamart' },
-  // { id: 'credit_card', img: 'master-card.png', fee : 2000, percent : 5, name: 'Kartu Kredit/Debit' },
-  // { id: 'qris', img: 'qris.png', fee : 0, percent : 0.7, name: 'QRIS' },
+  { id: 'bank_transfer', img: 'bca.png', fee: 0, percent: 0, name: 'Bank Transfer BCA', description: 'Diproses Hari Kerja' },
+  { id: 'va_bca', img: 'bca.png', fee: 0, percent: 0, name: 'BCA Virtual Account', description: 'Diproses H+1 Hari Kerja' },
 ];
 
 export default function CheckoutPage() {
   const { cartItems, totalPrice, clearCart } = useCart();
   const router = useRouter();
-  // 1. State untuk menampung data form
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
-  
+
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
   const [isSuccess, setIsSuccess] = useState(false);
 
   const [provinces, setProvinces] = useState<SelectOption[]>([]);
@@ -38,28 +35,24 @@ export default function CheckoutPage() {
   const [rawDistricts, setRawDistricts] = useState<District[]>([]);
   const [postalCodes, setPostalCodes] = useState<SelectOption[]>([]);
 
-  // 4. State baru untuk item terpilih (kita simpan ID-nya)
   const [selectedProvince, setSelectedProvince] = useState<SelectOption | null>(null);
   const [selectedCity, setSelectedCity] = useState<SelectOption | null>(null);
   const [selectedDistrict, setSelectedDistrict] = useState<SelectOption | null>(null);
   const [selectedPostalCode, setSelectedPostalCode] = useState<SelectOption | null>(null);
 
-  // 5. State loading untuk dropdown
   const [isCityLoading, setIsCityLoading] = useState(false);
   const [isDistrictLoading, setIsDistrictLoading] = useState(false);
   const [isPostalCodeLoading, setIsPostalCodeLoading] = useState(false);
 
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
-  const [shippingCost, setShippingCost] = useState(0); // Tetap 0 untuk sekarang
+  const [shippingCost, setShippingCost] = useState(0);
   const [paymentFee, setPaymentFee] = useState(0);
   const [grandTotal, setGrandTotal] = useState(totalPrice);
 
   useEffect(() => {
-    // Cek jika keranjang kosong DAN kita sudah di client-side (totalPrice 0)
-    // Kita gunakan totalPrice > 0 atau cartItems.length sebagai indikator
     if (cartItems.length === 0 && !isSuccess) {
-       toast.error("Keranjang Anda kosong, silakan belanja dulu.");
-       router.push('/shop'); // Redirect aman di sini
+      toast.error("Keranjang Anda kosong, silakan belanja dulu.");
+      router.push('/shop');
     }
   }, [cartItems, router, isSuccess]);
 
@@ -67,9 +60,8 @@ export default function CheckoutPage() {
     const fetchProvinces = async () => {
       try {
         const response = await apiClient.get('/provinces');
-        // Transformasi data API ke format { value, label }
         const options = response.data.data.map((prov: Province) => ({
-          value: prov.id.toString(), // Pastikan value adalah string
+          value: prov.id.toString(),
           label: prov.province_name,
         }));
         setProvinces(options);
@@ -81,7 +73,6 @@ export default function CheckoutPage() {
   }, []);
 
   useEffect(() => {
-    // Jalankan jika selectedProvince (object) ada
     if (selectedProvince?.value) {
       setIsCityLoading(true);
       setCities([]);
@@ -91,11 +82,10 @@ export default function CheckoutPage() {
 
       const fetchCities = async () => {
         try {
-          // Gunakan selectedProvince.value untuk call API
           const response = await apiClient.get(`/cities/${selectedProvince.value}`);
           const options = response.data.data.map((city: City) => ({
             value: city.id.toString(),
-            label: `${city.city_name}`, // Label yang lebih deskriptif
+            label: city.city_name,
           }));
           setCities(options);
         } catch (err) {
@@ -107,9 +97,8 @@ export default function CheckoutPage() {
       };
       fetchCities();
     }
-  }, [selectedProvince]); // Dependency-nya adalah object selectedProvince
+  }, [selectedProvince]);
 
-  // 8. useEffect: Ambil data kecamatan saat kota dipilih
   useEffect(() => {
     if (selectedCity?.value) {
       setIsDistrictLoading(true);
@@ -130,7 +119,7 @@ export default function CheckoutPage() {
           setDistricts(options);
         } catch (err) {
           console.error("Gagal mengambil kecamatan:", err);
-          toast.error("Gagal memuat data kecamatan."); 
+          toast.error("Gagal memuat data kecamatan.");
         } finally {
           setIsDistrictLoading(false);
         }
@@ -142,23 +131,17 @@ export default function CheckoutPage() {
   const handleDistrictChange = (option: SelectOption | null) => {
     setSelectedDistrict(option);
     setIsDistrictLoading(true)
-    // Reset kode pos
     setPostalCodes([]);
     setSelectedPostalCode(null);
 
     if (option) {
-      // Cari data mentah kecamatan yang sesuai
       const districtData = rawDistricts.find(d => d.id.toString() === option.value);
-      
       if (districtData && districtData.postal_code) {
-        // Transformasi array postal_code menjadi SelectOption
         const postalOptions = districtData.postal_code.map(pc => ({
           value: pc,
           label: pc,
         }));
         setPostalCodes(postalOptions);
-
-        // Opsional: Otomatis pilih jika hanya ada 1 kode pos
         if (postalOptions.length === 1) {
           setSelectedPostalCode(postalOptions[0]);
         }
@@ -169,66 +152,44 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     let newFee = 0;
-    
-    // Cari metode pembayaran yang dipilih
     const method = paymentMethods.find(m => m.id === selectedPaymentMethod);
-
     if (method) {
-      // Hitung biaya persen dari subtotal (totalPrice)
       const percentageFee = totalPrice * (method.percent / 100);
-      // Biaya total adalah biaya tetap + biaya persen
       newFee = method.fee + percentageFee;
     }
-
     setPaymentFee(newFee);
     setGrandTotal(totalPrice + shippingCost + newFee);
-
   }, [selectedPaymentMethod, totalPrice, shippingCost]);
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let value = e.target.value;
-    
-    // Hanya izinkan angka
     if (!/^\d*$/.test(value)) return;
-
-    // Mencegah user mengetik '0' di awal (Auto-correct)
-    // Karena sudah ada +62 di depan, user harusnya ngetik 8...
     if (value.startsWith('0')) {
       value = value.substring(1);
     }
-
     setPhone(value);
   };
 
-  // 2. Fungsi untuk submit order
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isLoading || cartItems.length === 0) return;
 
-    if (isLoading) return; 
-
-    if (cartItems.length === 0) return;
-
-    if (phone.length < 9) { 
-        toast.error("Nomor HP terlalu pendek.");
-        return;
+    if (phone.length < 9) {
+      toast.error("Nomor HP terlalu pendek.");
+      return;
     }
-    
     if (!phone.startsWith("8")) {
-        toast.error("Nomor HP harus diawali angka 8 (contoh: 812...)");
-        return;
+      toast.error("Nomor HP harus diawali angka 8 (contoh: 812...)");
+      return;
     }
-
     if (!selectedPaymentMethod) {
-      toast.error("Mohon pilih metode pembayaran."); // Tampilkan notifikasi (Toast)
-      setError("Mohon pilih metode pembayaran."); // Tampilkan pesan error di bawah form
-      
-      // Scroll ke bagian pembayaran agar user sadar (Opsional)
+      toast.error("Mohon pilih metode pembayaran.");
+      setError("Mohon pilih metode pembayaran.");
       const paymentSection = document.getElementById('payment-section');
       if (paymentSection) {
         paymentSection.scrollIntoView({ behavior: 'smooth' });
       }
-      
-      return; // Hentikan proses submit!
+      return;
     }
 
     setIsLoading(true);
@@ -248,317 +209,329 @@ export default function CheckoutPage() {
     }));
     const formattedPhone = "62" + phone;
 
-    // 5. Buat payload lengkap untuk dikirim ke Laravel
     const payload = {
       customer_name: name,
       customer_email: email,
       customer_phone: formattedPhone,
-      
-      shipping_address_line: address, // Nama jalan, RT/RW
-      shipping_district: districtName, // Misal: "Waru"
-      shipping_city: cityName, // Misal: "Kabupaten Sidoarjo"
-      shipping_province: provinceName, // Misal: "Jawa Timur"
+      shipping_address_line: address,
+      shipping_district: districtName,
+      shipping_city: cityName,
+      shipping_province: provinceName,
       shipping_postal_code: postalCode,
-      
       items: orderItems,
       referral_code: referralCode,
-      
       subtotal_amount: totalPrice,
-      shipping_cost: shippingCost, // TODO: Integrasi biaya ongkir
+      shipping_cost: shippingCost,
       payment_gateway_fee: paymentFee,
       grand_total_amount: grandTotal,
       payment_method: paymentMethod
     };
 
-   try {
-      // 1. Kirim data ke Backend
-      // Simpan response ke variabel agar bisa ambil order_number
+    try {
       const response = await apiClient.post('/order', payload);
-
       setIsSuccess(true);
-
-      // 2. Tampilkan notifikasi sukses
       toast.success('Order berhasil dibuat. Silakan lakukan pembayaran.');
-      
-      // 3. Kosongkan keranjang
       clearCart();
-      
-      // 4. Ambil nomor order dari response API
       const orderNumber = response.data.order_number;
-
-      // 5. Redirect ke halaman Payment dengan jeda (untuk menghindari error state)
-        // ARAHKAN KE HALAMAN PAYMENT
-      router.push(`/order/${orderNumber}/payment`); 
-
+      router.push(`/order/${orderNumber}/payment`);
     } catch (err: any) {
       console.error("Gagal membuat order:", err);
       setError(err.response?.data?.message || "Terjadi kesalahan. Silakan coba lagi.");
       toast.error(err.response?.data?.message || "Gagal membuat order.");
-      setIsLoading(false);
     } finally {
       setIsLoading(false);
     }
   };
 
-  // Style kustom untuk react-select agar mirip Tailwind
+  // Style Premium untuk React-Select
   const customSelectStyles = {
     control: (provided: any, state: any) => ({
       ...provided,
-      borderColor: state.isFocused ? '#369d66' : '#8e8e8e',
-      boxShadow: state.isFocused ? '0 0 0 1px #369d66' : 'none',
-      '&:hover': {
-        borderColor: state.isFocused ? '#369d66' : '#777777',
-      },
-      padding: '2px', // Sedikit padding internal
-      borderRadius: '0.5rem', // rounded-lg
+      borderColor: state.isFocused ? '#0E5B31' : '#E5E7EB',
+      boxShadow: state.isFocused ? '0 0 0 1px #0E5B31' : 'none',
+      backgroundColor: '#F9FAFB',
+      padding: '4px',
+      borderRadius: '0.75rem',
+      '&:hover': { borderColor: state.isFocused ? '#0E5B31' : '#D1D5DB' },
+      cursor: 'pointer',
     }),
     option: (provided: any, state: any) => ({
       ...provided,
-      backgroundColor: state.isSelected ? '#369d66' : state.isFocused ? '#F3F4F6' : 'white',
+      backgroundColor: state.isSelected ? '#0E5B31' : state.isFocused ? '#F0FDF4' : 'white',
       color: state.isSelected ? 'white' : '#111827',
+      cursor: 'pointer',
     }),
   };
 
+  // Jangan render apapun jika belum sukses tapi keranjang kosong
+  if (cartItems.length === 0 && !isSuccess) return null;
+
   return (
-    <div className="bg-white">
-      <section className="py-16">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">Checkout</h2>
-          
-          {/* 8. Gunakan <form onSubmit=...> */}
-          <form onSubmit={handleSubmitOrder} className="grid grid-cols-1 md:grid-cols-2 gap-16">
-            
-            {/* Kolom Kiri: Form Alamat */}
-            <div>
-              <h3 className="text-xl font-bold mb-4">Informasi Pengiriman</h3>
-              <div className="mb-4">
-                <label htmlFor="name" className="block text-gray-700 font-bold mb-2">Nama Penerima</label>
-                <input 
-                  type="text" id="name" required
-                  className="w-full px-3 py-2 border rounded-lg border-[#8e8e8e] hover:border-[#777777] focus:border-[#369d66] focus:shadow-[0_0_0_1px_#369d66] focus:ring-0 focus:outline-none"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
-              </div>
-              <div className="mb-4">
-                <label htmlFor="email" className="block text-gray-700 font-bold mb-2">Email</label>
-                <input 
-                  type="email" id="email"
-                  className="w-full px-3 py-2 border rounded-lg border-[#8e8e8e] hover:border-[#777777] focus:border-[#369d66] focus:shadow-[0_0_0_1px_#369d66] focus:ring-0 focus:outline-none"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-              <div className="mb-4">
-                <label htmlFor="phone" className="block text-gray-700 font-bold mb-2">Nomor HP / WhatsApp</label>
-                <div className="relative">
-                    <input 
-                    type="tel" 
-                    id="phone" 
-                    required 
-                    className="w-full px-3 py-2 border rounded-lg pl-14 border-[#8e8e8e] hover:border-[#777777] focus:border-[#369d66] focus:shadow-[0_0_0_1px_#369d66] focus:ring-0 focus:outline-none" // Tambah padding kiri untuk kode negara
-                    value={phone}
-                    onChange={handlePhoneChange} // Panggil handler kustom
-                    placeholder="81234567890"
-                    />
-                    {/* Hiasan Kode Negara Indonesia */}
-                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2 flex items-center pointer-events-none">
-                        <span className="text-gray-500 font-medium border-r pr-2 border-gray-300">+62</span>
-                    </div>
+    <div className="bg-gray-50/80 min-h-screen pt-[100px] md:pt-[120px] pb-24">
+      <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+
+        {/* Header Distraction-Free */}
+        <Link href="/cart" className="inline-flex items-center gap-2 text-gray-500 hover:text-[#0E5B31] transition-colors font-medium mb-8">
+          <ArrowLeft size={18} />
+          Kembali ke Keranjang
+        </Link>
+
+        <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-8 tracking-tight">
+          Selesaikan Pesanan
+        </h1>
+
+        <form id="checkout-form" onSubmit={handleSubmitOrder} className="flex flex-col lg:flex-row gap-8 lg:gap-12">
+
+          {/* BAGIAN KIRI: FORM PENGIRIMAN */}
+          <div className="w-full lg:w-2/3">
+            <div className="bg-white rounded-3xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-6 md:p-10 mb-8">
+
+              <div className="flex items-center gap-3 mb-8 pb-4 border-b border-gray-100">
+                <div className="w-10 h-10 bg-green-50 rounded-full flex items-center justify-center text-[#0E5B31]">
+                  <User size={20} />
                 </div>
-                {/* <p className="text-xs text-gray-500 mt-1">*Tanpa angka 0 atau +62 di depan</p> */}
+                <h2 className="text-xl font-bold text-gray-900">Data Pemesan</h2>
               </div>
-              <div className="mb-4">
-                <label htmlFor="province" className="block text-gray-700 font-bold mb-2">Provinsi</label>
-                <Select
-                  id="province"
-                  instanceId="province-select" // Wajib untuk Next.js
-                  options={provinces}
-                  value={selectedProvince}
-                  onChange={(option) => setSelectedProvince(option)}
-                  isSearchable={true}
-                  placeholder="Cari dan pilih provinsi..."
-                  required
-                  styles={customSelectStyles}
-                />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="name" className="text-sm font-semibold text-gray-700">Nama Penerima</label>
+                  <input
+                    type="text" id="name" required
+                    placeholder="Contoh: Budi Santoso"
+                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5B31]/20 focus:border-[#0E5B31] transition-all"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="email" className="text-sm font-semibold text-gray-700">Alamat Email</label>
+                  <input
+                    type="email" id="email" required
+                    placeholder="nama@email.com"
+                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5B31]/20 focus:border-[#0E5B31] transition-all"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
               </div>
-              <div className="mb-4">
-                <label htmlFor="city" className="block text-gray-700 font-bold mb-2">Kabupaten/Kota</label>
-                <Select
-                  id="city"
-                  instanceId="city-select"
-                  options={cities}
-                  value={selectedCity}
-                  onChange={(option) => setSelectedCity(option)}
-                  isSearchable={true}
-                  isLoading={isCityLoading}
-                  isDisabled={provinces.length === 0}
-                  placeholder={isCityLoading ? "Memuat..." : "Cari kabupaten/kota..."}
-                  required
-                  styles={customSelectStyles}
-                />
+
+              <div className="flex flex-col gap-2 mb-8">
+                <label htmlFor="phone" className="text-sm font-semibold text-gray-700">Nomor HP / WhatsApp (Aktif)</label>
+                <div className="relative flex items-center">
+                  <div className="absolute left-0 top-0 bottom-0 flex items-center justify-center bg-gray-100 border-y border-l border-gray-200 rounded-l-xl px-4 text-gray-600 font-medium">
+                    +62
+                  </div>
+                  <input
+                    type="tel" id="phone" required
+                    className="w-full pl-[4.5rem] pr-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5B31]/20 focus:border-[#0E5B31] transition-all"
+                    value={phone}
+                    onChange={handlePhoneChange}
+                    placeholder="81234567890"
+                  />
+                </div>
               </div>
-              <div className="mb-4">
-                <label htmlFor="district" className="block text-gray-700 font-bold mb-2">Kecamatan</label>
-                <Select
-                  id="district"
-                  instanceId="district-select"
-                  options={districts}
-                  value={selectedDistrict}
-                  onChange={handleDistrictChange}
-                  isSearchable={true}
-                  isLoading={isDistrictLoading}
-                  isDisabled={cities.length === 0}
-                  placeholder={isDistrictLoading ? "Memuat..." : "Cari kecamatan..."}
-                  required
-                  styles={customSelectStyles}
-                />
+
+              <div className="flex items-center gap-3 mb-8 pb-4 border-b border-gray-100 mt-10">
+                <div className="w-10 h-10 bg-green-50 rounded-full flex items-center justify-center text-[#0E5B31]">
+                  <MapPin size={20} />
+                </div>
+                <h2 className="text-xl font-bold text-gray-900">Alamat Pengiriman</h2>
               </div>
-              <div className="mb-4">
-                <label htmlFor="postalcode" className="block text-gray-700 font-bold mb-2">Kode Pos</label>
-                <Select
-                  id="postalcode"
-                  instanceId="postalcode-select"
-                  options={postalCodes}
-                  value={selectedPostalCode}
-                  onChange={(option) => setSelectedPostalCode(option)}
-                  isSearchable={true}
-                  isLoading={isPostalCodeLoading}
-                  isDisabled={districts.length === 0}
-                  placeholder={isPostalCodeLoading ? "Memuat..." : "Cari kode pos..."}
-                  required
-                  styles={customSelectStyles}
-                />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="province" className="text-sm font-semibold text-gray-700">Provinsi</label>
+                  <Select
+                    id="province" instanceId="province-select"
+                    options={provinces} value={selectedProvince} onChange={(option) => setSelectedProvince(option)}
+                    isSearchable placeholder="Cari provinsi..." required styles={customSelectStyles}
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="city" className="text-sm font-semibold text-gray-700">Kabupaten/Kota</label>
+                  <Select
+                    id="city" instanceId="city-select"
+                    options={cities} value={selectedCity} onChange={(option) => setSelectedCity(option)}
+                    isSearchable isLoading={isCityLoading} isDisabled={provinces.length === 0}
+                    placeholder={isCityLoading ? "Memuat..." : "Cari kabupaten/kota..."} required styles={customSelectStyles}
+                  />
+                </div>
               </div>
-              <div className="mb-4">
-                <label htmlFor="address" className="block text-gray-700 font-bold mb-2">Alamat Lengkap</label>
-                <textarea 
-                  id="address" rows={4} required
-                  className="w-full px-3 py-2 border rounded-lg border-[#8e8e8e] hover:border-[#777777] focus:border-[#369d66] focus:shadow-[0_0_0_1px_#369d66] focus:ring-0 focus:outline-none"
-                  placeholder="Nama jalan, nomor rumah, RT/RW, patokan..."
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="district" className="text-sm font-semibold text-gray-700">Kecamatan</label>
+                  <Select
+                    id="district" instanceId="district-select"
+                    options={districts} value={selectedDistrict} onChange={handleDistrictChange}
+                    isSearchable isLoading={isDistrictLoading} isDisabled={cities.length === 0}
+                    placeholder={isDistrictLoading ? "Memuat..." : "Cari kecamatan..."} required styles={customSelectStyles}
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="postalcode" className="text-sm font-semibold text-gray-700">Kode Pos</label>
+                  <Select
+                    id="postalcode" instanceId="postalcode-select"
+                    options={postalCodes} value={selectedPostalCode} onChange={(option) => setSelectedPostalCode(option)}
+                    isSearchable isLoading={isPostalCodeLoading} isDisabled={districts.length === 0}
+                    placeholder={isPostalCodeLoading ? "Memuat..." : "Cari kode pos..."} required styles={customSelectStyles}
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor="address" className="text-sm font-semibold text-gray-700">Alamat Lengkap</label>
+                <textarea
+                  id="address" rows={3} required
+                  placeholder="Nama jalan, gedung, no. rumah, RT/RW..."
+                  className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5B31]/20 focus:border-[#0E5B31] transition-all resize-none"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                 ></textarea>
               </div>
+
             </div>
-            
-            {/* Kolom Kanan: Ringkasan Order */}
-            <div>
-              <h3 className="text-xl font-bold mb-4">Pesanan Kamu</h3>
-              <div className="space-y-4 mb-8">
-                {cartItems.map((item) => (
-                  <div key={item.id} className="flex justify-between items-center">
-                    <div className="flex items-center">
-                      <img 
-                        src={item.thumbnail_url} 
-                        alt={item.name}
-                        className="w-16 h-16 rounded-md object-cover mr-4"
+
+            {/* Metode Pembayaran (Pindah ke kiri bawah) */}
+            <div id="payment-section" className="bg-white rounded-3xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] p-6 md:p-10">
+              <h3 className="text-xl font-bold text-gray-900 mb-6">Pilih Metode Pembayaran</h3>
+              <div className="space-y-4">
+                {paymentMethods.map((method) => (
+                  <label
+                    key={method.id}
+                    htmlFor={method.id}
+                    className={`flex items-center p-4 border rounded-2xl cursor-pointer transition-all duration-300
+                                  ${selectedPaymentMethod === method.id
+                        ? 'border-[#0E5B31] bg-green-50/50 shadow-sm'
+                        : 'border-gray-200 hover:border-gray-300 bg-white'}`}
+                  >
+                    <input
+                      type="radio" id={method.id} name="payment_method" value={method.id}
+                      checked={selectedPaymentMethod === method.id}
+                      onChange={(e) => setSelectedPaymentMethod(e.target.value)}
+                      className="w-5 h-5 text-[#0E5B31] focus:ring-[#0E5B31] accent-[#0E5B31]"
+                    />
+                    <div className="ml-4 flex-shrink-0 w-16 h-10 bg-white border border-gray-100 rounded flex items-center justify-center p-1 shadow-sm">
+                      <img
+                        src={`https://images.tokopedia.net/img/payment/icons/${method.img}`}
+                        alt={method.name} className="max-h-full max-w-full object-contain"
                       />
-                      <div>
-                        <span className="font-bold">{item.name}</span>
-                        <p className="text-sm text-gray-600">Jumlah: {item.quantity}</p>
+                    </div>
+                    <div className="ml-4">
+                      <span className="block font-semibold text-gray-800">{method.name}</span>
+                      <p className="text-sm text-gray-500">{method.description}</p>
+                    </div>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+          </div>
+
+          {/* BAGIAN KANAN: RINGKASAN ORDER FINAL */}
+          <div className="w-full lg:w-1/3">
+            <div className="sticky top-[110px] bg-white rounded-3xl border border-[#0E5B31]/10 shadow-[0_8px_40px_rgba(14,91,49,0.06)] p-6 md:p-8">
+
+              <h3 className="text-xl font-extrabold text-gray-900 mb-6">Pesanan Anda</h3>
+
+              <div className="space-y-4 mb-6 max-h-[250px] overflow-y-auto pr-2 hide-scrollbar">
+                {cartItems.map((item) => (
+                  <div key={item.id} className="flex gap-4">
+                    <div className="w-16 h-16 bg-gray-50 rounded-xl flex items-center justify-center p-1 border border-gray-100 flex-shrink-0">
+                      <img src={item.thumbnail_url} alt={item.name} className="w-full h-full object-contain mix-blend-multiply" />
+                    </div>
+                    <div className="flex flex-col justify-center w-full">
+                      <span className="font-bold text-gray-900 text-sm line-clamp-2 leading-snug">{item.name}</span>
+                      <div className="flex justify-between items-center mt-1 w-full">
+                        <span className="text-xs font-medium text-gray-500">{item.quantity} x Rp {item.price.toLocaleString('id-ID')}</span>
+                        <span className="font-bold text-gray-900 text-sm">Rp {(item.price * item.quantity).toLocaleString('id-ID')}</span>
                       </div>
                     </div>
-                    <div>Rp {(item.price * item.quantity).toLocaleString()}</div>
                   </div>
                 ))}
               </div>
 
-              <div id="payment-section" className="border-t border-[#8e8e8e] pt-6 mt-6 mb-6">
-                <h3 className="text-xl font-bold mb-4">Metode Pembayaran</h3>
-                <div className="space-y-3">
-                  {paymentMethods.map((method) => (
-                    <label 
-                      key={method.id}
-                      htmlFor={method.id}
-                      className={`flex items-center p-2 border-b  cursor-pointer transition-all
-                                  ${selectedPaymentMethod === method.id ? 'border-primary' : 'border-gray-200'}`}
-                    >
-                      <input 
-                        type="radio"
-                        id={method.id}
-                        name="payment_method"
-                        value={method.id}
-                        checked={selectedPaymentMethod === method.id}
-                        onChange={(e) => setSelectedPaymentMethod(e.target.value)}
-                        className="w-5 h-5 text-primary focus:ring-primary accent-primary"
-                      />
-                      {/* Ganti span ini dengan <img> jika Anda punya logo */}
-                      <img 
-                         src={"https://images.tokopedia.net/img/payment/icons/" + method.img} 
-                         alt={method.name}
-                         className="ml-4 h-6 w-auto" // Atur tinggi gambar
-                      />
-                      <span className="ml-3 font-semibold text-gray-700">{method.name}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Rincian Total */}
-              <div className="border-t pt-4 mt-8 space-y-2">
-                <div className="flex justify-between items-center">
+              <div className="border-t border-gray-100 pt-4 space-y-3 mb-6">
+                <div className="flex justify-between text-sm text-gray-600">
                   <span>Subtotal</span>
-                  <span>Rp {totalPrice.toLocaleString()}</span>
+                  <span className="font-semibold text-gray-900">Rp {totalPrice.toLocaleString('id-ID')}</span>
                 </div>
-                <div className="flex justify-between items-center">
+
+                <div className="flex justify-between items-center text-sm text-gray-600">
                   <span>Biaya Ongkos Kirim</span>
                   {shippingCost === 0 ? (
                     <div className="flex items-center gap-2">
-                        {/* Harga Coret (Psikologi Diskon) */}
-                        <span className="text-gray-400 line-through text-xs">Rp 20.000</span>
-                        {/* Badge Gratis */}
-                        <span className="text-primary font-bold bg-green-100 px-2 py-0.5 rounded text-xs border border-green-200">
-                          GRATIS
-                        </span>
+                      <span className="text-gray-400 line-through text-xs">Rp 20.000</span>
+                      <span className="text-[#0E5B31] font-bold bg-green-100 px-2 py-0.5 rounded text-xs border border-green-200">GRATIS</span>
                     </div>
                   ) : (
-                    <span>Rp {shippingCost.toLocaleString()}</span>
+                    <span className="font-semibold text-gray-900">Rp {shippingCost.toLocaleString('id-ID')}</span>
                   )}
                 </div>
-                <div className="flex justify-between items-center text-gray-600">
+
+                <div className="flex justify-between items-center text-sm text-gray-600">
                   <span>Biaya Transaksi</span>
-                  {/* Gunakan state 'paymentFee' */}
                   {paymentFee === 0 ? (
                     <div className="flex items-center gap-2">
-                        {/* Harga Coret (Psikologi Diskon) */}
-                        <span className="text-gray-400 line-through text-xs">Rp 1.000</span>
-                        {/* Badge Gratis */}
-                        <span className="text-primary font-bold bg-green-100 px-2 py-0.5 rounded text-xs border border-green-200">
-                          GRATIS
-                        </span>
+                      <span className="text-gray-400 line-through text-xs">Rp 2.500</span>
+                      <span className="text-[#0E5B31] font-bold bg-green-100 px-2 py-0.5 rounded text-xs border border-green-200">GRATIS</span>
                     </div>
                   ) : (
-                    <span>Rp {paymentFee.toLocaleString('id-ID', { minimumFractionDigits: 0 })}</span>
+                    <span className="font-semibold text-gray-900">Rp {paymentFee.toLocaleString('id-ID', { minimumFractionDigits: 0 })}</span>
                   )}
-                </div>
-                <div className="mt-4 flex justify-between items-center font-bold text-xl border-t pt-2">
-                  <span>Total</span>
-                  {/* Gunakan state 'grandTotal' */}
-                  <span>Rp {grandTotal.toLocaleString('id-ID', { minimumFractionDigits: 0 })}</span>
                 </div>
               </div>
 
-              {/* Tampilkan error jika ada */}
+              <div className="bg-green-50/80 border border-green-100 p-4 rounded-2xl mb-8">
+                <div className="flex justify-between items-center">
+                  <span className="font-bold text-gray-900">Total Bayar</span>
+                  <span className="font-black text-2xl text-[#0E5B31]">
+                    Rp {grandTotal.toLocaleString('id-ID', { minimumFractionDigits: 0 })}
+                  </span>
+                </div>
+              </div>
+
               {error && (
-                <div className="my-4 text-center text-red-600 bg-red-50 p-3 rounded-lg">
+                <div className="mb-4 text-center text-red-600 bg-red-50 border border-red-100 py-3 px-4 rounded-xl text-sm font-medium">
                   {error}
                 </div>
               )}
 
-              <button 
+              <button
                 type="submit"
                 disabled={isLoading}
-                // 9. Gunakan warna 'primary' dan atur 'disabled' state
-                className="mt-8 w-full bg-primary hover:bg-primary-dark text-white font-bold py-3 px-6 rounded transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+                className="w-full flex items-center justify-center bg-[#0E5B31] text-white py-4 rounded-2xl font-bold text-lg hover:-translate-y-1 shadow-[0_8px_20px_rgba(14,91,49,0.25)] hover:shadow-[0_12px_25px_rgba(14,91,49,0.35)] transition-all duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none"
               >
-                {isLoading ? "Processing..." : "Buat Pesanan"}
+                {isLoading ? (
+                  <span className="flex items-center gap-2">
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    Memproses...
+                  </span>
+                ) : (
+                  "Buat Pesanan"
+                )}
               </button>
-            </div>
-          </form>
 
-        </div>
-      </section>
+              <div className="mt-6 flex flex-col items-center justify-center gap-1.5 text-center">
+                <div className="flex items-center gap-1.5 text-[#0E5B31] font-semibold text-sm">
+                  <ShieldCheck size={16} />
+                  Pembayaran Terjamin 100% Aman
+                </div>
+                <p className="text-xs text-gray-400">Data Anda dilindungi dengan enkripsi standar industri.</p>
+              </div>
+
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <style dangerouslySetInnerHTML={{
+        __html: `
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      `}} />
     </div>
   );
 }

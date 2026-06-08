@@ -39,17 +39,17 @@ const getPaymentMethodName = (code: string) => {
   return methods[code] || code || '-';
 };
 
-const statusOrder = (statusString : string) => {
-  switch(statusString){
-    case 'pending' :
+const statusOrder = (statusString: string) => {
+  switch (statusString) {
+    case 'pending':
       return 'Dibuat';
-    case 'processing' :
+    case 'processing':
       return 'Diproses';
-    case 'shipped' :
+    case 'shipped':
       return 'Dikirim';
-    case 'completed' :
+    case 'completed':
       return 'Selesai'
-    default :
+    default:
       return 'Dibatalkan';
   }
 };
@@ -69,7 +69,7 @@ async function getOrder(orderNumber: string): Promise<FullOrder | null> {
 
 // Komponen Status (helper)
 function StatusIndicator({ status }: { status: FullOrder['order_status'] }) {
-  
+
   // --- JIKA DIBATALKAN ---
   if (status === 'cancelled') {
     return (
@@ -95,7 +95,7 @@ function StatusIndicator({ status }: { status: FullOrder['order_status'] }) {
     <div className="flex justify-between items-start mb-8 pt-2">
       {steps.map((step, index) => (
         <div key={step.status} className="flex-1 text-center">
-          <div 
+          <div
             className={`mx-auto w-12 h-12 rounded-full flex items-center justify-center
                         ${index <= currentStatusIndex ? 'bg-primary text-white' : 'bg-gray-200 text-gray-500'}`}
           >
@@ -114,7 +114,7 @@ function StatusIndicator({ status }: { status: FullOrder['order_status'] }) {
 // Halaman Utama (Server Component)
 export default async function OrderStatusPage({ params }: { params: Promise<{ orderNumber: string }> }) {
   const order = await getOrder((await params).orderNumber);
-  const waNumber = "6281130777887"; 
+  const waNumber = "6281130777887";
   const helpMessage = `Halo Admin, saya butuh bantuan untuk order #${order?.order_number}`;
   const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(helpMessage)}`;
 
@@ -150,45 +150,45 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
   };
 
   return (
-    <div className="bg-gray-50 py-16">
+    <div className="bg-gray-50 py-16 pt-25">
       <div className="container mx-auto px-6 max-w-4xl">
 
         {order.payment_status === 'pending' && (
-            <div className="mb-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div className="flex items-center gap-3">
-                    <div className="bg-yellow-100 p-2 rounded-full text-yellow-700">
-                        <Package size={24} />
-                    </div>
-                    <div>
-                        <h3 className="font-bold text-yellow-800">Menunggu Pembayaran</h3>
-                        <p className="text-sm text-yellow-700">Selesaikan pembayaran agar pesanan diproses.</p>
-                    </div>
-                </div>
-                <Link 
-                    href={`/order/${order.order_number}/payment`}
-                    className="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-6 rounded-lg transition-colors whitespace-nowrap"
-                >
-                    Bayar Sekarang
-                </Link>
+          <div className="mb-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div className="flex items-center gap-3">
+              <div className="bg-yellow-100 p-2 rounded-full text-yellow-700">
+                <Package size={24} />
+              </div>
+              <div>
+                <h3 className="font-bold text-yellow-800">Menunggu Pembayaran</h3>
+                <p className="text-sm text-yellow-700">Selesaikan pembayaran agar pesanan diproses.</p>
+              </div>
             </div>
+            <Link
+              href={`/order/${order.order_number}/payment`}
+              className="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-6 rounded-lg transition-colors whitespace-nowrap"
+            >
+              Bayar Sekarang
+            </Link>
+          </div>
         )}
 
         {order.payment_status === 'waiting_approval' && (
-            <div className="mb-6 bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-4">
-                <div className="bg-gray-100 p-2 rounded-full text-gray-600 mt-1 flex-shrink-0">
-                    <Clock size={24} />
-                </div>
-                <div>
-                    <h3 className="font-bold text-gray-600 text-lg">Pembayaran Sedang Diverifikasi</h3>
-                    <p className="text-gray-500 mt-1 leading-relaxed">
-                        Bukti transfer Anda sudah diterima. Status pesanan akan otomatis berubah setelah pembayaran dikonfirmasi.
-                    </p>
-                </div>
+          <div className="mb-6 bg-gray-50 border border-gray-200 rounded-lg p-5 flex items-start gap-4">
+            <div className="bg-gray-100 p-2 rounded-full text-gray-600 mt-1 flex-shrink-0">
+              <Clock size={24} />
             </div>
+            <div>
+              <h3 className="font-bold text-gray-600 text-lg">Pembayaran Sedang Diverifikasi</h3>
+              <p className="text-gray-500 mt-1 leading-relaxed">
+                Bukti transfer Anda sudah diterima. Status pesanan akan otomatis berubah setelah pembayaran dikonfirmasi.
+              </p>
+            </div>
+          </div>
         )}
 
         <div className="bg-white rounded-lg shadow-lg p-8">
-          
+
           {/* Header */}
           <div className="flex flex-col md:flex-row justify-between items-start mb-6 border-b pb-6">
             <div>
@@ -197,8 +197,8 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
               </h2>
               <p className="text-gray-600">Terima kasih, {order.customer_name}.</p>
               <div className="text-sm text-gray-500 block mt-2 flex items-center">
-                Nomor Invoice: <strong className="text-gray-700 ml-2">{order.order_number}</strong> 
-                <CopyButton text={order.order_number} textMessage="Nomor Invoice"/>
+                Nomor Invoice: <strong className="text-gray-700 ml-2">{order.order_number}</strong>
+                <CopyButton text={order.order_number} textMessage="Nomor Invoice" />
               </div>
               <span className="text-sm text-gray-500">
                 Tanggal Pesanan: <LocalDate dateString={order.created_at} />
@@ -206,18 +206,18 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
             </div>
             {/* Tombol Download PDF */}
             {order.payment_status === 'paid' && (
-                <a 
-                  href={`${process.env.NEXT_PUBLIC_API_BASE_URL}/order/${order.order_number}/invoice/download`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-primary hover:bg-primary-dark text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors"
-                >
-                  <FileText size={18} />
-                  Unduh Invoice (PDF)
-                </a>
+              <a
+                href={`${process.env.NEXT_PUBLIC_API_BASE_URL}/order/${order.order_number}/invoice/download`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-primary hover:bg-primary-dark text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors"
+              >
+                <FileText size={18} />
+                Unduh Invoice (PDF)
+              </a>
             )}
           </div>
-          
+
           {/* Status Pesanan */}
           <div className="mb-8">
             <h3 className="text-xl font-bold text-gray-800 mb-4">Status Pesanan</h3>
@@ -225,71 +225,71 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
 
             {/* INFO RESI & TOMBOL TERIMA */}
             {['shipped', 'completed'].includes(order.order_status) && (
-                <div className="mt-6 bg-green-50 border border-green-200 rounded-lg p-5">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                        <div className="flex items-start gap-3 w-full">
-                            <div className="bg-green-100 p-2 rounded-full text-green-600 mt-1 flex-shrink-0">
-                                {order.order_status === 'shipped' ? (<Truck size={24} /> ) : (<PackageCheck size={24}/>)}
-                            </div>
-                            <div className="flex-1">
-                                <h4 className="font-bold text-green-900">
-                                    {order.order_status === 'completed' ? 'Pesanan Diterima' : 'Pesanan Sedang Dikirim'}
-                                </h4>
-                                <p className="text-green-700 text-sm mb-2">
-                                    {order.order_status === 'completed' ? 'Pesanan Selesai' : 'Paket Anda sedang dalam perjalanan menggunakan kurir' }
-                                    {order.order_status === 'shipped' && (<span className="font-semibold uppercase"> {order.shipping.courier || 'Ekspedisi'}.</span>)}
-                                </p>
-                                
-
-                                {order.shipping.tracking_number && (
-                                  <div className="flex items-center gap-2">
-                                    <span className="text-sm text-green-600">No. Resi:</span>
-                                    <code className="font-mono text-sm font-medium text-gray-800 bg-white px-3 py-1 rounded border border-green-100 select-all">
-                                        {order.shipping.tracking_number}
-                                    </code>
-                                    <CopyButton text={order.shipping.tracking_number} textMessage="No. Resi"/>
-                                  </div>
-                                )}
-                            </div>
-                        </div>
+              <div className="mt-6 bg-green-50 border border-green-200 rounded-lg p-5">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-start gap-3 w-full">
+                    <div className="bg-green-100 p-2 rounded-full text-green-600 mt-1 flex-shrink-0">
+                      {order.order_status === 'shipped' ? (<Truck size={24} />) : (<PackageCheck size={24} />)}
                     </div>
+                    <div className="flex-1">
+                      <h4 className="font-bold text-green-900">
+                        {order.order_status === 'completed' ? 'Pesanan Diterima' : 'Pesanan Sedang Dikirim'}
+                      </h4>
+                      <p className="text-green-700 text-sm mb-2">
+                        {order.order_status === 'completed' ? 'Pesanan Selesai' : 'Paket Anda sedang dalam perjalanan menggunakan kurir'}
+                        {order.order_status === 'shipped' && (<span className="font-semibold uppercase"> {order.shipping.courier || 'Ekspedisi'}.</span>)}
+                      </p>
 
-                    {trackingNumber && (
-                      <>
-                        {/* KONDISI 1: JIKA GRAB -> Link External */}
-                        {isGrab ? (
-                           <div className="mt-4 border-t border-green-200 pt-4">
-                              <a 
-                                href={`https://express.grab.com/track/orders?ids=${trackingNumber}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-between w-full bg-white border border-green-200 px-4 py-3 rounded-lg hover:bg-green-100 transition-colors text-green-700 font-semibold"
-                              >
-                                <div className="flex items-center gap-3">
-                                  <Navigation size={20} />
-                                  <span>Lacak Driver Grab</span>
-                                </div>
-                                <ExternalLink size={18} />
-                              </a>
-                           </div>
-                        ) 
-                        
-                        /* KONDISI 2: JIKA SUPPORTED COURIER -> Timeline Internal */
-                        : isInternalTrackingAvailable ? (
-                           <TrackingTimeline invoice={order.order_number} />
-                        ) 
-                        
+
+                      {order.shipping.tracking_number && (
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm text-green-600">No. Resi:</span>
+                          <code className="font-mono text-sm font-medium text-gray-800 bg-white px-3 py-1 rounded border border-green-100 select-all">
+                            {order.shipping.tracking_number}
+                          </code>
+                          <CopyButton text={order.shipping.tracking_number} textMessage="No. Resi" />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {trackingNumber && (
+                  <>
+                    {/* KONDISI 1: JIKA GRAB -> Link External */}
+                    {isGrab ? (
+                      <div className="mt-4 border-t border-green-200 pt-4">
+                        <a
+                          href={`https://express.grab.com/track/orders?ids=${trackingNumber}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-between w-full bg-white border border-green-200 px-4 py-3 rounded-lg hover:bg-green-100 transition-colors text-green-700 font-semibold"
+                        >
+                          <div className="flex items-center gap-3">
+                            <Navigation size={20} />
+                            <span>Lacak Driver Grab</span>
+                          </div>
+                          <ExternalLink size={18} />
+                        </a>
+                      </div>
+                    )
+
+                      /* KONDISI 2: JIKA SUPPORTED COURIER -> Timeline Internal */
+                      : isInternalTrackingAvailable ? (
+                        <TrackingTimeline invoice={order.order_number} />
+                      )
+
                         /* KONDISI 3: KURIR LAIN -> Tidak muncul apa-apa (null) */
                         : null}
-                      </>
-                    )}
+                  </>
+                )}
 
-                    {order.order_status === 'shipped' && (
-                        <div className="mt-4 border-t border-green-200 flex justify-end">
-                             <CompleteOrderButton orderNumber={order.order_number} />
-                        </div>
-                    )}
-                </div>
+                {order.order_status === 'shipped' && (
+                  <div className="mt-4 border-t border-green-200 flex justify-end">
+                    <CompleteOrderButton orderNumber={order.order_number} />
+                  </div>
+                )}
+              </div>
             )}
           </div>
 
@@ -297,7 +297,7 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
           <div className="mb-8">
             <h3 className="text-xl font-bold text-gray-800 mb-4">Ringkasan Pesanan</h3>
             <div className="space-y-4">
-              {order.items.map((item,index) => (
+              {order.items.map((item, index) => (
                 <div key={item.id || index} className="flex justify-between items-center">
                   <div>
                     <span className="font-semibold text-gray-800">{item.product_name}</span>
@@ -310,7 +310,7 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
               ))}
             </div>
           </div>
-          
+
           {/* Rincian Pembayaran & Pengiriman */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t pt-8">
             {/* Alamat Pengiriman */}
@@ -324,7 +324,7 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
                 <p>{order.shipping.province}, {order.shipping.postal_code}</p>
               </address>
             </div>
-            
+
             {/* Rincian Total */}
             <div>
               <h3 className="text-xl font-bold text-gray-800 mb-4">Rincian Pembayaran</h3>
@@ -354,9 +354,9 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
                 <div className="flex justify-between items-center bg-gray-100 p-3 rounded-lg mt-2">
                   <span className="text-gray-600 font-medium">Status Pembayaran</span>
                   <span className={`px-2 py-1 rounded text-xs font-bold uppercase
-                    ${order.payment_status === 'paid' ? 'bg-green-200 text-green-800' : 
-                      order.payment_status === 'waiting_approval' ? 'bg-yellow-200 text-yellow-800' : 
-                      'bg-gray-200 text-gray-800'}`}>
+                    ${order.payment_status === 'paid' ? 'bg-green-200 text-green-800' :
+                      order.payment_status === 'waiting_approval' ? 'bg-yellow-200 text-yellow-800' :
+                        'bg-gray-200 text-gray-800'}`}>
                     {order.payment_status.replace('_', ' ')}
                   </span>
                 </div>
@@ -368,15 +368,15 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
       </div>
       <div className="text-center mt-8">
         <p className="text-sm text-gray-500">
-            Butuh bantuan?{' '}
-            <a 
-                href={waLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
-            >
-                Hubungi Admin via WhatsApp
-            </a>
+          Butuh bantuan?{' '}
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary font-semibold hover:underline inline-flex items-center gap-1"
+          >
+            Hubungi Admin via WhatsApp
+          </a>
         </p>
       </div>
     </div>

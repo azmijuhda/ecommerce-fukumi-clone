@@ -1,68 +1,53 @@
-'use client'; // 1. Wajib ditambahkan agar hooks (useState, useEffect) bisa berjalan
+'use client';
 
 import { useState, useEffect } from "react";
-// 1. Import Image dihapus untuk memperbaiki error kompilasi
 
-// Array gambar (konstan) boleh tetap di luar
 const images = [
-    { src: "/banner1.webp", alt: "Beras Porang, Sehat dan Praktis" },
-    { src: "/banner2.webp", alt: "Fukumi untuk Gaya Hidup Sehat" },
-    // Anda bisa tambahkan gambar lain di sini jika perlu
-    // { src: "/banner3.webp", alt: "Nikmati Kelezatan Beras Porang" },
-  ];
-
+  { src: "/banner1.webp", alt: "Beras Porang, Sehat dan Praktis" },
+  { src: "/banner2.webp", alt: "Fukumi untuk Gaya Hidup Sehat" },
+];
 
 function Banner() {
-  // 2. FIX: Panggil useState di DALAM badan fungsi component
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  // 3. Tambahkan kembali useEffect agar slider berjalan OTOMATIS
   useEffect(() => {
     const interval = setInterval(() => {
-      // Logika untuk ganti gambar
       setCurrentImageIndex((prevIndex) =>
         prevIndex === images.length - 1 ? 0 : prevIndex + 1
       );
-    }, 5000); // Ganti setiap 5 detik
+    }, 6000);
 
-    // Membersihkan interval saat komponen tidak lagi ditampilkan
     return () => clearInterval(interval);
-  }, []); // [] artinya effect ini hanya berjalan sekali saat komponen dimuat
-
+  }, []);
 
   return (
-    // 4. GANTI TINGGI TETAP: h-[500px] diubah menjadi aspect-ratio
-    //    Kita gunakan rasio 3:1 (aspect-[3/1]) yang umum untuk banner.
-    //    Ini MENCAPAI TUJUAN Anda (tinggi responsif).
-    <section className="relative w-full aspect-[16/9] overflow-hidden">
-        {images.map((img, index) => (
-          // 5. KEMBALI menggunakan div dengan backgroundImage untuk menghindari error
-          //    Tingginya akan tetap responsif karena parent-nya menggunakan aspect-ratio.
-          <div
+    <section className="relative w-full h-[280px] sm:h-[350px] md:h-[500px] lg:h-[600px] overflow-hidden bg-gray-100">
+      {images.map((img, index) => (
+        <div
+          key={index}
+          // MENGUBAH bg-center MENJADI bg-[center_20%] agar gambar tidak terpotong kepalanya
+          className={`absolute inset-0 w-full h-full bg-cover bg-[center_10%] transition-all duration-1000 ease-in-out transform
+                        ${index === currentImageIndex ? "opacity-100 scale-100" : "opacity-0 scale-105"}`}
+          style={{ backgroundImage: `url(${img.src})` }}
+          aria-label={img.alt}
+        ></div>
+      ))}
+
+      <div className="absolute bottom-0 w-full h-32 md:h-48 bg-gradient-to-t from-gray-900/60 to-transparent z-10"></div>
+
+      <div className="absolute bottom-16 md:bottom-24 left-1/2 transform -translate-x-1/2 flex space-x-2.5 z-20">
+        {images.map((_, index) => (
+          <button
             key={index}
-            className={`absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 ease-in-out
-                        ${index === currentImageIndex ? "opacity-100" : "opacity-0"}`}
-            style={{ backgroundImage: `url(${img.src})` }}
-            aria-label={img.alt}
-          ></div>
+            onClick={() => setCurrentImageIndex(index)}
+            className={`h-2 rounded-full transition-all duration-500 ease-out
+                          ${index === currentImageIndex ? "w-10 bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" : "w-2 bg-white/50 hover:bg-white/80 hover:w-4"}`}
+            aria-label={`Go to slide ${index + 1}`}
+          ></button>
         ))}
-
-        {/* Bagian teks dan tombol "Shop Now" telah dihapus */}
-
-        {/* Indikator Slider */}
-        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
-          {images.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentImageIndex(index)}
-              className={`w-3 h-3 rounded-full bg-white transition-all duration-300
-                          ${index === currentImageIndex ? "bg-opacity-100 scale-125" : "bg-opacity-50 hover:bg-opacity-75"}`}
-              aria-label={`Go to slide ${index + 1}`}
-            ></button>
-          ))}
-        </div>
-      </section>
+      </div>
+    </section>
   )
 }
 
-export default Banner
+export default Banner;
