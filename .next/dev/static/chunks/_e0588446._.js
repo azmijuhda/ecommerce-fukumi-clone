@@ -415,7 +415,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$hot
 ;
 ;
 // 1. Setup URL Backend
-const API_BASE_URL = ("TURBOPACK compile-time value", "https://admin-ecommerce.fukumi.co.id/api") || 'http://localhost:8000/api';
+const API_BASE_URL = ("TURBOPACK compile-time value", "http://127.0.0.1:8000/api") || 'http://localhost:8000/api';
 // 2. Buat Instance Axios
 const apiClient = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$axios$2f$lib$2f$axios$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].create({
     baseURL: API_BASE_URL,

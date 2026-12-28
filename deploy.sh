@@ -3,7 +3,7 @@
 # ==========================================
 # KONFIGURASI
 # ==========================================
-HOST="ecommerce.fukumi.co.id"
+HOST="101.50.1.108"
 USER="fukumico"
 PORT="45022"
 REMOTE_PATH="ecommerce.fukumi.co.id"

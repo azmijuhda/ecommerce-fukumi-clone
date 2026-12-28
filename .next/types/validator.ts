@@ -153,6 +153,15 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
   type __Unused = __Check
 }
 
+// Validate ../../app/hce/cashback/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/hce/cashback">> = Specific
+  const handler = {} as typeof import("../../app/hce/cashback/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../app/hce/dashboard/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/hce/dashboard">> = Specific
@@ -271,6 +280,15 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
 {
   type __IsExpected<Specific extends LayoutConfig<"/doctor/login">> = Specific
   const handler = {} as typeof import("../../app/doctor/login/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/hce/cashback/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/hce/cashback">> = Specific
+  const handler = {} as typeof import("../../app/hce/cashback/layout.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

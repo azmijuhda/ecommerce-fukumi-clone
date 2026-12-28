@@ -20,7 +20,8 @@ import {
     ChevronDown,
     X,
     Edit,
-    UserRound
+    UserRound,
+    Wallet
 } from 'lucide-react';
 import * as XLSX from 'xlsx-js-style';
 import toast from 'react-hot-toast';
@@ -817,22 +818,41 @@ export default function HCEDashboard() {
 
             {/* MAIN CONTENT */}
             <main className="max-w-3xl mx-auto -mt-8 px-4">
-                <Link href="/hce/list">
-                    <div className="bg-white rounded-xl p-4 mb-4 shadow-sm border border-gray-100 flex items-center justify-between hover:shadow-md transition-all cursor-pointer group">
-                        <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                                <Database size={20} />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    <Link href="/hce/list">
+                        <div className="bg-white rounded-xl p-4 h-full shadow-sm border border-gray-100 flex items-center justify-between hover:shadow-md transition-all cursor-pointer group">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                    <Database size={20} />
+                                </div>
+                                <div>
+                                    <h3 className="font-bold text-gray-800 text-sm">Master Data HCI & HCP</h3>
+                                    <p className="text-xs text-gray-500">Kelola database Rumah Sakit & Dokter</p>
+                                </div>
                             </div>
-                            <div>
-                                <h3 className="font-bold text-gray-800 text-sm">Master Data HCI & HCP</h3>
-                                <p className="text-xs text-gray-500">Kelola database Rumah Sakit & Dokter</p>
+                            <div className="bg-gray-50 p-2 rounded-full text-gray-400 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors shrink-0">
+                                <ArrowRight size={16} />
                             </div>
                         </div>
-                        <div className="bg-gray-50 p-2 rounded-full text-gray-400 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
-                            <ArrowRight size={16} />
+                    </Link>
+
+                    <Link href="/hce/cashback">
+                        <div className="bg-white rounded-xl p-4 h-full shadow-sm border border-gray-100 flex items-center justify-between hover:shadow-md transition-all cursor-pointer group">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 bg-green-50 text-primary rounded-lg flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
+                                    <Wallet size={20} />
+                                </div>
+                                <div>
+                                    <h3 className="font-bold text-gray-800 text-sm">HCP Cashback & Order</h3>
+                                    <p className="text-xs text-gray-500">Pantau cashback & order referral dokter</p>
+                                </div>
+                            </div>
+                            <div className="bg-gray-50 p-2 rounded-full text-gray-400 group-hover:bg-green-50 group-hover:text-primary transition-colors shrink-0">
+                                <ArrowRight size={16} />
+                            </div>
                         </div>
-                    </div>
-                </Link>
+                    </Link>
+                </div>
                 {/* TABS */}
                 <div className="flex bg-white rounded-t-xl border-b border-gray-100 overflow-hidden shadow-sm">
                     <button onClick={() => setActiveTab('form')} className={`flex-1 py-4 text-sm font-semibold flex items-center justify-center gap-2 ${activeTab === 'form' ? 'text-primary border-b-2 border-primary bg-green-50/50' : 'text-gray-500 hover:bg-gray-50'}`}>

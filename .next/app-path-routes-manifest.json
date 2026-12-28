@@ -15,6 +15,7 @@
   "/doctor/(dashboard)/transactions/page": "/doctor/transactions",
   "/doctor/login/page": "/doctor/login",
   "/favicon.ico/route": "/favicon.ico",
+  "/hce/cashback/page": "/hce/cashback",
   "/hce/dashboard/page": "/hce/dashboard",
   "/hce/list/page": "/hce/list",
   "/hce/login/page": "/hce/login"

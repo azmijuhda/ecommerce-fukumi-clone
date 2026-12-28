@@ -113,6 +113,12 @@
       "namedRegex": "^/favicon\\.ico(?:/)?$"
     },
     {
+      "page": "/hce/cashback",
+      "regex": "^/hce/cashback(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hce/cashback(?:/)?$"
+    },
+    {
       "page": "/hce/dashboard",
       "regex": "^/hce/dashboard(?:/)?$",
       "routeKeys": {},

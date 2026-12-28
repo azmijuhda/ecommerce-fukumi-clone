@@ -332,6 +332,31 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/hce/cashback": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/hce/cashback",
+      "dataRoute": "/hce/cashback.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/hce/dashboard": {
       "experimentalBypassFor": [
         {
@@ -411,8 +436,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "1c13d9c6ee49760e9e26f065e958b9bc",
-    "previewModeSigningKey": "0e7435902fde993c2b3dbbf7c2907a4c4b4addc81702c87803dbc9e661ab0739",
-    "previewModeEncryptionKey": "4afbfb5129b43c2b0152e74c8ee9b3ee44287db73ce6ae28fa262accbc4bb4cc"
+    "previewModeId": "ad3e3c5432818bea13805643e8040b97",
+    "previewModeSigningKey": "dc96331d10740a9d729a1a238ba1a7c4f1646e0e4afee2a172b5a44db680ff89",
+    "previewModeEncryptionKey": "534b008ca9a22d56fad4828370e3b78d1117c84dc528829cdc006655c375ef7a"
   }
 }
